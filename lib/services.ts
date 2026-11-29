@@ -48,7 +48,7 @@ export const SERVICES: ServiceItem[] = [
     summary:
       "We take full ownership of the live floor—from custom architectural scenic fabrication and stage decks to writing the minute-by-minute Show Bible and calling every lighting, audio, and speaker cue down to the second.",
     heroImage: "/images/hero-stage.jpg",
-    heroAlt: "Architectural summit stage prepared for ExcelSheet live production",
+    heroAlt: "Architectural summit stage prepared for excelswith live production",
     leadName: "Meera Deshmukh",
     leadRole: "Executive Show Caller & Producer",
     turnaround: "14–18h Load-In",
@@ -123,7 +123,7 @@ export const SERVICES: ServiceItem[] = [
     channel: "CH-03 // SPATIAL & STRATEGY",
     tagline: "Feasibility audits, CAD site surveys, budget architecture, and risk planning.",
     summary:
-      "Before contracts are signed or venues are locked, ExcelSheet consultants audit technical feasibility, laser-scan venues, model guest sightlines and crowd density, and build transparent line-item production budgets.",
+      "Before contracts are signed or venues are locked, excelswith consultants audit technical feasibility, laser-scan venues, model guest sightlines and crowd density, and build transparent line-item production budgets.",
     heroImage: "/images/production-gala.jpg",
     heroAlt: "Heritage limestone hall surveyed and planned for architectural event staging",
     leadName: "Nadia Al-Mansoor",
@@ -181,7 +181,7 @@ export const SERVICES: ServiceItem[] = [
       {
         step: "04",
         window: "Handover",
-        action: "Production-ready blueprint package ready for internal or ExcelSheet build.",
+        action: "Production-ready blueprint package ready for internal or excelswith build.",
       },
     ],
     equipmentOrStandards: [
@@ -202,7 +202,7 @@ export const SERVICES: ServiceItem[] = [
     summary:
       "Great creative fails without disciplined back-of-house logistics. Our operations team schedules every freight dock slot, clears international ATA carnets, manages VIP ground transport, and executes silent overnight strikes.",
     heroImage: "/images/backstage-crew.jpg",
-    heroAlt: "ExcelSheet production logistics and backstage technical operations desk",
+    heroAlt: "excelswith production logistics and backstage technical operations desk",
     leadName: "Claire Vance",
     leadRole: "Operations, Permitting & Strike Chief",
     turnaround: "4h Quiet Strike",

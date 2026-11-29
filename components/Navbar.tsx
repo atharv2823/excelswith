@@ -39,11 +39,10 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
-        scrolled
+      className={`sticky top-0 z-50 border-b transition-colors duration-300 ${scrolled
           ? "bg-[#F7F9F5]/95 border-[#0F1D17]/15 backdrop-blur-sm"
           : "bg-[#EEF2EC] border-[#0F1D17]/12"
-      }`}
+        }`}
     >
       <div className="mx-auto flex max-w-[1440px] items-stretch justify-between px-3 sm:px-6 lg:px-8">
         {/* Brand Block */}
@@ -58,7 +57,7 @@ export function Navbar() {
           </span>
           <div className="leading-none truncate">
             <span className="block font-display text-base sm:text-lg font-semibold tracking-tight text-[#0F1D17] truncate">
-              ExcelSheet
+              Excelswith
             </span>
             <span className="mt-0.5 hidden sm:block font-mono text-[10px] uppercase tracking-[0.2em] text-[#52645A]">
               Live Show Architecture

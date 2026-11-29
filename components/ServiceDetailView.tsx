@@ -28,7 +28,7 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
             className="inline-flex items-center gap-2 text-[#0F1D17] hover:text-[#1E6B45] transition-colors"
           >
             <span aria-hidden="true">←</span>
-            <span>All ExcelSheet Services</span>
+            <span>All excelswith Services</span>
           </Link>
 
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -38,11 +38,10 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
                 <Link
                   key={item.slug}
                   href={`/services/${item.slug}`}
-                  className={`clip-chamfer-sm px-2.5 py-1 border transition-colors ${
-                    active
+                  className={`clip-chamfer-sm px-2.5 py-1 border transition-colors ${active
                       ? "bg-[#0F1D17] text-[#F7F9F5] border-[#0F1D17]"
                       : "bg-[#EEF2EC] text-[#0F1D17]/75 border-[#0F1D17]/15 hover:border-[#1E6B45]"
-                  }`}
+                    }`}
                 >
                   {item.index}. {item.code}
                 </Link>
@@ -224,11 +223,10 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
                   key={phase.step}
                   type="button"
                   onClick={() => setActivePhaseIdx(idx)}
-                  className={`cursor-pointer text-left border p-5 sm:p-6 transition-colors ${
-                    active
+                  className={`cursor-pointer text-left border p-5 sm:p-6 transition-colors ${active
                       ? "border-[#5CB87E] bg-[#162920]"
                       : "border-[#F7F9F5]/15 bg-[#0F1D17] hover:border-[#F7F9F5]/40"
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em]">
                     <span className="text-[#9ED4A8]">PHASE {phase.step}</span>

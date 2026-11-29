@@ -18,7 +18,7 @@ const TIMELINE_PHASES: TimelinePhase[] = [
     owner: "Spatial + Logistics",
     title: "Site Laser-Scan, CAD Plots & Municipal Clearances",
     summary:
-      "Before creative renders are signed off, ExcelSheet engineers laser-scan the venue, verify dock weight tolerances, map power drops, and submit stamped fire & acoustic dossiers.",
+      "Before creative renders are signed off, excelswith engineers laser-scan the venue, verify dock weight tolerances, map power drops, and submit stamped fire & acoustic dossiers.",
     redundancy: "Backup generator siting & weather-contingency roof plots locked.",
   },
   {
@@ -138,11 +138,10 @@ export function RunOfShowTimeline() {
             return (
               <div
                 key={item.time}
-                className={`border transition-colors duration-300 ${
-                  isOpen
+                className={`border transition-colors duration-300 ${isOpen
                     ? "border-[#5CB87E] bg-[#162920]"
                     : "border-[#F7F9F5]/14 bg-[#0F1D17] hover:border-[#F7F9F5]/35"
-                }`}
+                  }`}
               >
                 <button
                   type="button"

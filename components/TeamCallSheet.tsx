@@ -34,7 +34,7 @@ const CREW_ROSTER: CrewMember[] = [
       { label: "Executive Speaker Wrangling", score: 97 },
       { label: "Zero-Panic Pivot Protocol", score: 100 },
     ],
-    bio: "Has called 180+ multi-stage summits and state cultural galas for ExcelSheet without a single missed cue or dead-air gap.",
+    bio: "Has called 180+ multi-stage summits and state cultural galas for excelswith without a single missed cue or dead-air gap.",
   },
   {
     id: "rigging",
@@ -139,7 +139,7 @@ export function TeamCallSheet() {
           </div>
           <div className="lg:col-span-5 flex flex-col justify-end">
             <p className="text-sm sm:text-base leading-relaxed text-[#36463D]">
-              Every ExcelSheet production deploys a dedicated five-channel
+              Every excelswith production deploys a dedicated five-channel
               command team. Select a radio channel below or flip any lead&apos;s
               call-sheet to inspect the exact working skills and field
               deliverables behind our execution.
@@ -152,7 +152,7 @@ export function TeamCallSheet() {
           <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[340px] lg:min-h-[360px] border-b lg:border-b-0 lg:border-r border-[#0F1D17]/15 overflow-hidden">
             <Image
               src="/images/backstage-crew.jpg"
-              alt="ExcelSheet production director at show-calling console overlooking rehearsal auditorium"
+              alt="excelswith production director at show-calling console overlooking rehearsal auditorium"
               fill
               sizes="(max-width: 1024px) 100vw, 42vw"
               className="object-cover object-center"
@@ -182,11 +182,10 @@ export function TeamCallSheet() {
                       key={member.id}
                       type="button"
                       onClick={() => setSelectedId(member.id)}
-                      className={`clip-chamfer-sm cursor-pointer px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors border ${
-                        active
+                      className={`clip-chamfer-sm cursor-pointer px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors border ${active
                           ? "bg-[#0F1D17] text-[#F7F9F5] border-[#0F1D17]"
                           : "bg-[#F7F9F5] text-[#0F1D17]/75 border-[#0F1D17]/20 hover:border-[#1E6B45] hover:text-[#0F1D17]"
-                      }`}
+                        }`}
                     >
                       {member.channel}
                     </button>
@@ -259,11 +258,10 @@ export function TeamCallSheet() {
             return (
               <div
                 key={member.id}
-                className={`group flex flex-col justify-between border transition-colors duration-300 ${
-                  isSelected
+                className={`group flex flex-col justify-between border transition-colors duration-300 ${isSelected
                     ? "border-[#1E6B45] bg-[#0F1D17] text-[#F7F9F5]"
                     : "border-[#0F1D17]/15 bg-[#EEF2EC] text-[#0F1D17] hover:border-[#0F1D17]/45"
-                }`}
+                  }`}
               >
                 <div className="p-5">
                   <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em]">
@@ -281,17 +279,15 @@ export function TeamCallSheet() {
                     {member.name}
                   </h4>
                   <p
-                    className={`mt-1 text-xs leading-relaxed ${
-                      isSelected ? "text-[#F7F9F5]/75" : "text-[#52645A]"
-                    }`}
+                    className={`mt-1 text-xs leading-relaxed ${isSelected ? "text-[#F7F9F5]/75" : "text-[#52645A]"
+                      }`}
                   >
                     {member.role}
                   </p>
 
                   <div
-                    className={`mt-4 pt-4 border-t ${
-                      isSelected ? "border-[#F7F9F5]/15" : "border-[#0F1D17]/12"
-                    }`}
+                    className={`mt-4 pt-4 border-t ${isSelected ? "border-[#F7F9F5]/15" : "border-[#0F1D17]/12"
+                      }`}
                   >
                     {!isFlipped ? (
                       <div key="front" className="animate-split-flap">
@@ -302,9 +298,8 @@ export function TeamCallSheet() {
                           {member.toleranceStat}
                         </span>
                         <p
-                          className={`mt-2 text-xs leading-relaxed ${
-                            isSelected ? "text-[#F7F9F5]/80" : "text-[#36463D]"
-                          }`}
+                          className={`mt-2 text-xs leading-relaxed ${isSelected ? "text-[#F7F9F5]/80" : "text-[#36463D]"
+                            }`}
                         >
                           {member.signatureSkill}
                         </p>
@@ -334,9 +329,8 @@ export function TeamCallSheet() {
                 </div>
 
                 <div
-                  className={`px-5 py-3 border-t ${
-                    isSelected ? "border-[#F7F9F5]/15" : "border-[#0F1D17]/12"
-                  }`}
+                  className={`px-5 py-3 border-t ${isSelected ? "border-[#F7F9F5]/15" : "border-[#0F1D17]/12"
+                    }`}
                 >
                   <StageButton
                     variant="bracket"

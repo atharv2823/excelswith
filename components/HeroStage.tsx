@@ -88,7 +88,7 @@ const CUE_PHASES: CuePhase[] = [
 ];
 
 const MARQUEE_ITEMS = [
-  "EXCELSHEET LIVE · NORDIC ARCHITECTURE BIENNALE · 4,200 PAX",
+  "excelswith LIVE · NORDIC ARCHITECTURE BIENNALE · 4,200 PAX",
   "GLOBAL FOUNDRY SUMMIT · GENEVA",
   "SOLSTICE PHILHARMONIC GALA · 640 SEATS",
   "MONOLITH DESIGN PAVILION · MILAN",
@@ -126,7 +126,7 @@ export function HeroStage() {
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="inline-block h-1.5 w-1.5 shrink-0 bg-[#1E6B45]" />
             <span className="truncate">
-              ExcelSheet Production House · Est. 2016 · Mumbai / Zurich / London
+              excelswith Production House · Est. 2016 · Mumbai / Zurich / London
             </span>
           </div>
           <div className="hidden md:flex shrink-0 items-center gap-5 lg:gap-6">
@@ -160,7 +160,7 @@ export function HeroStage() {
             </h1>
 
             <p className="mt-5 sm:mt-7 max-w-xl text-sm sm:text-base lg:text-lg leading-relaxed text-[#36463D]">
-              ExcelSheet is a field-tested event management team of show
+              excelswith is a field-tested event management team of show
               callers, structural riggers, spatial architects, and hospitality
               leads. No guesswork, no chaos backstage—just disciplined craft
               that lets your audience feel the moment effortlessly.
@@ -222,7 +222,7 @@ export function HeroStage() {
           <div className="relative flex min-h-[380px] sm:min-h-[430px] flex-1 flex-col justify-between overflow-hidden border-b border-[#F7F9F5]/12">
             <Image
               src="/images/hero-stage.jpg"
-              alt="Architectural summit pavilion prepared for ExcelSheet live event production"
+              alt="Architectural summit pavilion prepared for excelswith live event production"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -311,7 +311,7 @@ export function HeroStage() {
             <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 pt-4 sm:pt-5 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#F7F9F5]/85">
               <span className="inline-flex items-center gap-2 bg-[#0F1D17]/85 border border-[#F7F9F5]/20 px-2.5 py-1">
                 <span className="h-1.5 w-1.5 bg-[#5CB87E] animate-beacon" />
-                ExcelSheet Live Stage · Cue Simulator
+                excelswith Live Stage · Cue Simulator
               </span>
               <span className="bg-[#0F1D17]/85 border border-[#F7F9F5]/20 px-2.5 py-1 text-[#9ED4A8]">
                 {activeCue.timeOffset}
@@ -377,11 +377,10 @@ export function HeroStage() {
                     key={cue.id}
                     type="button"
                     onClick={() => handleSelectCue(idx)}
-                    className={`clip-chamfer-sm cursor-pointer text-left px-3 py-2.5 transition-all duration-300 border ${
-                      isActive
+                    className={`clip-chamfer-sm cursor-pointer text-left px-3 py-2.5 transition-all duration-300 border ${isActive
                         ? "bg-[#1E6B45] border-[#5CB87E] text-[#F7F9F5]"
                         : "bg-[#0F1D17] border-[#F7F9F5]/14 text-[#F7F9F5]/70 hover:border-[#5CB87E]/55 hover:text-[#F7F9F5]"
-                    }`}
+                      }`}
                   >
                     <span className="block font-mono text-[9px] uppercase tracking-[0.16em] opacity-85">
                       {cue.code}

@@ -32,7 +32,7 @@ const DOSSIERS: Dossier[] = [
     challenge:
       "Heritage limestone restrictions prohibited ceiling anchors, and a 60-piece chamber orchestra needed crisp acoustics inside a dining room.",
     outcome:
-      "ExcelSheet engineered free-standing ballast oak towers hidden inside architectural columns and executed a 6-minute synchronized 480-cover service drop.",
+      "excelswith engineered free-standing ballast oak towers hidden inside architectural columns and executed a 6-minute synchronized 480-cover service drop.",
     stats: [
       { label: "Rigging Anchors", value: "0 Drilling" },
       { label: "Course Drop", value: "6m 10s" },
@@ -72,7 +72,7 @@ const DOSSIERS: Dossier[] = [
     challenge:
       "Converting an active daytime public gallery into a broadcast-ready 900-seat evening auditorium in under 90 minutes each afternoon.",
     outcome:
-      "Custom wheeled oak bleachers and pre-patched stage wagons let a 22-person ExcelSheet crew flip the entire floor in 64 minutes flat.",
+      "Custom wheeled oak bleachers and pre-patched stage wagons let a 22-person excelswith crew flip the entire floor in 64 minutes flat.",
     stats: [
       { label: "Room Flip", value: "64 Min" },
       { label: "Daily Turnovers", value: "3x" },
@@ -101,7 +101,7 @@ export function ProductionDossiers() {
             </h2>
           </div>
           <p className="max-w-md text-sm sm:text-base leading-relaxed text-[#36463D]">
-            Selected ExcelSheet productions across Europe and Asia where
+            Selected excelswith productions across Europe and Asia where
             technical constraints became the architecture of the room.
           </p>
         </div>
@@ -113,15 +113,13 @@ export function ProductionDossiers() {
             return (
               <article
                 key={dossier.id}
-                className={`group flex flex-col justify-between border transition-colors duration-300 ${
-                  idx === 0
+                className={`group flex flex-col justify-between border transition-colors duration-300 ${idx === 0
                     ? "md:col-span-2 xl:col-span-6"
                     : "md:col-span-1 xl:col-span-3"
-                } ${
-                  isActive
+                  } ${isActive
                     ? "border-[#0F1D17] bg-[#EEF2EC]"
                     : "border-[#0F1D17]/15 bg-[#F7F9F5] hover:border-[#0F1D17]/45"
-                }`}
+                  }`}
               >
                 <div>
                   {/* Image with Registration Corners */}

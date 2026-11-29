@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ExcelSheet — Architectural Event Production & Live Show-Calling",
+  title: "excelswith — Architectural Event Production & Live Show-Calling",
   description:
-    "ExcelSheet is an event management and live show-calling house specializing in precision run-of-show, spatial architecture, technical rigging, and calm hospitality.",
+    "excelswith is an event management and live show-calling house specializing in precision run-of-show, spatial architecture, technical rigging, and calm hospitality.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -21,12 +21,12 @@ export async function generateMetadata({
 
   if (!service) {
     return {
-      title: "Service Not Found — ExcelSheet",
+      title: "Service Not Found — excelswith",
     };
   }
 
   return {
-    title: `${service.title} — ExcelSheet Live Show Architecture`,
+    title: `${service.title} — excelswith Live Show Architecture`,
     description: service.summary,
   };
 }

@@ -11,7 +11,7 @@ export function Footer() {
                 ES
               </span>
               <span className="font-display text-2xl font-medium">
-                ExcelSheet
+                excelswith
               </span>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#F7F9F5]/75">
@@ -35,19 +35,19 @@ export function Footer() {
               Show Desk Channels
             </span>
             <p className="text-[#F7F9F5]/80">
-              New Commissions: deck@excelsheet.co
+              New Commissions: deck@excelswith.co
             </p>
             <p className="text-[#F7F9F5]/80">
-              Technical Specs &amp; CAD: rigging@excelsheet.co
+              Technical Specs &amp; CAD: rigging@excelswith.co
             </p>
             <p className="text-[#F7F9F5]/80">
-              Press &amp; Dossiers: archive@excelsheet.co
+              Press &amp; Dossiers: archive@excelswith.co
             </p>
           </div>
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F7F9F5]/55">
-          <span>© 2026 EXCELSHEET EVENT ARCHITECTURE.</span>
+          <span>© 2026 excelswith EVENT ARCHITECTURE.</span>
           <span>ALL CUES SYNCED · PRECISION LIVE PRODUCTION</span>
         </div>
       </div>

@@ -78,7 +78,7 @@ export function CommissionBrief() {
               06 // Commission a Show
             </span>
             <h2 className="mt-3 font-display text-3xl sm:text-5xl font-medium tracking-tight text-[#0F1D17]">
-              Build your ExcelSheet call-sheet.
+              Build your excelswith call-sheet.
             </h2>
             <p className="mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-[#36463D]">
               Configure your format, scale, and required working disciplines to
@@ -100,11 +100,10 @@ export function CommissionBrief() {
                         key={f.id}
                         type="button"
                         onClick={() => setFormatId(f.id)}
-                        className={`clip-chamfer-sm cursor-pointer px-3 py-3 text-left font-mono text-[11px] uppercase tracking-[0.1em] border transition-colors ${
-                          active
+                        className={`clip-chamfer-sm cursor-pointer px-3 py-3 text-left font-mono text-[11px] uppercase tracking-[0.1em] border transition-colors ${active
                             ? "bg-[#0F1D17] text-[#F7F9F5] border-[#0F1D17]"
                             : "bg-[#EEF2EC] text-[#0F1D17] border-[#0F1D17]/20 hover:border-[#1E6B45]"
-                        }`}
+                          }`}
                       >
                         {f.label}
                       </button>
@@ -126,11 +125,10 @@ export function CommissionBrief() {
                         key={s.id}
                         type="button"
                         onClick={() => setScaleId(s.id)}
-                        className={`cursor-pointer px-3.5 py-2.5 text-left font-mono text-xs border transition-colors ${
-                          active
+                        className={`cursor-pointer px-3.5 py-2.5 text-left font-mono text-xs border transition-colors ${active
                             ? "bg-[#1E6B45] text-[#F7F9F5] border-[#1E6B45]"
                             : "bg-[#EEF2EC] text-[#0F1D17] border-[#0F1D17]/20 hover:border-[#0F1D17]"
-                        }`}
+                          }`}
                       >
                         {s.label}
                       </button>
@@ -152,11 +150,10 @@ export function CommissionBrief() {
                         key={disc}
                         type="button"
                         onClick={() => toggleDiscipline(disc)}
-                        className={`clip-chamfer-sm cursor-pointer px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.1em] border transition-colors ${
-                          active
+                        className={`clip-chamfer-sm cursor-pointer px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.1em] border transition-colors ${active
                             ? "bg-[#0F1D17] text-[#F7F9F5] border-[#0F1D17]"
                             : "bg-transparent text-[#0F1D17]/75 border-[#0F1D17]/25 hover:border-[#1E6B45]"
-                        }`}
+                          }`}
                       >
                         {active ? "✓ " : "+ "}
                         {disc}
@@ -231,7 +228,7 @@ export function CommissionBrief() {
                   Lock Production Call-Sheet
                 </StageButton>
                 <span className="font-mono text-[11px] text-[#52645A]">
-                  Response from an ExcelSheet Show Caller within 24h.
+                  Response from an excelswith Show Caller within 24h.
                 </span>
               </div>
             </form>
@@ -327,7 +324,7 @@ export function CommissionBrief() {
               ) : (
                 <div className="font-mono text-[11px] sm:text-xs text-[#F7F9F5]/60 flex flex-wrap items-center justify-between gap-2">
                   <span>DIRECT LINE // +41 44 580 29 10</span>
-                  <span className="text-[#9ED4A8]">DECK@EXCELSHEET.CO</span>
+                  <span className="text-[#9ED4A8]">DECK@excelswith.CO</span>
                 </div>
               )}
             </div>
