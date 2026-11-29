@@ -1,26 +1,240 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap");
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --bg-chalk: #eef2ec;
+  --bg-bone: #f7f9f5;
+  --bg-forest: #0f1d17;
+  --bg-cedar: #162920;
+  --ink-primary: #0f1d17;
+  --ink-muted: #52645a;
+  --accent-emerald: #1e6b45;
+  --accent-leaf: #5cb87e;
+  --accent-moss: #8ea64b;
+  --rule-dark: rgba(15, 29, 23, 0.14);
+  --rule-light: rgba(247, 249, 245, 0.14);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-chalk);
+  --color-foreground: var(--ink-primary);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Editorial drafting grid surfaces */
+.drafting-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 29, 23, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 29, 23, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.drafting-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(247, 249, 245, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(247, 249, 245, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Architectural chamfered button & card geometry (zero normal curved corners) */
+.clip-chamfer {
+  clip-path: polygon(
+    12px 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%,
+    0 12px
+  );
+}
+
+.clip-chamfer-sm {
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%,
+    0 8px
+  );
+}
+
+.clip-ticket-left {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(50% - 6px),
+    calc(100% - 5px) 50%,
+    100% calc(50% + 6px),
+    100% 100%,
+    0 100%,
+    0 8px,
+    8px 0
+  );
+}
+
+.clip-ticket-right {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% 100%,
+    0 100%,
+    0 calc(50% + 6px),
+    5px 50%,
+    0 calc(50% - 6px)
+  );
+}
+
+/* Innovative Event-Production Animations */
+@keyframes stageCurtainWipe {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    clip-path: inset(0 0 0% 0);
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes riggingLineDraw {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes splitFlapReveal {
+  0% {
+    opacity: 0;
+    transform: perspective(600px) rotateX(-55deg) translateY(-6px);
+  }
+  65% {
+    opacity: 1;
+    transform: perspective(600px) rotateX(8deg) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(600px) rotateX(0deg) translateY(0);
+  }
+}
+
+@keyframes beamSway {
+  0%,
+  100% {
+    transform: rotate(-4deg) scaleY(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: rotate(4deg) scaleY(1.04);
+    opacity: 0.62;
+  }
+}
+
+@keyframes beamSwayCounter {
+  0%,
+  100% {
+    transform: rotate(5deg) scaleY(1.02);
+    opacity: 0.36;
+  }
+  50% {
+    transform: rotate(-5deg) scaleY(0.98);
+    opacity: 0.56;
+  }
+}
+
+@keyframes marqueeRoll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes blueprintStroke {
+  0% {
+    stroke-dashoffset: 620;
+    opacity: 0.25;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes pulseBeacon {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.75);
+  }
+}
+
+.animate-curtain {
+  animation: stageCurtainWipe 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-rigging-draw {
+  transform-origin: left center;
+  animation: riggingLineDraw 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-split-flap {
+  transform-origin: top center;
+  animation: splitFlapReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-beam-sway {
+  transform-origin: top center;
+  animation: beamSway 7s ease-in-out infinite;
+}
+
+.animate-beam-sway-counter {
+  transform-origin: top center;
+  animation: beamSwayCounter 8.5s ease-in-out infinite;
+}
+
+.animate-marquee {
+  animation: marqueeRoll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-blueprint-stroke {
+  stroke-dasharray: 620;
+  animation: blueprintStroke 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-beacon {
+  animation: pulseBeacon 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-curtain,
+  .animate-rigging-draw,
+  .animate-split-flap,
+  .animate-beam-sway,
+  .animate-beam-sway-counter,
+  .animate-marquee,
+  .animate-blueprint-stroke,
+  .animate-beacon {
+    animation: none !important;
+  }
 }
