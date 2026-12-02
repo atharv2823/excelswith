@@ -136,7 +136,7 @@ export function ExcelSwitchLoader({
                 <span>EXCELSWITCH {"//"} STAGE INIT</span>
               </div> */}
 
-              <button
+              {/* <button
                 type="button"
                 onClick={dismissLoader}
                 className={`fixed bottom-6 right-6 z-10 cursor-pointer rounded-full border px-4 py-2 font-mono text-xs font-semibold transition-all ${
@@ -146,7 +146,7 @@ export function ExcelSwitchLoader({
                 }`}
               >
                 Skip Intro →
-              </button>
+              </button> */}
             </>
           )}
 
