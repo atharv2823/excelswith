@@ -14,6 +14,7 @@ interface WalkZone {
 
 interface Waypoint {
   label: string;
+  shortLabel: string;
   progress: number;
 }
 
@@ -86,9 +87,9 @@ const WALK_ZONES: WalkZone[] = [
 ];
 
 const WAYPOINTS: Waypoint[] = [
-  { label: "01 · Red Carpet Start", progress: 0 },
-  { label: "02 · Green Mat Seating", progress: 0.42 },
-  { label: "03 · 3D Carpeted Stage", progress: 0.88 },
+  { label: "01 · Red Carpet Start", shortLabel: "01 · Carpet", progress: 0 },
+  { label: "02 · Green Mat Seating", shortLabel: "02 · Seating", progress: 0.42 },
+  { label: "03 · 3D Carpeted Stage", shortLabel: "03 · Stage", progress: 0.88 },
 ];
 
 const BANNER_SETS: BannerSet[] = [
@@ -131,12 +132,14 @@ export function HeroStage({
   const fillRef = useRef<HTMLDivElement | null>(null);
   const trackBarRef = useRef<HTMLDivElement | null>(null);
   const progressRef = useRef<number>(0);
-  const autoWalkRef = useRef<boolean>(true);
+  const autoWalkRef = useRef<boolean>(false);
   const activeZoneRef = useRef<number>(0);
   const walkedPastStartRef = useRef<boolean>(false);
+  const isScrubbingRef = useRef<boolean>(false);
+  const pointerTiltRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const [isAutoWalking, setIsAutoWalking] = useState<boolean>(true);
+  const [isAutoWalking, setIsAutoWalking] = useState<boolean>(false);
   const [hasWalked, setHasWalked] = useState<boolean>(false);
   const [activeZoneIdx, setActiveZoneIdx] = useState<number>(0);
   const [toastMessage, setToastMessage] = useState<string>("");
@@ -178,8 +181,6 @@ export function HeroStage({
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    let pointerX = 0;
-    let pointerY = 0;
     let smoothPointerX = 0;
     let smoothPointerY = 0;
     let rafId: number | null = null;
@@ -204,8 +205,8 @@ export function HeroStage({
         setIsAutoWalking(false);
       }
 
-      smoothPointerX += (pointerX - smoothPointerX) * 0.08;
-      smoothPointerY += (pointerY - smoothPointerY) * 0.08;
+      smoothPointerX += (pointerTiltRef.current.x - smoothPointerX) * 0.08;
+      smoothPointerY += (pointerTiltRef.current.y - smoothPointerY) * 0.08;
 
       const isVisible =
         wrapperRef.current !== null && wrapperRef.current.offsetParent !== null;
@@ -276,12 +277,21 @@ export function HeroStage({
     };
 
     const onMouseMove = (e: MouseEvent) => {
-      pointerX = (e.clientX / window.innerWidth) * 2 - 1;
-      pointerY = (e.clientY / window.innerHeight) * 2 - 1;
+      pointerTiltRef.current.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointerTiltRef.current.y = (e.clientY / window.innerHeight) * 2 - 1;
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      const touch = e.touches[0];
+      if (!touch) return;
+      pointerTiltRef.current.x = (touch.clientX / window.innerWidth) * 2 - 1;
+      pointerTiltRef.current.y = (touch.clientY / window.innerHeight) * 2 - 1;
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("mousemove", onMouseMove, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    onScroll();
     rafId = requestAnimationFrame(renderFrame);
 
     return () => {
@@ -289,6 +299,7 @@ export function HeroStage({
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("touchmove", onTouchMove);
     };
   }, [standalone]);
 
@@ -310,15 +321,6 @@ export function HeroStage({
     }
   };
 
-  const handleToggleAutoWalk = () => {
-    if (progressRef.current >= 0.99) {
-      progressRef.current = 0;
-    }
-    const next = !autoWalkRef.current;
-    autoWalkRef.current = next;
-    setIsAutoWalking(next);
-  };
-
   const handleResetEntrance = () => {
     autoWalkRef.current = false;
     setIsAutoWalking(false);
@@ -326,14 +328,47 @@ export function HeroStage({
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleTrackBarClick = (e: React.MouseEvent<HTMLDivElement>) => {
+  const scrubToClientX = (clientX: number, smoothScroll = false) => {
     if (!trackBarRef.current) return;
     const rect = trackBarRef.current.getBoundingClientRect();
     const ratio = Math.min(
       1,
-      Math.max(0, (e.clientX - rect.left) / rect.width)
+      Math.max(0, (clientX - rect.left) / rect.width)
     );
-    jumpToProgress(ratio);
+    autoWalkRef.current = false;
+    setIsAutoWalking(false);
+    progressRef.current = ratio;
+
+    const wrapper = wrapperRef.current;
+    if (wrapper && !standalone && smoothScroll) {
+      const scrollable = wrapper.offsetHeight - window.innerHeight;
+      if (scrollable > 0) {
+        window.scrollTo({
+          top: wrapper.offsetTop + ratio * scrollable,
+          behavior: "smooth",
+        });
+      }
+    }
+  };
+
+  const handleTrackPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    isScrubbingRef.current = true;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    scrubToClientX(e.clientX, false);
+  };
+
+  const handleTrackPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isScrubbingRef.current) return;
+    scrubToClientX(e.clientX, false);
+  };
+
+  const handleTrackPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isScrubbingRef.current) return;
+    isScrubbingRef.current = false;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    scrubToClientX(e.clientX, true);
   };
 
   const handlePrimaryCta = () => {
@@ -367,7 +402,8 @@ export function HeroStage({
           <div className="es-hangar-atmosphere" />
 
           <div ref={worldRef} className="es-world-3d">
-            <div ref={trackRef} className="es-corridor-track">
+            <div className="es-scene-scaler">
+              <div ref={trackRef} className="es-corridor-track">
               {/* Single Continuous Dark-Gray German Hangar Dome Shade & Enclosure */}
               <div className="es-continuous-dome-shell">
                 <div className="es-dome-slope-left" />
@@ -547,36 +583,24 @@ export function HeroStage({
                   <div className="es-floral-planter" />
                 </div>
               </div>
+              </div>
             </div>
           </div>
 
           {/* Transparent Foreground Hero UI & Walkthrough HUD */}
           <div className="es-hero-ui">
-            <div className="es-hero-top-bar">
+            {/* <div className="es-hero-top-bar">
               <div className="es-brand-pill">
                 <span className="es-brand-dot" />
-                <span>
-                  {brandName} · German Hangar &amp; Event Pavilions
+                <span className="truncate">
+                  {brandName}
+                  <span className="hidden sm:inline">
+                    {" "}
+                    · German Hangar &amp; Event Pavilions
+                  </span>
                 </span>
               </div>
-
-              <div className="es-walk-controls">
-                <button
-                  type="button"
-                  onClick={handleToggleAutoWalk}
-                  className={`es-ctrl-btn ${isAutoWalking ? "is-active" : ""}`}
-                >
-                  {isAutoWalking ? "❚❚ Walking..." : "▶ Auto-Walk"}
-                </button>
-                <button
-                  type="button"
-                  onClick={handleResetEntrance}
-                  className="es-ctrl-btn"
-                >
-                  ↺ Entrance
-                </button>
-              </div>
-            </div>
+            </div> */}
 
             <div
               className={`es-hero-center-copy ${
@@ -608,7 +632,7 @@ export function HeroStage({
               </div> */}
             </div>
 
-            <div className="es-hero-bottom-hud">
+            <div className="es-hero-bottom-hud hidden lg:flex">
               <div className="es-waypoints">
                 {WAYPOINTS.map((wp, i) => (
                   <button
@@ -619,20 +643,26 @@ export function HeroStage({
                       activeZoneIdx >= i ? "is-reached" : ""
                     }`}
                   >
-                    {wp.label}
+                    <span className="sm:hidden">{wp.shortLabel}</span>
+                    <span className="hidden sm:inline">{wp.label}</span>
                   </button>
                 ))}
               </div>
               <div
                 ref={trackBarRef}
-                onClick={handleTrackBarClick}
+                onPointerDown={handleTrackPointerDown}
+                onPointerMove={handleTrackPointerMove}
+                onPointerUp={handleTrackPointerUp}
+                onPointerCancel={handleTrackPointerUp}
                 className="es-walk-track-bar"
-                title="Click anywhere on bar to jump to point in walkthrough"
+                title="Drag or tap anywhere to jump in walkthrough"
               >
-                <div ref={fillRef} className="es-walk-track-fill" />
+                <div className="es-walk-track-rail">
+                  <div ref={fillRef} className="es-walk-track-fill" />
+                </div>
               </div>
               <div className="es-scroll-hint">
-                Walking automatically · Scroll or click bar to control pace
+                <span>Scroll or drag bar to control walkthrough</span>
               </div>
             </div>
           </div>
@@ -642,27 +672,27 @@ export function HeroStage({
       {/* 2. Below-the-Fold Architectural Showcase */}
       <section
         id="architectural-specs"
-        className="relative z-20 bg-white border-t border-[#AFCA07]/40 px-6 py-20 sm:py-24"
+        className="relative z-20 bg-white border-t border-[#AFCA07]/40 px-4 sm:px-6 lg:px-8 py-16 sm:py-24"
       >
-        <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div className="max-w-[1400px] mx-auto">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-14">
             <div>
               <span className="inline-block px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-widest uppercase bg-[#AFCA07]/20 text-[#4E5C00] border border-[#AFCA07]/50 mb-4">
                 Turnkey Spatial Engineering
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#151912]">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#151912]">
                 Continuous German Hangar Domes &amp;{" "}
                 <span className="text-[#6E8000]">Bespoke</span> Event Arenas
               </h2>
             </div>
-            <p className="text-sm sm:text-base text-[#4A5244] max-w-md leading-relaxed">
+            <p className="text-base sm:text-lg text-[#4A5244] max-w-lg leading-relaxed">
               Engineered with a single continuous dark-gray pitched dome canopy,
               full-length green seating mats beneath every chair row, a plush
               red carpet aisle from start to stage, and suspended event banners.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <div className="rounded-3xl bg-[#F9FAF6] border border-[#151912]/10 overflow-hidden hover:border-[#AFCA07] transition-all shadow-sm">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
