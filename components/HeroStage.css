@@ -110,13 +110,15 @@
 .es-dome-slope-left {
   left: -600px;
   transform-origin: right top;
-  transform: translateZ(880px) rotateX(90deg) rotateY(-19.5deg);
+  transform: translateZ(880px) rotateX(-90deg) rotateY(19.5deg);
+  backface-visibility: visible;
 }
 
 .es-dome-slope-right {
   left: -35px;
   transform-origin: left top;
-  transform: translateZ(880px) rotateX(90deg) rotateY(19.5deg);
+  transform: translateZ(880px) rotateX(-90deg) rotateY(-19.5deg);
+  backface-visibility: visible;
   background:
     repeating-linear-gradient(
       0deg,
@@ -141,7 +143,8 @@
   width: 28px;
   height: 5300px;
   transform-origin: top center;
-  transform: translateZ(880px) rotateX(90deg);
+  transform: translateZ(880px) rotateX(-90deg);
+  backface-visibility: visible;
   background: linear-gradient(90deg, #1b1e22 0%, #68717d 50%, #1b1e22 100%);
   box-shadow: 0 6px 26px rgba(175, 202, 7, 0.35);
 }
@@ -309,16 +312,17 @@
   width: 1200px;
   height: 5300px;
   transform-origin: top center;
-  transform: translateZ(880px) rotateX(90deg);
+  transform: translateZ(880px) rotateX(-90deg);
+  backface-visibility: visible;
   background: linear-gradient(
     90deg,
     #262b27 0%,
     #262b27 2%,
-    #5c7500 2.2%,
-    #7ea100 3%,
-    #9ec206 15.5%,
-    #7ea100 28%,
-    #5c7500 28.8%,
+    #4b7a00 2.2%,
+    #7ea603 3%,
+    #afca07 15.5%,
+    #7ea603 28%,
+    #4b7a00 28.8%,
     #f3f6ee 29%,
     #f3f6ee 30.2%,
     #ffd43b 30.4%,
@@ -332,15 +336,64 @@
     #ffd43b 69.6%,
     #f3f6ee 69.8%,
     #f3f6ee 71%,
-    #5c7500 71.2%,
-    #7ea100 72%,
-    #9ec206 84.5%,
-    #7ea100 97%,
-    #5c7500 97.8%,
+    #4b7a00 71.2%,
+    #7ea603 72%,
+    #afca07 84.5%,
+    #7ea603 97%,
+    #4b7a00 97.8%,
     #262b27 98%,
     #262b27 100%
   );
   box-shadow: inset 0 0 110px rgba(17, 21, 14, 0.16);
+}
+
+/* Raised 3D Green Carpet Mats positioned directly beneath Left & Right Chair Rows */
+.es-side-mat-left,
+.es-side-mat-right {
+  position: absolute;
+  top: 245px;
+  width: 294px;
+  height: 5260px;
+  transform-origin: top center;
+  transform: translateZ(880px) rotateX(-90deg);
+  backface-visibility: visible;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.14) 0px,
+      rgba(255, 255, 255, 0.14) 2px,
+      transparent 2px,
+      transparent 16px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(21, 25, 18, 0.08) 0px,
+      rgba(21, 25, 18, 0.08) 2px,
+      transparent 2px,
+      transparent 14px
+    ),
+    linear-gradient(
+      90deg,
+      #4b7a00 0%,
+      #78a302 12%,
+      #afca07 50%,
+      #78a302 88%,
+      #4b7a00 100%
+    );
+  border-left: 4px solid #d7ec4f;
+  border-right: 4px solid #d7ec4f;
+  box-shadow:
+    inset 0 0 36px rgba(21, 25, 18, 0.22),
+    0 6px 22px rgba(21, 25, 18, 0.28);
+  pointer-events: none;
+}
+
+.es-side-mat-left {
+  left: -576px;
+}
+
+.es-side-mat-right {
+  left: 282px;
 }
 
 .es-carpet-weave {
@@ -366,7 +419,7 @@
 .es-chair-slice {
   position: absolute;
   left: -600px;
-  top: 170px;
+  top: 163px;
   width: 1200px;
   height: 82px;
   transform-style: preserve-3d;
@@ -380,17 +433,31 @@
   display: flex;
   align-items: flex-end;
   gap: 10px;
+  padding: 0 8px 6px;
+}
+
+.es-chair-row-carpet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #5d8400 0%, #98be04 50%, #5d8400 100%);
+  border-top: 2px solid #d7ec4f;
+  box-shadow: 0 4px 12px rgba(21, 25, 18, 0.32);
 }
 
 .es-chair-bank-left {
-  left: 42px;
+  left: 34px;
 }
 .es-chair-bank-right {
-  right: 42px;
+  right: 34px;
 }
 
 .es-chair {
   position: relative;
+  z-index: 1;
   width: 46px;
   height: 76px;
   display: flex;
@@ -820,11 +887,43 @@
 
 .es-hero-center-copy {
   max-width: 740px;
-  margin: 0 auto auto;
+  margin: auto;
   padding: 10px 18px;
   background: transparent;
   text-align: center;
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* When walkthrough starts, dock the zone copy neatly at the top so the 3D hangar & stage stay clear */
+.es-hero-center-copy.es-hero-center-copy--top {
+  max-width: 960px;
+  margin: 4px auto auto;
+  padding: 6px 16px;
+}
+
+.es-hero-center-copy--top .es-zone-tag {
+  margin-bottom: 6px;
+  padding: 4px 13px;
+  font-size: 10px;
+}
+
+.es-hero-center-copy--top .es-hero-headline {
+  margin-bottom: 4px;
+  font-size: clamp(22px, 2.7vw, 34px);
+  line-height: 1.08;
+}
+
+.es-hero-center-copy--top .es-hero-subcopy {
+  margin-bottom: 10px;
+  max-width: 680px;
+  font-size: clamp(12px, 1.05vw, 14px);
+  line-height: 1.4;
+}
+
+.es-hero-center-copy--top .es-cta-primary,
+.es-hero-center-copy--top .es-cta-secondary {
+  padding: 9px 18px;
+  font-size: 12px;
 }
 
 .es-zone-tag {

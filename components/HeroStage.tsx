@@ -133,9 +133,11 @@ export function HeroStage({
   const progressRef = useRef<number>(0);
   const autoWalkRef = useRef<boolean>(true);
   const activeZoneRef = useRef<number>(0);
+  const walkedPastStartRef = useRef<boolean>(false);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [isAutoWalking, setIsAutoWalking] = useState<boolean>(true);
+  const [hasWalked, setHasWalked] = useState<boolean>(false);
   const [activeZoneIdx, setActiveZoneIdx] = useState<number>(0);
   const [toastMessage, setToastMessage] = useState<string>("");
   const [toastVisible, setToastVisible] = useState<boolean>(false);
@@ -218,6 +220,12 @@ export function HeroStage({
       }
 
       const p = progressRef.current;
+      const pastStart = p > 0.01;
+      if (pastStart !== walkedPastStartRef.current) {
+        walkedPastStartRef.current = pastStart;
+        setHasWalked(pastStart);
+      }
+
       const zPos = p * maxTravelZ;
       const stridePhase = zPos * 0.022;
       const bobY = Math.abs(Math.sin(stridePhase)) * -7;
@@ -345,6 +353,7 @@ export function HeroStage({
   };
 
   const activeZone = WALK_ZONES[activeZoneIdx] ?? WALK_ZONES[0];
+  const isDockedTop = isAutoWalking || hasWalked;
 
   return (
     <div id="hero-console">
@@ -373,6 +382,10 @@ export function HeroStage({
                 <div className="es-carpet-weave" />
               </div>
 
+              {/* Dedicated Raised 3D Green Mats directly below Left & Right Chair Rows */}
+              <div className="es-side-mat-left" aria-hidden="true" />
+              <div className="es-side-mat-right" aria-hidden="true" />
+
               {/* Continuous Rows of White & Lime Banquet Chairs atop Green Mats */}
               {chairSlices.map((z) => (
                 <div
@@ -381,6 +394,7 @@ export function HeroStage({
                   style={{ transform: `translateZ(${z}px)` }}
                 >
                   <div className="es-chair-bank-left">
+                    <div className="es-chair-row-carpet" aria-hidden="true" />
                     {CHAIR_INDICES.map((c) => (
                       <div key={c} className="es-chair">
                         <div className="es-chair-back" />
@@ -389,6 +403,7 @@ export function HeroStage({
                     ))}
                   </div>
                   <div className="es-chair-bank-right">
+                    <div className="es-chair-row-carpet" aria-hidden="true" />
                     {CHAIR_INDICES.map((c) => (
                       <div key={c} className="es-chair">
                         <div className="es-chair-back" />
@@ -563,7 +578,11 @@ export function HeroStage({
               </div>
             </div>
 
-            <div className="es-hero-center-copy">
+            <div
+              className={`es-hero-center-copy ${
+                isDockedTop ? "es-hero-center-copy--top" : ""
+              }`}
+            >
               <div className="es-zone-tag">{activeZone.tag}</div>
               <h1 className="es-hero-headline">
                 {activeZone.headlinePrefix}
@@ -571,7 +590,7 @@ export function HeroStage({
                 {activeZone.headlineSuffix}
               </h1>
               <p className="es-hero-subcopy">{activeZone.subcopy}</p>
-              <div className="es-hero-cta-row">
+              {/* <div className="es-hero-cta-row">
                 <button
                   type="button"
                   onClick={handlePrimaryCta}
@@ -586,7 +605,7 @@ export function HeroStage({
                 >
                   {secondaryCtaText}
                 </button>
-              </div>
+              </div> */}
             </div>
 
             <div className="es-hero-bottom-hud">
