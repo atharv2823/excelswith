@@ -45,11 +45,11 @@ function getSeenServerSnapshot() {
 export function ExcelSwitchLoader({
   children,
   size = 148,
-  speed = 1,
+  speed = 0.85,
   showText = true,
   light = true,
   inline = false,
-  durationMs = 4500,
+  durationMs = 3400,
 }) {
   const uid = useId().replace(/:/g, "");
   const gooFilterId = `es-orbital-goo-${uid}`;
@@ -98,6 +98,7 @@ export function ExcelSwitchLoader({
     const removeTimer = setTimeout(() => {
       document.documentElement.style.overflow = "";
       setFinished(true);
+      window.dispatchEvent(new Event("resize"));
     }, 680);
 
     return () => clearTimeout(removeTimer);
@@ -315,9 +316,14 @@ export function ExcelSwitchLoader({
 
       {children ? (
         <div
-          hidden={hideSite}
           aria-hidden={hideSite || undefined}
-          className={hideSite ? "hidden" : finished ? "es-site-reveal" : undefined}
+          className={
+            hideSite
+              ? "opacity-0 pointer-events-none select-none"
+              : finished
+                ? "es-site-reveal"
+                : undefined
+          }
         >
           {children}
         </div>

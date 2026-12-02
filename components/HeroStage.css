@@ -24,6 +24,7 @@
 
 .es-walk-sticky {
   --es-scene-scale: 1;
+  --es-scene-z-scale: 1;
   position: sticky;
   top: 0;
   width: 100%;
@@ -40,32 +41,36 @@
   );
 }
 
-/* Viewport-adaptive 3D perspective & uniform corridor scaling */
+/* Viewport-adaptive 3D perspective & corridor scaling (keeps Z projection intact on mobile) */
 @media (max-width: 1279px) {
   .es-walk-sticky {
     --es-scene-scale: 0.86;
-    perspective: 820px;
+    --es-scene-z-scale: 0.92;
+    perspective: 900px;
   }
 }
 
 @media (max-width: 1023px) {
   .es-walk-sticky {
     --es-scene-scale: 0.68;
-    perspective: 700px;
+    --es-scene-z-scale: 0.78;
+    perspective: 880px;
   }
 }
 
 @media (max-width: 639px) {
   .es-walk-sticky {
-    --es-scene-scale: 0.44;
-    perspective: 520px;
+    --es-scene-scale: 0.43;
+    --es-scene-z-scale: 0.62;
+    perspective: 860px;
   }
 }
 
 @media (max-width: 400px) {
   .es-walk-sticky {
-    --es-scene-scale: 0.37;
-    perspective: 460px;
+    --es-scene-scale: 0.36;
+    --es-scene-z-scale: 0.56;
+    perspective: 840px;
   }
 }
 
@@ -97,7 +102,7 @@
   z-index: 2;
 }
 
-/* Uniform 3D Scaler so full hangar, green chair mats & red carpet fit mobile/tablet/laptop */
+/* Responsive 3D Scaler so full hangar, green chair mats & red carpet fit mobile/tablet/laptop */
 .es-scene-scaler {
   position: absolute;
   left: 50%;
@@ -108,7 +113,7 @@
   transform: scale3d(
     var(--es-scene-scale),
     var(--es-scene-scale),
-    var(--es-scene-scale)
+    var(--es-scene-z-scale)
   );
 }
 
@@ -130,30 +135,30 @@
 }
 
 /* ==========================================================================
-   1. SINGLE CONTINUOUS DARK-GRAY GERMAN HANGAR DOME CANOPY & WALLS
+   1. MODULAR PER-BAY DARK-GRAY GERMAN HANGAR DOME, WALLS & TRUSSES (< 4096px)
    ========================================================================== */
-.es-continuous-dome-shell {
+.es-hangar-bay {
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 0;
-  height: 0;
+  left: -640px;
+  top: -430px;
+  width: 1280px;
+  height: 770px;
   transform-style: preserve-3d;
   pointer-events: none;
 }
 
-.es-dome-slope-left,
-.es-dome-slope-right {
+.es-bay-dome-left,
+.es-bay-dome-right {
   position: absolute;
-  top: -395px;
+  top: 35px;
   width: 635px;
-  height: 5300px;
+  height: 524px;
   background:
     repeating-linear-gradient(
       0deg,
-      rgba(255, 255, 255, 0.08) 0px,
-      rgba(255, 255, 255, 0.08) 4px,
-      transparent 4px,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 3px,
+      transparent 3px,
       transparent 260px
     ),
     linear-gradient(
@@ -163,28 +168,27 @@
       #474d56 85%,
       #58606b 100%
     );
-  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.45);
+  border-top: 2px solid rgba(255, 255, 255, 0.08);
   border-bottom: 3px solid rgba(175, 202, 7, 0.35);
+  backface-visibility: visible;
 }
 
-.es-dome-slope-left {
-  left: -600px;
+.es-bay-dome-left {
+  left: 40px;
   transform-origin: right top;
-  transform: translateZ(880px) rotateX(-90deg) rotateY(19.5deg);
-  backface-visibility: visible;
+  transform: rotateX(-90deg) rotateY(19.5deg);
 }
 
-.es-dome-slope-right {
-  left: -35px;
+.es-bay-dome-right {
+  left: 605px;
   transform-origin: left top;
-  transform: translateZ(880px) rotateX(-90deg) rotateY(-19.5deg);
-  backface-visibility: visible;
+  transform: rotateX(-90deg) rotateY(-19.5deg);
   background:
     repeating-linear-gradient(
       0deg,
-      rgba(255, 255, 255, 0.08) 0px,
-      rgba(255, 255, 255, 0.08) 4px,
-      transparent 4px,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 3px,
+      transparent 3px,
       transparent 260px
     ),
     linear-gradient(
@@ -196,24 +200,23 @@
     );
 }
 
-.es-dome-apex-ridge {
+.es-bay-apex {
   position: absolute;
-  left: -14px;
-  top: -398px;
+  left: 626px;
+  top: 32px;
   width: 28px;
-  height: 5300px;
+  height: 524px;
   transform-origin: top center;
-  transform: translateZ(880px) rotateX(-90deg);
+  transform: rotateX(-90deg);
   backface-visibility: visible;
   background: linear-gradient(90deg, #1b1e22 0%, #68717d 50%, #1b1e22 100%);
-  box-shadow: 0 6px 26px rgba(175, 202, 7, 0.35);
 }
 
-.es-dome-wall-left,
-.es-dome-wall-right {
+.es-bay-wall-left,
+.es-bay-wall-right {
   position: absolute;
-  top: -195px;
-  width: 5300px;
+  top: 235px;
+  width: 524px;
   height: 455px;
   background:
     repeating-linear-gradient(
@@ -226,29 +229,17 @@
     linear-gradient(180deg, #2b3036 0%, #3a4048 52%, #22262b 100%);
   border-top: 3px solid #59616c;
   border-bottom: 3px solid #afca07;
-}
-
-.es-dome-wall-left {
-  left: -600px;
   transform-origin: left center;
-  transform: translateZ(880px) rotateY(90deg);
+  transform: rotateY(90deg);
+  backface-visibility: visible;
 }
 
-.es-dome-wall-right {
-  left: 600px;
-  transform-origin: left center;
-  transform: translateZ(880px) rotateY(90deg);
+.es-bay-wall-left {
+  left: 40px;
 }
 
-/* Structural Aluminum Truss Ribs & Suspended Banners */
-.es-hangar-bay {
-  position: absolute;
-  left: -640px;
-  top: -430px;
-  width: 1280px;
-  height: 770px;
-  transform-style: preserve-3d;
-  pointer-events: none;
+.es-bay-wall-right {
+  left: 1240px;
 }
 
 .es-truss-left,
@@ -315,7 +306,7 @@
   background: #ffffff;
   border: 1px solid rgba(17, 21, 14, 0.14);
   border-top: 5px solid #afca07;
-  box-shadow: 0 18px 34px rgba(17, 21, 14, 0.22);
+  box-shadow: 0 12px 24px rgba(17, 21, 14, 0.18);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -363,59 +354,66 @@
 }
 
 /* ==========================================================================
-   2. CONTINUOUS GREEN CHAIR MATS + FULL-LENGTH RED CARPET FROM START TO STAGE
+   2. MODULAR PER-BAY GREEN CHAIR MATS + FULL-LENGTH RED CARPET FLOOR (< 4096px)
    ========================================================================== */
-.es-carpet-floor {
+.es-bay-floor {
   position: absolute;
-  left: -600px;
-  top: 250px;
+  left: 40px;
+  top: 680px;
   width: 1200px;
-  height: 5300px;
+  height: 524px;
   transform-origin: top center;
-  transform: translateZ(880px) rotateX(-90deg);
+  transform: rotateX(-90deg);
   backface-visibility: visible;
-  background: linear-gradient(
-    90deg,
-    #262b27 0%,
-    #262b27 2%,
-    #4b7a00 2.2%,
-    #7ea603 3%,
-    #afca07 15.5%,
-    #7ea603 28%,
-    #4b7a00 28.8%,
-    #f3f6ee 29%,
-    #f3f6ee 30.2%,
-    #ffd43b 30.4%,
-    #ffd43b 31.1%,
-    #8f1120 31.4%,
-    #bd182b 42%,
-    #dc2338 50%,
-    #bd182b 58%,
-    #8f1120 68.6%,
-    #ffd43b 68.9%,
-    #ffd43b 69.6%,
-    #f3f6ee 69.8%,
-    #f3f6ee 71%,
-    #4b7a00 71.2%,
-    #7ea603 72%,
-    #afca07 84.5%,
-    #7ea603 97%,
-    #4b7a00 97.8%,
-    #262b27 98%,
-    #262b27 100%
-  );
-  box-shadow: inset 0 0 110px rgba(17, 21, 14, 0.16);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.12) 0px,
+      rgba(255, 255, 255, 0.12) 2px,
+      transparent 2px,
+      transparent 16px
+    ),
+    linear-gradient(
+      90deg,
+      #262b27 0%,
+      #262b27 2%,
+      #4b7a00 2.2%,
+      #7ea603 3%,
+      #afca07 15.5%,
+      #7ea603 28%,
+      #4b7a00 28.8%,
+      #f3f6ee 29%,
+      #f3f6ee 30.2%,
+      #ffd43b 30.4%,
+      #ffd43b 31.1%,
+      #8f1120 31.4%,
+      #bd182b 42%,
+      #dc2338 50%,
+      #bd182b 58%,
+      #8f1120 68.6%,
+      #ffd43b 68.9%,
+      #ffd43b 69.6%,
+      #f3f6ee 69.8%,
+      #f3f6ee 71%,
+      #4b7a00 71.2%,
+      #7ea603 72%,
+      #afca07 84.5%,
+      #7ea603 97%,
+      #4b7a00 97.8%,
+      #262b27 98%,
+      #262b27 100%
+    );
 }
 
 /* Raised 3D Green Carpet Mats positioned directly beneath Left & Right Chair Rows */
-.es-side-mat-left,
-.es-side-mat-right {
+.es-bay-mat-left,
+.es-bay-mat-right {
   position: absolute;
-  top: 245px;
+  top: 675px;
   width: 294px;
-  height: 5260px;
+  height: 524px;
   transform-origin: top center;
-  transform: translateZ(880px) rotateX(-90deg);
+  transform: rotateX(-90deg);
   backface-visibility: visible;
   background:
     repeating-linear-gradient(
@@ -424,13 +422,6 @@
       rgba(255, 255, 255, 0.14) 2px,
       transparent 2px,
       transparent 16px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(21, 25, 18, 0.08) 0px,
-      rgba(21, 25, 18, 0.08) 2px,
-      transparent 2px,
-      transparent 14px
     ),
     linear-gradient(
       90deg,
@@ -442,46 +433,24 @@
     );
   border-left: 4px solid #d7ec4f;
   border-right: 4px solid #d7ec4f;
-  box-shadow:
-    inset 0 0 36px rgba(21, 25, 18, 0.22),
-    0 6px 22px rgba(21, 25, 18, 0.28);
   pointer-events: none;
 }
 
-.es-side-mat-left {
-  left: -576px;
+.es-bay-mat-left {
+  left: 64px;
 }
 
-.es-side-mat-right {
-  left: 282px;
+.es-bay-mat-right {
+  left: 922px;
 }
 
-.es-carpet-weave {
+.es-chair-row-overlay {
   position: absolute;
-  inset: 0;
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      rgba(255, 255, 255, 0.18) 0px,
-      rgba(255, 255, 255, 0.18) 2px,
-      transparent 2px,
-      transparent 14px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(17, 21, 14, 0.08) 0px,
-      rgba(17, 21, 14, 0.08) 2px,
-      transparent 2px,
-      transparent 10px
-    );
-}
-
-.es-chair-slice {
-  position: absolute;
-  left: -600px;
-  top: 163px;
-  width: 1200px;
+  left: 40px;
+  right: 40px;
+  bottom: 90px;
   height: 82px;
+  transform: translateZ(-250px);
   transform-style: preserve-3d;
   pointer-events: none;
 }
@@ -489,7 +458,7 @@
 .es-chair-bank-left,
 .es-chair-bank-right {
   position: absolute;
-  bottom: 2px;
+  bottom: 0;
   display: flex;
   align-items: flex-end;
   gap: 10px;
@@ -505,7 +474,6 @@
   border-radius: 4px;
   background: linear-gradient(90deg, #5d8400 0%, #98be04 50%, #5d8400 100%);
   border-top: 2px solid #d7ec4f;
-  box-shadow: 0 4px 12px rgba(21, 25, 18, 0.32);
 }
 
 .es-chair-bank-left {
@@ -555,6 +523,17 @@
   background: linear-gradient(180deg, #f9fbf6 0%, #dce3d3 100%);
   border: 1px solid rgba(17, 21, 14, 0.18);
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.28);
+}
+
+@media (max-width: 767px) {
+  .es-hanging-banner-left,
+  .es-hanging-banner-right,
+  .es-chair-back,
+  .es-chair-seat,
+  .es-stanchion-left,
+  .es-stanchion-right {
+    box-shadow: none;
+  }
 }
 
 .es-stanchion-left,
