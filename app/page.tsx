@@ -10,7 +10,7 @@ import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#F9FAF6] text-[#151912]">
+    <div className="min-h-screen flex flex-col overflow-x-clip bg-[#F9FAF6] text-[#151912]">
       <Navbar />
       <main className="flex-1">
         <HeroStage />

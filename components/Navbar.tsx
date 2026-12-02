@@ -415,12 +415,12 @@ export function Navbar() {
               </StageButton>
 
               {/* Mobile Quick CTA */}
-              <Link
+              {/* <Link
                 href="/#commission-brief"
                 className="sm:hidden rounded-full bg-[#AFCA07] px-4 py-2.5 text-xs font-sans font-bold text-[#151912] shadow-sm whitespace-nowrap"
               >
                 Book Show
-              </Link>
+              </Link> */}
 
               {/* Mobile & Tablet Menu Toggle (<lg) */}
               <button
@@ -493,33 +493,6 @@ export function Navbar() {
         {mobileOpen && (
           <div className="pointer-events-auto lg:hidden mx-auto mt-2.5 max-w-[1400px] rounded-3xl border border-[#151912]/10 bg-white/95 backdrop-blur-2xl p-5 sm:p-6 shadow-[0_24px_60px_rgba(21,25,18,0.14)] animate-split-flap max-h-[80vh] overflow-y-auto">
             <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#151912]/8 pb-4 font-mono text-xs">
-                <button
-                  type="button"
-                  onClick={cycleTelemetry}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#F1F3EB] px-3.5 py-1.5 text-[#151912]"
-                >
-                  <span className="h-2 w-2 rounded-full bg-[#AFCA07] animate-beacon" />
-                  <span>
-                    {telemetryMode === "timecode"
-                      ? `TC ${timecode}`
-                      : telemetryMode === "progress"
-                      ? `${scrollPercent}% Read`
-                      : "5-Ch Sync OK"}
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    openPalette();
-                  }}
-                  className="cursor-pointer rounded-full border border-[#AFCA07]/60 bg-[#AFCA07]/15 px-3.5 py-1.5 text-xs font-bold text-[#3F4B00]"
-                >
-                  Quick Jump ⌘K
-                </button>
-              </div>
 
               <nav
                 aria-label="Mobile and tablet navigation"

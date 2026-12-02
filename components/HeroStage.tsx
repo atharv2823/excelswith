@@ -1,401 +1,754 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import Image from "next/image";
-import { StageButton } from "./StageButton";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import "./HeroStage.css";
 
-interface CuePhase {
-  id: string;
-  code: string;
-  timeOffset: string;
-  label: string;
-  department: string;
-  headline: string;
-  summary: string;
-  rigPower: string;
-  cueSync: string;
-  guestFlow: string;
-  beamAngleLeft: number;
-  beamAngleRight: number;
-  warmthOpacity: number;
+interface WalkZone {
+  at: number;
+  tag: string;
+  headlinePrefix: string;
+  headlineAccent: string;
+  headlineSuffix: string;
+  subcopy: string;
 }
 
-const CUE_PHASES: CuePhase[] = [
+interface Waypoint {
+  label: string;
+  progress: number;
+}
+
+interface BannerSet {
+  leftImg: string;
+  leftFallback: string;
+  leftKicker: string;
+  leftTitle: string;
+  rightImg: string;
+  rightFallback: string;
+  rightKicker: string;
+  rightTitle: string;
+}
+
+interface HangarBay {
+  z: number;
+  set: BannerSet;
+  showBanners: boolean;
+}
+
+export interface HeroStageProps {
+  brandName?: string;
+  primaryCtaText?: string;
+  secondaryCtaText?: string;
+  stageTitleLead?: string;
+  stageTitleAccent?: string;
+  stageTitleEnd?: string;
+  standalone?: boolean;
+}
+
+const EVENT_PHOTOS = {
+  keynoteCrowd:
+    "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80",
+  expoHall:
+    "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1000&q=80",
+  galaStage:
+    "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1000&q=80",
+  networkingLounge:
+    "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=900&q=80",
+} as const;
+
+const WALK_ZONES: WalkZone[] = [
   {
-    id: "rigging",
-    code: "Cue 01",
-    timeOffset: "T-08:00:00",
-    label: "Load-In & Truss",
-    department: "CH-03 · Rigging & Power",
-    headline: "140 rigged ceiling points calibrated before dawn.",
-    summary:
-      "PE-stamped structural plots, silent chain hoists, and redundant 400A three-phase distribution laid cleanly beneath oak floor channels.",
-    rigPower: "18.4 kW / Load",
-    cueSync: "±0.2 mm Laser",
-    guestFlow: "Crew Only (42)",
-    beamAngleLeft: -16,
-    beamAngleRight: 18,
-    warmthOpacity: 0.42,
+    at: 0,
+    tag: "Zone 01 · Red Carpet & Green Seating Mats",
+    headlinePrefix: "Step Inside the ",
+    headlineAccent: "Clear-Span",
+    headlineSuffix: " Event Experience",
+    subcopy:
+      "Walk down the continuous red carpet aisle from the very entrance—flanked by lush green mats under every row of banquet chairs and a single dark-gray German Hangar dome.",
   },
   {
-    id: "acoustic",
-    code: "Cue 02",
-    timeOffset: "T-02:30:00",
-    label: "Acoustic Check",
-    department: "CH-02 · AV & Lighting",
-    headline: "Balanced stage wash tuned cleanly to room reverb.",
-    summary:
-      "Time-aligned line arrays swept across seating rakes while stage focus narrows to crisp architectural edge beams—zero glare, zero hum.",
-    rigPower: "32.8 kW / Wash",
-    cueSync: "±0.3 s Timecode",
-    guestFlow: "Rehearsal Hold",
-    beamAngleLeft: -8,
-    beamAngleRight: 10,
-    warmthOpacity: 0.65,
+    at: 0.35,
+    tag: "Zone 02 · Full-Length Green Mats & Banners",
+    headlinePrefix: "Engineered Pavilions for ",
+    headlineAccent: "Flagship",
+    headlineSuffix: " Gatherings",
+    subcopy:
+      "Unbroken green floor mats run beneath both seating wings from start to stage, framed by overhead event photography banners and gunmetal trusses.",
   },
   {
-    id: "ingress",
-    code: "Cue 03",
-    timeOffset: "T-00:45:00",
-    label: "Guest Ingress",
-    department: "CH-04 · Hospitality",
-    headline: "1,400 guests seated in 19 minutes without a queue.",
-    summary:
-      "Color-coded usher corridors, credentialed VIP green-room escorts, and ambient foyer soundscapes that pull energy toward the stage.",
-    rigPower: "41.0 kW / House",
-    cueSync: "74 Pax / Min",
-    guestFlow: "1,400 Guests",
-    beamAngleLeft: -12,
-    beamAngleRight: 14,
-    warmthOpacity: 0.78,
-  },
-  {
-    id: "keynote",
-    code: "Cue 04",
-    timeOffset: "T+00:00:00",
-    label: "Keynote Live",
-    department: "CH-01 · Show Caller",
-    headline: "Houselights dim in 4.2s. Spot hits center mark.",
-    summary:
-      "One voice on Comms Channel 01 locks audio, projection, lectern lift, and camera tally simultaneously—turning preparation into calm authority.",
-    rigPower: "54.6 kW / Show",
-    cueSync: "0.00 s Drift",
-    guestFlow: "Room Locked",
-    beamAngleLeft: -3,
-    beamAngleRight: 4,
-    warmthOpacity: 0.92,
+    at: 0.72,
+    tag: "Zone 03 · 3D Carpeted Main Keynote Stage",
+    headlinePrefix: "Arrive at the ",
+    headlineAccent: "Centerpiece",
+    headlineSuffix: " Destination Stage",
+    subcopy:
+      "Step up the crimson-and-gold stage stairs onto a full 3D carpeted stage deck framed by live LED screens, floral planters, and keynote podium.",
   },
 ];
 
-const MARQUEE_ITEMS = [
-  "ExcelSwith Live · Nordic Architecture Biennale · 4,200 Pax",
-  "Global Foundry Summit · Geneva",
-  "Solstice Philharmonic Gala · 640 Seats",
-  "Monolith Design Pavilion · Milan",
-  "Meridian Energy Forum · Singapore",
-  "Harbourfront Cultural Conclave · 8,500 Pax",
+const WAYPOINTS: Waypoint[] = [
+  { label: "01 · Red Carpet Start", progress: 0 },
+  { label: "02 · Green Mat Seating", progress: 0.42 },
+  { label: "03 · 3D Carpeted Stage", progress: 0.88 },
 ];
 
-export function HeroStage() {
-  const [activeCueIndex, setActiveCueIndex] = useState(3);
-  const [autoCycle, setAutoCycle] = useState(true);
+const BANNER_SETS: BannerSet[] = [
+  {
+    leftImg: EVENT_PHOTOS.expoHall,
+    leftFallback: "/images/production-gala.jpg",
+    leftKicker: "Hall A · Expo",
+    leftTitle: "Grand Exhibition",
+    rightImg: EVENT_PHOTOS.networkingLounge,
+    rightFallback: "/images/backstage-crew.jpg",
+    rightKicker: "VIP Lounge",
+    rightTitle: "Delegate Summit",
+  },
+  {
+    leftImg: EVENT_PHOTOS.keynoteCrowd,
+    leftFallback: "/images/hero-stage.jpg",
+    leftKicker: "Main Arena",
+    leftTitle: "Keynote Sessions",
+    rightImg: EVENT_PHOTOS.galaStage,
+    rightFallback: "/images/production-gala.jpg",
+    rightKicker: "Showcase",
+    rightTitle: "Live Stage Production",
+  },
+];
 
-  useEffect(() => {
-    if (!autoCycle) return;
-    const timer = setInterval(() => {
-      setActiveCueIndex((prev) => (prev + 1) % CUE_PHASES.length);
-    }, 5200);
-    return () => clearInterval(timer);
-  }, [autoCycle]);
+const CHAIR_INDICES = [0, 1, 2, 3, 4] as const;
 
-  const activeCue = CUE_PHASES[activeCueIndex];
+export function HeroStage({
+  brandName = "ExcelSwith",
+  primaryCtaText = "Explore Event Spaces",
+  secondaryCtaText = "Book Walkthrough",
+  stageTitleLead = "EXCEL ",
+  stageTitleAccent = "SWITCH",
+  stageTitleEnd = " ARENA",
+  standalone = false,
+}: HeroStageProps = {}) {
+  const wrapperRef = useRef<HTMLElement | null>(null);
+  const worldRef = useRef<HTMLDivElement | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const fillRef = useRef<HTMLDivElement | null>(null);
+  const trackBarRef = useRef<HTMLDivElement | null>(null);
+  const progressRef = useRef<number>(0);
+  const autoWalkRef = useRef<boolean>(true);
+  const activeZoneRef = useRef<number>(0);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const handleSelectCue = (idx: number) => {
-    setAutoCycle(false);
-    setActiveCueIndex(idx);
+  const [isAutoWalking, setIsAutoWalking] = useState<boolean>(true);
+  const [activeZoneIdx, setActiveZoneIdx] = useState<number>(0);
+  const [toastMessage, setToastMessage] = useState<string>("");
+  const [toastVisible, setToastVisible] = useState<boolean>(false);
+
+  const chairSlices = useMemo<number[]>(() => {
+    const rows: number[] = [];
+    for (let z = 620; z >= -4200; z -= 220) {
+      rows.push(z);
+    }
+    return rows;
+  }, []);
+
+  const hangarBays = useMemo<HangarBay[]>(() => {
+    const bays: HangarBay[] = [];
+    const bayCount = 19;
+    const baySpacing = 260;
+    for (let i = 0; i < bayCount; i++) {
+      const z = 520 - i * baySpacing;
+      const set = BANNER_SETS[Math.floor(i / 2) % BANNER_SETS.length];
+      const showBanners = i > 0 && i < bayCount - 1 && i % 2 === 1;
+      bays.push({ z, set, showBanners });
+    }
+    return bays;
+  }, []);
+
+  const showToast = (message: string) => {
+    setToastMessage(message);
+    setToastVisible(true);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => {
+      setToastVisible(false);
+    }, 3200);
   };
 
+  useEffect(() => {
+    const maxTravelZ = 3780;
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let pointerX = 0;
+    let pointerY = 0;
+    let smoothPointerX = 0;
+    let smoothPointerY = 0;
+    let rafId: number | null = null;
+
+    const updateZoneForProgress = (p: number) => {
+      let idx = 0;
+      for (let i = WALK_ZONES.length - 1; i >= 0; i--) {
+        if (p >= WALK_ZONES[i].at) {
+          idx = i;
+          break;
+        }
+      }
+      if (idx !== activeZoneRef.current) {
+        activeZoneRef.current = idx;
+        setActiveZoneIdx(idx);
+      }
+    };
+
+    const renderFrame = () => {
+      if (prefersReducedMotion && autoWalkRef.current) {
+        autoWalkRef.current = false;
+        setIsAutoWalking(false);
+      }
+
+      smoothPointerX += (pointerX - smoothPointerX) * 0.08;
+      smoothPointerY += (pointerY - smoothPointerY) * 0.08;
+
+      const isVisible =
+        wrapperRef.current !== null && wrapperRef.current.offsetParent !== null;
+
+      if (autoWalkRef.current && isVisible) {
+        progressRef.current += 0.0018;
+        if (progressRef.current >= 1) {
+          progressRef.current = 1;
+          autoWalkRef.current = false;
+          setIsAutoWalking(false);
+        }
+      }
+
+      const p = progressRef.current;
+      const zPos = p * maxTravelZ;
+      const stridePhase = zPos * 0.022;
+      const bobY = Math.abs(Math.sin(stridePhase)) * -7;
+      const swayX = Math.cos(stridePhase * 0.5) * 4.5;
+      const rollDeg = Math.cos(stridePhase * 0.5) * 0.4;
+
+      const rotY = smoothPointerX * 5.0;
+      const rotX = -smoothPointerY * 3.0;
+
+      if (worldRef.current) {
+        worldRef.current.style.transform = `translate3d(${swayX.toFixed(
+          2
+        )}px, ${bobY.toFixed(2)}px, 0px) rotateX(${rotX.toFixed(
+          2
+        )}deg) rotateY(${rotY.toFixed(2)}deg) rotateZ(${rollDeg.toFixed(
+          2
+        )}deg)`;
+      }
+      if (trackRef.current) {
+        trackRef.current.style.transform = `translate3d(0px, 0px, ${zPos.toFixed(
+          1
+        )}px)`;
+      }
+      if (fillRef.current) {
+        fillRef.current.style.width = `${(p * 100).toFixed(1)}%`;
+      }
+
+      updateZoneForProgress(p);
+      rafId = requestAnimationFrame(renderFrame);
+    };
+
+    const onScroll = () => {
+      const wrapper = wrapperRef.current;
+      if (!wrapper || standalone || wrapper.offsetParent === null) return;
+      const rect = wrapper.getBoundingClientRect();
+      const scrollable = rect.height - window.innerHeight;
+      if (scrollable <= 0) return;
+      const scrolled = Math.min(scrollable, Math.max(0, -rect.top));
+      const ratio = scrolled / scrollable;
+
+      if (scrolled > 16 && autoWalkRef.current) {
+        autoWalkRef.current = false;
+        setIsAutoWalking(false);
+      }
+      if (!autoWalkRef.current) {
+        progressRef.current = ratio;
+      }
+    };
+
+    const onMouseMove = (e: MouseEvent) => {
+      pointerX = (e.clientX / window.innerWidth) * 2 - 1;
+      pointerY = (e.clientY / window.innerHeight) * 2 - 1;
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("mousemove", onMouseMove, { passive: true });
+    rafId = requestAnimationFrame(renderFrame);
+
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("mousemove", onMouseMove);
+    };
+  }, [standalone]);
+
+  const jumpToProgress = (targetP: number) => {
+    const clamped = Math.min(1, Math.max(0, targetP));
+    autoWalkRef.current = false;
+    setIsAutoWalking(false);
+    progressRef.current = clamped;
+
+    const wrapper = wrapperRef.current;
+    if (wrapper && !standalone) {
+      const scrollable = wrapper.offsetHeight - window.innerHeight;
+      if (scrollable > 0) {
+        window.scrollTo({
+          top: wrapper.offsetTop + clamped * scrollable,
+          behavior: "smooth",
+        });
+      }
+    }
+  };
+
+  const handleToggleAutoWalk = () => {
+    if (progressRef.current >= 0.99) {
+      progressRef.current = 0;
+    }
+    const next = !autoWalkRef.current;
+    autoWalkRef.current = next;
+    setIsAutoWalking(next);
+  };
+
+  const handleResetEntrance = () => {
+    autoWalkRef.current = false;
+    setIsAutoWalking(false);
+    progressRef.current = 0;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleTrackBarClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!trackBarRef.current) return;
+    const rect = trackBarRef.current.getBoundingClientRect();
+    const ratio = Math.min(
+      1,
+      Math.max(0, (e.clientX - rect.left) / rect.width)
+    );
+    jumpToProgress(ratio);
+  };
+
+  const handlePrimaryCta = () => {
+    const specs = document.getElementById("architectural-specs");
+    if (specs) specs.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const handleSecondaryCta = () => {
+    if (progressRef.current >= 0.98) {
+      progressRef.current = 0;
+    }
+    autoWalkRef.current = true;
+    setIsAutoWalking(true);
+    showToast(
+      "Walking down the red carpet aisle between the green-matted banquet chairs toward the stage..."
+    );
+  };
+
+  const activeZone = WALK_ZONES[activeZoneIdx] ?? WALK_ZONES[0];
+
   return (
-    <section
-      id="hero-console"
-      className="relative overflow-hidden border-b border-[#151912]/8 bg-[#F9FAF6] studio-dots studio-aura"
-    >
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24">
-        {/* Subtle Studio Location & Precision Pill Bar */}
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-3 rounded-full border border-[#151912]/8 bg-white/85 px-5 py-2.5 shadow-[0_2px_12px_rgba(21,25,18,0.03)] backdrop-blur-sm">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-[#AFCA07] animate-beacon" />
-            <span className="truncate font-mono text-xs text-[#4A5244]">
-              ExcelSwith Production House · Est. 2016 · Mumbai · Zurich · London
-            </span>
-          </div>
-          <div className="hidden md:flex shrink-0 items-center gap-5 font-mono text-xs text-[#707968]">
-            <span>Cue Precision: ±0.3s</span>
-            <span className="rounded-full bg-[#AFCA07]/20 px-2.5 py-0.5 font-semibold text-[#3F4B00]">
-              99.8% On-Time Turnover
-            </span>
-          </div>
-        </div>
+    <div id="hero-console">
+      {/* 1. Continuous Dark-Gray German Hangar 3D Walkthrough Hero */}
+      <section
+        ref={wrapperRef}
+        className={`es-walk-wrapper ${standalone ? "es-walk--standalone" : ""}`}
+        aria-label={`${brandName} 3D Event Walkthrough`}
+      >
+        <div className="es-walk-sticky">
+          <div className="es-hangar-atmosphere" />
 
-        {/* Main Editorial Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Editorial Column */}
-          <div className="lg:col-span-6 flex flex-col justify-between">
-            <div>
-              <div className="mb-6 inline-flex max-w-full flex-wrap items-center gap-2.5 rounded-full border border-[#AFCA07]/45 bg-[#AFCA07]/15 px-4 py-1.5 animate-curtain">
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#3F4B00]">
-                  {activeCue.code}
-                </span>
-                <span className="h-3.5 w-[1px] bg-[#151912]/15" />
-                <span className="font-mono text-xs font-medium text-[#151912]">
-                  {activeCue.department}
-                </span>
+          <div ref={worldRef} className="es-world-3d">
+            <div ref={trackRef} className="es-corridor-track">
+              {/* Single Continuous Dark-Gray German Hangar Dome Shade & Enclosure */}
+              <div className="es-continuous-dome-shell">
+                <div className="es-dome-slope-left" />
+                <div className="es-dome-slope-right" />
+                <div className="es-dome-apex-ridge" />
+                <div className="es-dome-wall-left" />
+                <div className="es-dome-wall-right" />
               </div>
 
-              <h1 className="font-display text-4xl sm:text-6xl xl:text-[68px] font-bold leading-[1.02] tracking-[-0.03em] text-[#151912] animate-curtain">
-                We run the room{" "}
-                <span className="relative inline-block">
-                  <span className="relative z-10">down to the second.</span>
-                  <span
-                    aria-hidden="true"
-                    className="absolute bottom-1 sm:bottom-2 left-0 right-0 h-3 sm:h-4 rounded-full bg-[#AFCA07]/55 -z-0"
-                  />
-                </span>
-              </h1>
-
-              <p className="mt-6 max-w-xl text-lg sm:text-xl leading-relaxed text-[#4A5244]">
-                ExcelSwith is a field-tested event production team of show
-                callers, structural riggers, spatial architects, and hospitality
-                leads. No guesswork backstage—just disciplined craft that lets
-                your audience feel every moment effortlessly.
-              </p>
-
-              {/* Soft Rounded Pill Action Buttons */}
-              <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5">
-                <StageButton
-                  variant="ticket"
-                  tone="emerald"
-                  cueTag="Stage 26"
-                  href="#commission-brief"
-                >
-                  Commission a Production
-                </StageButton>
-
-                <StageButton
-                  variant="bracket"
-                  tone="light"
-                  href="#team-callsheet"
-                >
-                  Meet the Show Crew
-                </StageButton>
+              {/* Continuous Floor: Green Mats under Chairs + Red Carpet Aisle */}
+              <div className="es-carpet-floor">
+                <div className="es-carpet-weave" />
               </div>
-            </div>
 
-            {/* Clean Rounded Operational Proof Cards */}
-            <div className="mt-10 sm:mt-12 grid grid-cols-3 gap-3 sm:gap-4">
-              <div className="rounded-2xl border border-[#151912]/8 bg-white p-4 sm:p-5 shadow-[0_4px_18px_rgba(21,25,18,0.03)]">
-                <p className="font-mono text-xs text-[#707968]">Live Shows</p>
-                <p className="mt-1.5 font-display text-2xl sm:text-4xl font-bold text-[#151912]">
-                  340+
-                </p>
-              </div>
-              <div className="rounded-2xl border border-[#AFCA07]/45 bg-[#AFCA07]/12 p-4 sm:p-5 shadow-[0_4px_18px_rgba(175,202,7,0.08)]">
-                <p className="font-mono text-xs text-[#3F4B00]">Cue Sync</p>
-                <p className="mt-1.5 font-display text-2xl sm:text-4xl font-bold text-[#151912]">
-                  ±0.3s
-                </p>
-              </div>
-              <div className="rounded-2xl border border-[#151912]/8 bg-white p-4 sm:p-5 shadow-[0_4px_18px_rgba(21,25,18,0.03)]">
-                <p className="font-mono text-xs text-[#707968]">Field Crew</p>
-                <p className="mt-1.5 font-display text-2xl sm:text-4xl font-bold text-[#151912]">
-                  48 Leads
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Interactive Live Stage & Cue Console Card */}
-          <div className="lg:col-span-6">
-            <div className="rounded-3xl border border-[#151912]/10 bg-white p-3 sm:p-4 shadow-[0_24px_64px_rgba(21,25,18,0.09)]">
-              {/* Visual Stage Frame */}
-              <div className="relative flex min-h-[380px] sm:min-h-[430px] flex-col justify-between overflow-hidden rounded-2xl bg-[#151912]">
-                <Image
-                  src="/images/hero-stage.jpg"
-                  alt="Architectural summit pavilion prepared for ExcelSwith live event production"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-center transition-transform duration-700 ease-out"
-                  style={{
-                    transform: `scale(${1 + activeCueIndex * 0.018})`,
-                  }}
-                />
-
-                {/* Soft Natural Vignette */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#151912]/90 via-[#151912]/30 to-[#151912]/45" />
-
-                {/* Subtle Animated Spotlight Cones */}
-                <svg
-                  viewBox="0 0 800 460"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 h-full w-full"
-                >
-                  <defs>
-                    <linearGradient
-                      id="stageGreenBeam"
-                      x1="0"
-                      y1="0"
-                      x2="0"
-                      y2="1"
-                    >
-                      <stop offset="0%" stopColor="#E1F26B" stopOpacity="0.45" />
-                      <stop
-                        offset="65%"
-                        stopColor="#AFCA07"
-                        stopOpacity="0.16"
-                      />
-                      <stop offset="100%" stopColor="#151912" stopOpacity="0" />
-                    </linearGradient>
-                  </defs>
-
-                  <circle cx="190" cy="24" r="4.5" fill="#E1F26B" />
-                  <circle cx="400" cy="24" r="4.5" fill="#AFCA07" />
-                  <circle cx="610" cy="24" r="4.5" fill="#E1F26B" />
-
-                  <g
-                    className="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                    style={{
-                      transformOrigin: "190px 24px",
-                      transform: `rotate(${activeCue.beamAngleLeft}deg)`,
-                      opacity: activeCue.warmthOpacity,
-                    }}
-                  >
-                    <polygon
-                      points="190,24 50,460 330,460"
-                      fill="url(#stageGreenBeam)"
-                      className="animate-beam-sway"
-                    />
-                  </g>
-
-                  <g
-                    className="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                    style={{
-                      transformOrigin: "610px 24px",
-                      transform: `rotate(${activeCue.beamAngleRight}deg)`,
-                      opacity: activeCue.warmthOpacity,
-                    }}
-                  >
-                    <polygon
-                      points="610,24 470,460 750,460"
-                      fill="url(#stageGreenBeam)"
-                      className="animate-beam-sway-counter"
-                    />
-                  </g>
-                </svg>
-
-                {/* Top Stage Pill Overlay */}
-                <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 p-4 sm:p-5 font-mono text-xs text-white">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-[#151912]/70 backdrop-blur-md border border-white/15 px-3.5 py-1.5">
-                    <span className="h-2 w-2 rounded-full bg-[#AFCA07] animate-beacon" />
-                    Live Cue Simulator
-                  </span>
-                  <span className="rounded-full bg-[#AFCA07] px-3.5 py-1.5 font-bold text-[#151912]">
-                    {activeCue.timeOffset}
-                  </span>
-                </div>
-
-                {/* Bottom Frosted Glass Readout Card */}
+              {/* Continuous Rows of White & Lime Banquet Chairs atop Green Mats */}
+              {chairSlices.map((z) => (
                 <div
-                  key={activeCue.id}
-                  className="relative z-10 m-3 sm:m-4 rounded-2xl bg-[#151912]/75 backdrop-blur-md border border-white/15 p-4 sm:p-6 text-white animate-split-flap"
+                  key={z}
+                  className="es-chair-slice"
+                  style={{ transform: `translateZ(${z}px)` }}
                 >
-                  <p className="font-mono text-xs font-semibold text-[#D7EC4F]">
-                    {activeCue.code} · {activeCue.label}
-                  </p>
-                  <h2 className="mt-1.5 font-display text-xl sm:text-2xl font-bold leading-snug">
-                    {activeCue.headline}
-                  </h2>
-                  <p className="mt-2 text-sm sm:text-base leading-relaxed text-white/80">
-                    {activeCue.summary}
-                  </p>
-
-                  <div className="mt-4 grid grid-cols-3 gap-3 border-t border-white/15 pt-3.5 font-mono text-xs">
-                    <div>
-                      <span className="block text-white/60">Stage Draw</span>
-                      <span className="mt-0.5 block font-semibold">
-                        {activeCue.rigPower}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="block text-white/60">Precision</span>
-                      <span className="mt-0.5 block font-semibold text-[#D7EC4F]">
-                        {activeCue.cueSync}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="block text-white/60">Floor State</span>
-                      <span className="mt-0.5 block font-semibold">
-                        {activeCue.guestFlow}
-                      </span>
-                    </div>
+                  <div className="es-chair-bank-left">
+                    {CHAIR_INDICES.map((c) => (
+                      <div key={c} className="es-chair">
+                        <div className="es-chair-back" />
+                        <div className="es-chair-seat" />
+                      </div>
+                    ))}
+                  </div>
+                  <div className="es-chair-bank-right">
+                    {CHAIR_INDICES.map((c) => (
+                      <div key={c} className="es-chair">
+                        <div className="es-chair-back" />
+                        <div className="es-chair-seat" />
+                      </div>
+                    ))}
                   </div>
                 </div>
-              </div>
+              ))}
 
-              {/* Smooth Rounded Segmented Cue Scrubber */}
-              <div className="mt-3 rounded-2xl bg-[#F1F3EB] p-3 sm:p-3.5">
-                <div className="mb-2.5 flex items-center justify-between px-1 font-mono text-xs text-[#4A5244]">
-                  <span>Interactive Cue Scrubber</span>
-                  <button
-                    type="button"
-                    onClick={() => setAutoCycle((v) => !v)}
-                    className="cursor-pointer rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#151912] border border-[#151912]/10 hover:border-[#AFCA07] transition-colors"
-                  >
-                    {autoCycle ? "Auto: On" : "Auto: Paused"}
-                  </button>
+              {/* Structural Ribs & Suspended Event Banners */}
+              {hangarBays.map(({ z, set, showBanners }) => (
+                <div
+                  key={z}
+                  className="es-hangar-bay"
+                  style={{ transform: `translateZ(${z}px)` }}
+                >
+                  <div className="es-rafter-left" />
+                  <div className="es-rafter-right" />
+                  <div className="es-truss-left" />
+                  <div className="es-truss-right" />
+                  <div className="es-rig-beam" />
+
+                  {showBanners && (
+                    <>
+                      <div className="es-hanging-banner-left">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          className="es-banner-photo"
+                          src={set.leftImg}
+                          onError={(e) => {
+                            e.currentTarget.src = set.leftFallback;
+                          }}
+                          alt={set.leftTitle}
+                          loading="lazy"
+                        />
+                        <div className="es-banner-caption">
+                          <span className="es-banner-kicker">
+                            {set.leftKicker}
+                          </span>
+                          <span className="es-banner-title">
+                            {set.leftTitle}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="es-hanging-banner-right">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          className="es-banner-photo"
+                          src={set.rightImg}
+                          onError={(e) => {
+                            e.currentTarget.src = set.rightFallback;
+                          }}
+                          alt={set.rightTitle}
+                          loading="lazy"
+                        />
+                        <div className="es-banner-caption">
+                          <span className="es-banner-kicker">
+                            {set.rightKicker}
+                          </span>
+                          <span className="es-banner-title">
+                            {set.rightTitle}
+                          </span>
+                        </div>
+                      </div>
+                    </>
+                  )}
+
+                  <div className="es-stanchion-left" />
+                  <div className="es-stanchion-right" />
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {CUE_PHASES.map((cue, idx) => {
-                    const isActive = idx === activeCueIndex;
-                    return (
-                      <button
-                        key={cue.id}
-                        type="button"
-                        onClick={() => handleSelectCue(idx)}
-                        className={`cursor-pointer rounded-xl text-left px-3.5 py-2.5 transition-all duration-200 border ${
-                          isActive
-                            ? "bg-[#AFCA07] border-[#AFCA07] text-[#151912] shadow-sm"
-                            : "bg-white border-[#151912]/8 text-[#4A5244] hover:border-[#AFCA07] hover:text-[#151912]"
-                        }`}
-                      >
-                        <span className="block font-mono text-[11px] font-bold opacity-80">
-                          {cue.code}
-                        </span>
-                        <span className="mt-0.5 block font-sans text-xs sm:text-sm font-semibold truncate">
-                          {cue.label}
-                        </span>
-                      </button>
-                    );
-                  })}
+              ))}
+
+              {/* Decorated Destination Main Stage with 3D Carpeted Floor & Steps */}
+              <div className="es-destination-stage">
+                <div className="es-stage-top-floor" />
+
+                <div className="es-stage-truss-header">
+                  <span className="es-stage-can-light" />
+                  <span className="es-stage-can-light" />
+                  <span className="es-stage-can-light" />
+                  <span className="es-stage-can-light" />
+                  <span className="es-stage-can-light" />
+                </div>
+
+                <div className="es-stage-triptych">
+                  <div className="es-stage-side-led">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={EVENT_PHOTOS.expoHall}
+                      onError={(e) => {
+                        e.currentTarget.src = "/images/production-gala.jpg";
+                      }}
+                      alt="Live Expo Feed Left"
+                    />
+                  </div>
+
+                  <div className="es-stage-center-wall">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      className="es-stage-center-bg"
+                      src={EVENT_PHOTOS.keynoteCrowd}
+                      onError={(e) => {
+                        e.currentTarget.src = "/images/hero-stage.jpg";
+                      }}
+                      alt="Main Keynote Stage Backdrop"
+                    />
+                    <div className="es-stage-center-content">
+                      <div className="es-stage-badge">
+                        Grand Destination Pavilion
+                      </div>
+                      <div className="es-stage-title">
+                        {stageTitleLead}
+                        <span>{stageTitleAccent}</span>
+                        {stageTitleEnd}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="es-stage-side-led">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={EVENT_PHOTOS.galaStage}
+                      onError={(e) => {
+                        e.currentTarget.src = "/images/backstage-crew.jpg";
+                      }}
+                      alt="Live Expo Feed Right"
+                    />
+                  </div>
+                </div>
+
+                <div className="es-stage-deck-row">
+                  <div className="es-floral-planter" />
+                  <div className="es-stage-steps">
+                    <div className="es-step-tier" />
+                    <div className="es-step-tier es-step-tier--mid" />
+                    <div className="es-step-tier es-step-tier--bottom" />
+                  </div>
+                  <div className="es-stage-podium" />
+                  <div className="es-floral-planter" />
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* Tasteful Light Stone Show-Log Marquee */}
-      <div className="border-t border-[#151912]/8 bg-[#F1F3EB] text-[#4A5244] overflow-hidden py-3.5">
-        <div className="flex w-max animate-marquee whitespace-nowrap font-mono text-xs sm:text-sm font-medium tracking-wide">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
-            <span key={idx} className="inline-flex items-center">
-              <span className="px-6">{item}</span>
-              <span className="h-2 w-2 rounded-full bg-[#AFCA07]" />
-            </span>
-          ))}
+          {/* Transparent Foreground Hero UI & Walkthrough HUD */}
+          <div className="es-hero-ui">
+            <div className="es-hero-top-bar">
+              <div className="es-brand-pill">
+                <span className="es-brand-dot" />
+                <span>
+                  {brandName} · German Hangar &amp; Event Pavilions
+                </span>
+              </div>
+
+              <div className="es-walk-controls">
+                <button
+                  type="button"
+                  onClick={handleToggleAutoWalk}
+                  className={`es-ctrl-btn ${isAutoWalking ? "is-active" : ""}`}
+                >
+                  {isAutoWalking ? "❚❚ Walking..." : "▶ Auto-Walk"}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleResetEntrance}
+                  className="es-ctrl-btn"
+                >
+                  ↺ Entrance
+                </button>
+              </div>
+            </div>
+
+            <div className="es-hero-center-copy">
+              <div className="es-zone-tag">{activeZone.tag}</div>
+              <h1 className="es-hero-headline">
+                {activeZone.headlinePrefix}
+                <em>{activeZone.headlineAccent}</em>
+                {activeZone.headlineSuffix}
+              </h1>
+              <p className="es-hero-subcopy">{activeZone.subcopy}</p>
+              <div className="es-hero-cta-row">
+                <button
+                  type="button"
+                  onClick={handlePrimaryCta}
+                  className="es-cta-primary"
+                >
+                  {primaryCtaText}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSecondaryCta}
+                  className="es-cta-secondary"
+                >
+                  {secondaryCtaText}
+                </button>
+              </div>
+            </div>
+
+            <div className="es-hero-bottom-hud">
+              <div className="es-waypoints">
+                {WAYPOINTS.map((wp, i) => (
+                  <button
+                    key={wp.label}
+                    type="button"
+                    onClick={() => jumpToProgress(wp.progress)}
+                    className={`es-waypoint bg-transparent border-0 p-0 ${
+                      activeZoneIdx >= i ? "is-reached" : ""
+                    }`}
+                  >
+                    {wp.label}
+                  </button>
+                ))}
+              </div>
+              <div
+                ref={trackBarRef}
+                onClick={handleTrackBarClick}
+                className="es-walk-track-bar"
+                title="Click anywhere on bar to jump to point in walkthrough"
+              >
+                <div ref={fillRef} className="es-walk-track-fill" />
+              </div>
+              <div className="es-scroll-hint">
+                Walking automatically · Scroll or click bar to control pace
+              </div>
+            </div>
+          </div>
         </div>
+      </section>
+
+      {/* 2. Below-the-Fold Architectural Showcase */}
+      <section
+        id="architectural-specs"
+        className="relative z-20 bg-white border-t border-[#AFCA07]/40 px-6 py-20 sm:py-24"
+      >
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div>
+              <span className="inline-block px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-widest uppercase bg-[#AFCA07]/20 text-[#4E5C00] border border-[#AFCA07]/50 mb-4">
+                Turnkey Spatial Engineering
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#151912]">
+                Continuous German Hangar Domes &amp;{" "}
+                <span className="text-[#6E8000]">Bespoke</span> Event Arenas
+              </h2>
+            </div>
+            <p className="text-sm sm:text-base text-[#4A5244] max-w-md leading-relaxed">
+              Engineered with a single continuous dark-gray pitched dome canopy,
+              full-length green seating mats beneath every chair row, a plush
+              red carpet aisle from start to stage, and suspended event banners.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="rounded-3xl bg-[#F9FAF6] border border-[#151912]/10 overflow-hidden hover:border-[#AFCA07] transition-all shadow-sm">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={EVENT_PHOTOS.keynoteCrowd}
+                onError={(e) => {
+                  e.currentTarget.src = "/images/hero-stage.jpg";
+                }}
+                alt="Single Continuous Dark-Gray German Hangar Dome"
+                className="w-full h-44 object-cover"
+              />
+              <div className="p-6">
+                <span className="text-xs font-extrabold tracking-widest uppercase text-[#5D6E00]">
+                  01 · Unified Dome Shade
+                </span>
+                <h3 className="text-lg font-bold text-[#151912] mt-1 mb-2">
+                  Single Continuous Dark-Gray Canopy
+                </h3>
+                <p className="text-sm text-[#4A5244] leading-relaxed">
+                  Seamless pitched dark-gray roof slopes joined at a continuous
+                  central apex ridge beam with suspended overhead event
+                  photography banners.
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-3xl bg-[#F9FAF6] border border-[#151912]/10 overflow-hidden hover:border-[#AFCA07] transition-all shadow-sm">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={EVENT_PHOTOS.expoHall}
+                onError={(e) => {
+                  e.currentTarget.src = "/images/production-gala.jpg";
+                }}
+                alt="Green Chair Mats and Red Carpet Aisle"
+                className="w-full h-44 object-cover"
+              />
+              <div className="p-6">
+                <span className="text-xs font-extrabold tracking-widest uppercase text-[#5D6E00]">
+                  02 · Green Mats &amp; Red Carpet
+                </span>
+                <h3 className="text-lg font-bold text-[#151912] mt-1 mb-2">
+                  Full-Length Matted Banquet Rows
+                </h3>
+                <p className="text-sm text-[#4A5244] leading-relaxed">
+                  Unbroken lush green mats (
+                  <span className="font-bold text-[#5D6E00]">#7ea100</span> to{" "}
+                  <span className="font-bold text-[#5D6E00]">#9ec206</span>)
+                  support both banquet chair rows from entrance to stage,
+                  flanking the central crimson carpet aisle.
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-3xl bg-[#F9FAF6] border border-[#151912]/10 overflow-hidden hover:border-[#AFCA07] transition-all shadow-sm">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={EVENT_PHOTOS.galaStage}
+                onError={(e) => {
+                  e.currentTarget.src = "/images/backstage-crew.jpg";
+                }}
+                alt="3D Carpeted Main Keynote Stage"
+                className="w-full h-44 object-cover"
+              />
+              <div className="p-6">
+                <span className="text-xs font-extrabold tracking-widest uppercase text-[#5D6E00]">
+                  03 · Centerpiece Stage
+                </span>
+                <h3 className="text-lg font-bold text-[#151912] mt-1 mb-2">
+                  3D Carpeted Stage Floor &amp; Steps
+                </h3>
+                <p className="text-sm text-[#4A5244] leading-relaxed">
+                  Full 3D stage top deck with crimson-and-gold runway carpeting,
+                  3-tier center entrance steps, dual live LED screens, and
+                  floral planters.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 pt-8 border-t border-[#151912]/10 text-xs text-[#707968]">
+            <span>
+              ExcelSwith · Event Infrastructure &amp; Spatial Production
+            </span>
+            <button
+              type="button"
+              onClick={handleResetEntrance}
+              className="px-5 py-2.5 rounded-full bg-[#AFCA07] text-[#151912] font-extrabold hover:brightness-105 transition cursor-pointer shadow-sm"
+            >
+              ↑ Return to Hangar Entrance
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Non-blocking Toast Notification */}
+      <div
+        role="status"
+        aria-live="polite"
+        className={`fixed top-24 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-white/95 border border-[#AFCA07] text-[#151912] text-xs sm:text-sm font-bold shadow-xl backdrop-blur-xl transition-all duration-300 pointer-events-none ${
+          toastVisible
+            ? "opacity-100 translate-y-0"
+            : "opacity-0 -translate-y-2"
+        }`}
+      >
+        {toastMessage}
       </div>
-    </section>
+    </div>
   );
 }
