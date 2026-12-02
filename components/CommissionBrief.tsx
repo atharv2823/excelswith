@@ -50,9 +50,14 @@ export function CommissionBrief() {
     const fmt = FORMATS.find((f) => f.id === formatId) ?? FORMATS[0];
     const scl = SCALES.find((s) => s.id === scaleId) ?? SCALES[1];
     const disciplineFactor = 0.7 + selectedDisciplines.length * 0.14;
-    const crewCount = Math.round(fmt.baseCrew * scl.multiplier * disciplineFactor);
-    const loadInHours = Math.round(fmt.loadHours * (0.85 + scl.multiplier * 0.2));
-    const leadWeeks = selectedDisciplines.length >= 4 ? "10–14 Weeks" : "6–8 Weeks";
+    const crewCount = Math.round(
+      fmt.baseCrew * scl.multiplier * disciplineFactor
+    );
+    const loadInHours = Math.round(
+      fmt.loadHours * (0.85 + scl.multiplier * 0.2)
+    );
+    const leadWeeks =
+      selectedDisciplines.length >= 4 ? "10–14 Weeks" : "6–8 Weeks";
     return { crewCount, loadInHours, leadWeeks, formatLabel: fmt.label };
   }, [formatId, scaleId, selectedDisciplines]);
 
@@ -60,7 +65,7 @@ export function CommissionBrief() {
     e.preventDefault();
     const prefix = formatId.slice(0, 3).toUpperCase();
     const hash = Math.floor(
-      1000 + (orgName.length * 137 + selectedDisciplines.length * 89) % 8999
+      1000 + ((orgName.length * 137 + selectedDisciplines.length * 89) % 8999)
     );
     setSubmittedTicket(`ES-${prefix}-${hash}`);
   };
@@ -68,28 +73,29 @@ export function CommissionBrief() {
   return (
     <section
       id="commission-brief"
-      className="bg-[#EEF2EC] py-14 sm:py-20 lg:py-28 drafting-grid"
+      className="bg-[#F9FAF6] py-20 sm:py-28 lg:py-32 studio-dots"
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#0F1D17]/20 bg-[#F7F9F5]">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 rounded-3xl border border-[#151912]/10 bg-white p-4 sm:p-6 lg:p-8 shadow-[0_24px_70px_rgba(21,25,18,0.06)]">
           {/* Left Interactive Production Scope Builder */}
-          <div className="lg:col-span-7 p-5 sm:p-8 lg:p-10 border-b lg:border-b-0 lg:border-r border-[#0F1D17]/15">
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#1E6B45]">
-              06 // Commission a Show
+          <div className="lg:col-span-7 p-2 sm:p-4 lg:p-6">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#AFCA07]/45 bg-[#AFCA07]/15 px-3.5 py-1 font-mono text-xs font-semibold text-[#3F4B00]">
+              06 · Commission a Show
             </span>
-            <h2 className="mt-3 font-display text-3xl sm:text-5xl font-medium tracking-tight text-[#0F1D17]">
-              Build your excelswith call-sheet.
+            <h2 className="mt-4 font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-[#151912]">
+              Build your{" "}
+              <span className="text-[#5D6E00]">ExcelSwith call-sheet.</span>
             </h2>
-            <p className="mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-[#36463D]">
+            <p className="mt-3 max-w-xl text-base sm:text-lg leading-relaxed text-[#4A5244]">
               Configure your format, scale, and required working disciplines to
-              preview our live crew deployment and send a brief directly to our
+              preview live crew deployment and send a brief straight to our
               Executive Show Caller.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-8 space-y-7">
               {/* Step 1: Event Format */}
               <div>
-                <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#52645A] mb-3">
+                <span className="block font-mono text-xs text-[#707968] mb-3">
                   01 / Production Format
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -100,10 +106,11 @@ export function CommissionBrief() {
                         key={f.id}
                         type="button"
                         onClick={() => setFormatId(f.id)}
-                        className={`clip-chamfer-sm cursor-pointer px-3 py-3 text-left font-mono text-[11px] uppercase tracking-[0.1em] border transition-colors ${active
-                            ? "bg-[#0F1D17] text-[#F7F9F5] border-[#0F1D17]"
-                            : "bg-[#EEF2EC] text-[#0F1D17] border-[#0F1D17]/20 hover:border-[#1E6B45]"
-                          }`}
+                        className={`cursor-pointer rounded-xl px-3.5 py-3 text-left font-sans text-xs sm:text-sm font-semibold border transition-all ${
+                          active
+                            ? "bg-[#AFCA07] text-[#151912] border-[#AFCA07] shadow-sm"
+                            : "bg-[#F9FAF6] text-[#4A5244] border-[#151912]/10 hover:border-[#AFCA07] hover:text-[#151912]"
+                        }`}
                       >
                         {f.label}
                       </button>
@@ -114,7 +121,7 @@ export function CommissionBrief() {
 
               {/* Step 2: Guest Scale */}
               <div>
-                <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#52645A] mb-3">
+                <span className="block font-mono text-xs text-[#707968] mb-3">
                   02 / Guest Capacity
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -125,10 +132,11 @@ export function CommissionBrief() {
                         key={s.id}
                         type="button"
                         onClick={() => setScaleId(s.id)}
-                        className={`cursor-pointer px-3.5 py-2.5 text-left font-mono text-xs border transition-colors ${active
-                            ? "bg-[#1E6B45] text-[#F7F9F5] border-[#1E6B45]"
-                            : "bg-[#EEF2EC] text-[#0F1D17] border-[#0F1D17]/20 hover:border-[#0F1D17]"
-                          }`}
+                        className={`cursor-pointer rounded-xl px-4 py-3 text-left font-sans text-sm font-semibold border transition-all ${
+                          active
+                            ? "bg-[#151912] text-white border-[#151912] shadow-sm"
+                            : "bg-[#F9FAF6] text-[#4A5244] border-[#151912]/10 hover:border-[#AFCA07] hover:text-[#151912]"
+                        }`}
                       >
                         {s.label}
                       </button>
@@ -139,7 +147,7 @@ export function CommissionBrief() {
 
               {/* Step 3: Disciplines */}
               <div>
-                <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#52645A] mb-3">
+                <span className="block font-mono text-xs text-[#707968] mb-3">
                   03 / Crew Disciplines Required
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -150,10 +158,11 @@ export function CommissionBrief() {
                         key={disc}
                         type="button"
                         onClick={() => toggleDiscipline(disc)}
-                        className={`clip-chamfer-sm cursor-pointer px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.1em] border transition-colors ${active
-                            ? "bg-[#0F1D17] text-[#F7F9F5] border-[#0F1D17]"
-                            : "bg-transparent text-[#0F1D17]/75 border-[#0F1D17]/25 hover:border-[#1E6B45]"
-                          }`}
+                        className={`cursor-pointer rounded-full px-4 py-2 text-xs sm:text-sm font-semibold border transition-all ${
+                          active
+                            ? "bg-[#AFCA07]/22 text-[#151912] border-[#AFCA07]"
+                            : "bg-[#F9FAF6] text-[#4A5244] border-[#151912]/10 hover:border-[#AFCA07] hover:text-[#151912]"
+                        }`}
                       >
                         {active ? "✓ " : "+ "}
                         {disc}
@@ -168,7 +177,7 @@ export function CommissionBrief() {
                 <div>
                   <label
                     htmlFor="org-input"
-                    className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#52645A] mb-1.5"
+                    className="block font-mono text-xs text-[#4A5244] mb-1.5"
                   >
                     Organization / Host
                   </label>
@@ -179,13 +188,13 @@ export function CommissionBrief() {
                     value={orgName}
                     onChange={(e) => setOrgName(e.target.value)}
                     placeholder="Meridian Foundation"
-                    className="w-full border border-[#0F1D17]/25 bg-[#EEF2EC] px-3.5 py-2.5 text-sm text-[#0F1D17] placeholder:text-[#52645A]/60 focus:border-[#1E6B45] focus:outline-none"
+                    className="w-full rounded-xl border border-[#151912]/15 bg-[#F9FAF6] px-4 py-3 text-sm sm:text-base text-[#151912] placeholder:text-[#707968] focus:border-[#AFCA07] focus:bg-white focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="email-input"
-                    className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#52645A] mb-1.5"
+                    className="block font-mono text-xs text-[#4A5244] mb-1.5"
                   >
                     Producer Contact Email
                   </label>
@@ -196,13 +205,13 @@ export function CommissionBrief() {
                     value={contactEmail}
                     onChange={(e) => setContactEmail(e.target.value)}
                     placeholder="events@company.com"
-                    className="w-full border border-[#0F1D17]/25 bg-[#EEF2EC] px-3.5 py-2.5 text-sm text-[#0F1D17] placeholder:text-[#52645A]/60 focus:border-[#1E6B45] focus:outline-none"
+                    className="w-full rounded-xl border border-[#151912]/15 bg-[#F9FAF6] px-4 py-3 text-sm sm:text-base text-[#151912] placeholder:text-[#707968] focus:border-[#AFCA07] focus:bg-white focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="city-input"
-                    className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#52645A] mb-1.5"
+                    className="block font-mono text-xs text-[#4A5244] mb-1.5"
                   >
                     City &amp; Target Month
                   </label>
@@ -213,7 +222,7 @@ export function CommissionBrief() {
                     value={cityDate}
                     onChange={(e) => setCityDate(e.target.value)}
                     placeholder="Zurich · Oct 2026"
-                    className="w-full border border-[#0F1D17]/25 bg-[#EEF2EC] px-3.5 py-2.5 text-sm text-[#0F1D17] placeholder:text-[#52645A]/60 focus:border-[#1E6B45] focus:outline-none"
+                    className="w-full rounded-xl border border-[#151912]/15 bg-[#F9FAF6] px-4 py-3 text-sm sm:text-base text-[#151912] placeholder:text-[#707968] focus:border-[#AFCA07] focus:bg-white focus:outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -223,108 +232,113 @@ export function CommissionBrief() {
                   type="submit"
                   variant="ticket"
                   tone="emerald"
-                  cueTag="SEND // BRIEF"
+                  cueTag="Send Brief"
                 >
                   Lock Production Call-Sheet
                 </StageButton>
-                <span className="font-mono text-[11px] text-[#52645A]">
-                  Response from an excelswith Show Caller within 24h.
+                <span className="font-mono text-xs text-[#707968]">
+                  Response from an ExcelSwith Show Caller within 24h.
                 </span>
               </div>
             </form>
           </div>
 
-          {/* Right Live Crew Deployment Estimator & Ticket Receipt */}
-          <div className="lg:col-span-5 bg-[#0F1D17] text-[#F7F9F5] p-5 sm:p-8 lg:p-10 flex flex-col justify-between">
+          {/* Right Elevated Crew Estimate Card */}
+          <div className="lg:col-span-5 rounded-2xl bg-[#151912] text-white p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#9ED4A8] pb-4 border-b border-[#F7F9F5]/15">
-                <span>LIVE CREW ESTIMATE</span>
-                <span>5-CHANNEL DECK</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-semibold text-[#D7EC4F] pb-4 border-b border-white/12">
+                <span>Live Crew Estimate</span>
+                <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-white">
+                  5-Channel Deck
+                </span>
               </div>
 
               <div className="mt-6">
-                <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#F7F9F5]/60">
+                <p className="font-mono text-xs text-white/60">
                   Configured Format
                 </p>
-                <p className="mt-1 font-display text-2xl sm:text-3xl font-medium">
+                <p className="mt-1 font-display text-2xl sm:text-3xl font-bold">
                   {estimate.formatLabel}
                 </p>
               </div>
 
-              <div className="mt-6 sm:mt-8 grid grid-cols-3 gap-2.5 sm:gap-4 border-y border-[#F7F9F5]/15 py-5 sm:py-6">
+              <div className="mt-7 grid grid-cols-3 gap-3 border-y border-white/12 py-5">
                 <div>
-                  <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-[#F7F9F5]/55">
+                  <span className="block font-mono text-xs text-white/60">
                     Field Crew
                   </span>
-                  <span className="mt-1 block font-display text-2xl sm:text-3xl font-semibold text-[#5CB87E]">
+                  <span className="mt-1 block font-display text-3xl font-bold text-[#AFCA07]">
                     {estimate.crewCount}
                   </span>
-                  <span className="font-mono text-[10px] text-[#F7F9F5]/60">
+                  <span className="font-mono text-xs text-white/70">
                     Specialists
                   </span>
                 </div>
-                <div className="border-l border-[#F7F9F5]/15 pl-2.5 sm:pl-4">
-                  <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-[#F7F9F5]/55">
+                <div className="border-l border-white/12 pl-3">
+                  <span className="block font-mono text-xs text-white/60">
                     Load-In
                   </span>
-                  <span className="mt-1 block font-display text-2xl sm:text-3xl font-semibold">
+                  <span className="mt-1 block font-display text-3xl font-bold">
                     {estimate.loadInHours}h
                   </span>
-                  <span className="font-mono text-[10px] text-[#F7F9F5]/60">
+                  <span className="font-mono text-xs text-white/70">
                     Dedicated
                   </span>
                 </div>
-                <div className="border-l border-[#F7F9F5]/15 pl-2.5 sm:pl-4">
-                  <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-[#F7F9F5]/55">
+                <div className="border-l border-white/12 pl-3">
+                  <span className="block font-mono text-xs text-white/60">
                     Pre-Pro
                   </span>
-                  <span className="mt-1 block font-display text-base sm:text-2xl font-semibold text-[#9ED4A8]">
+                  <span className="mt-1 block font-display text-xl sm:text-2xl font-bold text-[#D7EC4F]">
                     {estimate.leadWeeks}
                   </span>
-                  <span className="font-mono text-[10px] text-[#F7F9F5]/60">
+                  <span className="font-mono text-xs text-white/70">
                     Runway
                   </span>
                 </div>
               </div>
 
               <div className="mt-6">
-                <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#F7F9F5]/55 mb-2.5">
+                <span className="block font-mono text-xs text-white/60 mb-3">
                   Active Comms Assignments
                 </span>
-                <ul className="space-y-2 font-mono text-[11px] sm:text-xs">
+                <ul className="space-y-2 font-mono text-xs sm:text-sm">
                   {selectedDisciplines.map((d, i) => (
                     <li
                       key={d}
-                      className="flex items-center justify-between gap-2 border border-[#F7F9F5]/12 bg-[#162920] px-3 py-2"
+                      className="flex items-center justify-between gap-3 rounded-xl bg-white/8 px-3.5 py-2.5"
                     >
                       <span className="truncate">{d}</span>
-                      <span className="shrink-0 text-[#9ED4A8]">CH-0{i + 1}</span>
+                      <span className="shrink-0 rounded-full bg-[#AFCA07]/20 px-2.5 py-0.5 font-bold text-[#D7EC4F]">
+                        CH-0{i + 1}
+                      </span>
                     </li>
                   ))}
                 </ul>
               </div>
             </div>
 
-            {/* Generated Ticket Confirmation */}
-            <div className="mt-8 pt-6 border-t border-[#F7F9F5]/15">
+            <div className="mt-8 pt-5 border-t border-white/12">
               {submittedTicket ? (
-                <div className="border border-[#5CB87E] bg-[#162920] p-4 sm:p-5 animate-split-flap">
-                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#5CB87E]">
-                    <span>BACKSTAGE CALL-SHEET LOGGED</span>
+                <div className="rounded-2xl border border-[#AFCA07]/50 bg-[#AFCA07]/12 p-5 animate-split-flap">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-bold text-[#D7EC4F]">
+                    <span>Call-Sheet Logged</span>
                     <span>{submittedTicket}</span>
                   </div>
-                  <p className="mt-2 font-display text-lg sm:text-xl text-[#F7F9F5]">
+                  <p className="mt-2 font-display text-xl font-bold text-white">
                     Dossier queued for {orgName || "your production"}.
                   </p>
-                  <p className="mt-1.5 font-mono text-xs text-[#F7F9F5]/75">
-                    Meera Deshmukh (CH-01) will send a preliminary site-check &amp;
-                    CAD calendar link to {contactEmail} for {cityDate}.
+                  <p className="mt-1.5 font-mono text-xs text-white/80">
+                    Meera Deshmukh (CH-01) will send a preliminary site-check
+                    &amp; CAD calendar link to {contactEmail} for {cityDate}.
                   </p>
                 </div>
               ) : (
-                <div className="font-mono text-[11px] sm:text-xs text-[#F7F9F5]/60 flex flex-wrap items-center justify-between gap-2">
-                  <span>DIRECT LINE // +41 44 580 29 10</span>
-                  <span className="text-[#9ED4A8]">DECK@excelswith.CO</span>
+                <div className="font-mono text-xs text-white/70 flex flex-wrap items-center justify-between gap-2">
+                  <span>Direct Line · +41 44 580 29 10</span>
+                  <span className="font-bold text-[#AFCA07]">
+                    deck@excelswith.co
+                  </span>
                 </div>
               )}
             </div>

@@ -21,7 +21,7 @@ interface CrewMember {
 const CREW_ROSTER: CrewMember[] = [
   {
     id: "caller",
-    channel: "CH-01 // CALLER",
+    channel: "CH-01 · Caller",
     department: "Show Calling",
     name: "Meera Deshmukh",
     role: "Executive Show Caller & Producer",
@@ -34,11 +34,11 @@ const CREW_ROSTER: CrewMember[] = [
       { label: "Executive Speaker Wrangling", score: 97 },
       { label: "Zero-Panic Pivot Protocol", score: 100 },
     ],
-    bio: "Has called 180+ multi-stage summits and state cultural galas for excelswith without a single missed cue or dead-air gap.",
+    bio: "Has called 180+ multi-stage summits and state cultural galas for ExcelSwith without a single missed cue or dead-air gap.",
   },
   {
     id: "rigging",
-    channel: "CH-02 // RIGGING",
+    channel: "CH-02 · Rigging",
     department: "Technical & AV",
     name: "Tomasz Kowalski",
     role: "Technical Director & Master Rigger",
@@ -55,7 +55,7 @@ const CREW_ROSTER: CrewMember[] = [
   },
   {
     id: "spatial",
-    channel: "CH-03 // SPATIAL",
+    channel: "CH-03 · Spatial",
     department: "Architecture",
     name: "Nadia Al-Mansoor",
     role: "Lead Spatial & Stage Architect",
@@ -72,7 +72,7 @@ const CREW_ROSTER: CrewMember[] = [
   },
   {
     id: "protocol",
-    channel: "CH-04 // PROTOCOL",
+    channel: "CH-04 · Protocol",
     department: "Hospitality",
     name: "Rohan Kulkarni",
     role: "Director of Guest Flow & VIP Protocol",
@@ -89,7 +89,7 @@ const CREW_ROSTER: CrewMember[] = [
   },
   {
     id: "logistics",
-    channel: "CH-05 // LOGISTICS",
+    channel: "CH-05 · Logistics",
     department: "Permits & Strike",
     name: "Claire Vance",
     role: "Operations, Permitting & Strike Chief",
@@ -121,60 +121,59 @@ export function TeamCallSheet() {
   return (
     <section
       id="team-callsheet"
-      className="border-b border-[#0F1D17]/15 bg-[#F7F9F5] py-14 sm:py-20 lg:py-28"
+      className="border-b border-[#151912]/8 bg-[#F9FAF6] py-20 sm:py-28 lg:py-32 studio-dots"
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 pb-8 sm:pb-12 border-b border-[#0F1D17]/12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 sm:pb-14 border-b border-[#151912]/8">
           <div className="lg:col-span-7">
-            <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#1E6B45]">
-              02 // Working Skill &amp; Field Team
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#AFCA07]/45 bg-[#AFCA07]/15 px-3.5 py-1 font-mono text-xs font-semibold text-[#3F4B00]">
+              02 · Working Skill &amp; Field Team
             </span>
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#0F1D17]">
+            <h2 className="mt-4 font-display text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-[-0.03em] leading-[1.06] text-[#151912]">
               Great events aren&apos;t luck.{" "}
-              <span className="italic font-normal text-[#52645A]">
+              <span className="text-[#5D6E00]">
                 They are a disciplined crew on live comms.
               </span>
             </h2>
           </div>
           <div className="lg:col-span-5 flex flex-col justify-end">
-            <p className="text-sm sm:text-base leading-relaxed text-[#36463D]">
-              Every excelswith production deploys a dedicated five-channel
+            <p className="text-base sm:text-lg leading-relaxed text-[#4A5244]">
+              Every ExcelSwith production deploys a dedicated five-channel
               command team. Select a radio channel below or flip any lead&apos;s
-              call-sheet to inspect the exact working skills and field
-              deliverables behind our execution.
+              card to inspect the exact working skills behind our execution.
             </p>
           </div>
         </div>
 
-        {/* Interactive Backstage Comms Console + Documentary Photo */}
-        <div className="mt-8 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 border border-[#0F1D17]/15 bg-[#EEF2EC]">
-          <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[340px] lg:min-h-[360px] border-b lg:border-b-0 lg:border-r border-[#0F1D17]/15 overflow-hidden">
+        {/* Interactive Studio Comms Card */}
+        <div className="mt-10 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-3xl border border-[#151912]/10 bg-white shadow-[0_20px_60px_rgba(21,25,18,0.06)]">
+          <div className="lg:col-span-5 relative min-h-[300px] sm:min-h-[380px] overflow-hidden bg-[#151912]">
             <Image
               src="/images/backstage-crew.jpg"
-              alt="excelswith production director at show-calling console overlooking rehearsal auditorium"
+              alt="ExcelSwith production director at show-calling console overlooking rehearsal auditorium"
               fill
               sizes="(max-width: 1024px) 100vw, 42vw"
               className="object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0F1D17]/92 via-[#0F1D17]/25 to-transparent" />
-            <div className="absolute bottom-0 inset-x-0 p-6 text-[#F7F9F5]">
-              <span className="inline-block bg-[#1E6B45] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em]">
+            <div className="absolute inset-0 bg-gradient-to-t from-[#151912]/90 via-[#151912]/25 to-transparent" />
+            <div className="absolute bottom-0 inset-x-0 p-6 sm:p-7 text-white">
+              <span className="inline-block rounded-full bg-[#AFCA07] px-3.5 py-1 font-mono text-xs font-bold text-[#151912]">
                 {activeLead.channel}
               </span>
-              <p className="mt-2.5 font-display text-2xl font-medium">
+              <p className="mt-3 font-display text-2xl sm:text-3xl font-bold">
                 {activeLead.name}
               </p>
-              <p className="font-mono text-xs text-[#F7F9F5]/80">
+              <p className="mt-1 font-mono text-xs sm:text-sm text-white/80">
                 {activeLead.role} · {activeLead.yearsOnDeck} Years on Deck
               </p>
             </div>
           </div>
 
-          <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+          <div className="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-between">
             <div>
-              {/* Channel Switcher */}
-              <div className="flex flex-wrap gap-2 pb-6 border-b border-[#0F1D17]/12">
+              {/* Channel Switcher Pills */}
+              <div className="flex flex-wrap gap-2 pb-6 border-b border-[#151912]/8">
                 {CREW_ROSTER.map((member) => {
                   const active = member.id === activeLead.id;
                   return (
@@ -182,10 +181,11 @@ export function TeamCallSheet() {
                       key={member.id}
                       type="button"
                       onClick={() => setSelectedId(member.id)}
-                      className={`clip-chamfer-sm cursor-pointer px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors border ${active
-                          ? "bg-[#0F1D17] text-[#F7F9F5] border-[#0F1D17]"
-                          : "bg-[#F7F9F5] text-[#0F1D17]/75 border-[#0F1D17]/20 hover:border-[#1E6B45] hover:text-[#0F1D17]"
-                        }`}
+                      className={`cursor-pointer rounded-full px-4 py-2 font-mono text-xs sm:text-sm font-semibold transition-all border ${
+                        active
+                          ? "bg-[#AFCA07] text-[#151912] border-[#AFCA07] shadow-sm"
+                          : "bg-[#F9FAF6] text-[#4A5244] border-[#151912]/10 hover:border-[#AFCA07] hover:text-[#151912]"
+                      }`}
                     >
                       {member.channel}
                     </button>
@@ -195,49 +195,51 @@ export function TeamCallSheet() {
 
               {/* Active Department Skill Matrix */}
               <div key={activeLead.id} className="mt-6 animate-split-flap">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-display text-2xl sm:text-3xl font-medium text-[#0F1D17]">
+                <div className="flex flex-wrap items-baseline justify-between gap-3">
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#151912]">
                     {activeLead.department} Working Skill
                   </h3>
-                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#1E6B45]">
+                  <span className="rounded-full bg-[#AFCA07]/20 px-3 py-1 font-mono text-xs sm:text-sm font-bold text-[#3F4B00]">
                     {activeLead.toleranceStat}
                   </span>
                 </div>
 
-                <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#36463D]">
+                <p className="mt-3 text-base leading-relaxed text-[#4A5244]">
                   {activeLead.bio}
                 </p>
 
-                <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#F7F9F5] border border-[#0F1D17]/12 p-4">
+                <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl bg-[#F1F3EB] p-5">
                   <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#52645A]">
+                    <span className="block font-mono text-xs text-[#707968]">
                       Signature Field Skill
                     </span>
-                    <span className="mt-1 block text-sm font-medium text-[#0F1D17]">
+                    <span className="mt-1 block text-sm sm:text-base font-semibold text-[#151912]">
                       {activeLead.signatureSkill}
                     </span>
                   </div>
-                  <div className="sm:border-l sm:border-[#0F1D17]/12 sm:pl-4">
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#52645A]">
+                  <div className="sm:border-l sm:border-[#151912]/10 sm:pl-5">
+                    <span className="block font-mono text-xs text-[#707968]">
                       Tangible Deliverable
                     </span>
-                    <span className="mt-1 block text-sm font-medium text-[#0F1D17]">
+                    <span className="mt-1 block text-sm sm:text-base font-semibold text-[#151912]">
                       {activeLead.deliverable}
                     </span>
                   </div>
                 </div>
 
-                {/* Animated Precision Telemetry Bars */}
-                <div className="mt-6 space-y-3.5">
+                {/* Smooth Rounded Progress Bars */}
+                <div className="mt-6 space-y-4">
                   {activeLead.skillMetrics.map((metric) => (
                     <div key={metric.label}>
-                      <div className="flex justify-between font-mono text-[11px] uppercase tracking-[0.12em] text-[#0F1D17]">
+                      <div className="flex justify-between text-xs sm:text-sm font-medium text-[#151912]">
                         <span>{metric.label}</span>
-                        <span className="text-[#1E6B45]">{metric.score}%</span>
+                        <span className="font-mono font-bold text-[#4E5C00]">
+                          {metric.score}%
+                        </span>
                       </div>
-                      <div className="mt-1.5 h-2 w-full bg-[#0F1D17]/10 overflow-hidden">
+                      <div className="mt-2 h-2.5 w-full rounded-full bg-[#E6EADC] overflow-hidden">
                         <div
-                          className="h-full bg-[#1E6B45] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                          className="h-full rounded-full bg-[#AFCA07] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                           style={{ width: `${metric.score}%` }}
                         />
                       </div>
@@ -249,8 +251,8 @@ export function TeamCallSheet() {
           </div>
         </div>
 
-        {/* 5-Lead Interactive Call-Sheet Cards */}
-        <div className="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+        {/* 5-Lead Interactive Cards */}
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
           {CREW_ROSTER.map((member) => {
             const isFlipped = !!flippedCards[member.id];
             const isSelected = member.id === activeLead.id;
@@ -258,68 +260,58 @@ export function TeamCallSheet() {
             return (
               <div
                 key={member.id}
-                className={`group flex flex-col justify-between border transition-colors duration-300 ${isSelected
-                    ? "border-[#1E6B45] bg-[#0F1D17] text-[#F7F9F5]"
-                    : "border-[#0F1D17]/15 bg-[#EEF2EC] text-[#0F1D17] hover:border-[#0F1D17]/45"
-                  }`}
+                className={`group flex flex-col justify-between rounded-2xl border transition-all duration-300 ${
+                  isSelected
+                    ? "border-[#AFCA07] bg-white shadow-[0_14px_36px_rgba(175,202,7,0.14)]"
+                    : "border-[#151912]/10 bg-white/80 hover:border-[#AFCA07] hover:bg-white"
+                }`}
               >
                 <div className="p-5">
-                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em]">
-                    <span
-                      className={
-                        isSelected ? "text-[#9ED4A8]" : "text-[#1E6B45]"
-                      }
-                    >
+                  <div className="flex items-center justify-between font-mono text-xs">
+                    <span className="rounded-full bg-[#AFCA07]/18 px-2.5 py-0.5 font-bold text-[#3F4B00]">
                       {member.channel}
                     </span>
-                    <span className="opacity-65">{member.yearsOnDeck}Y</span>
+                    <span className="text-[#707968]">{member.yearsOnDeck}Y</span>
                   </div>
 
-                  <h4 className="mt-3 font-display text-xl font-medium leading-snug">
+                  <h4 className="mt-3.5 font-display text-xl font-bold leading-snug text-[#151912]">
                     {member.name}
                   </h4>
-                  <p
-                    className={`mt-1 text-xs leading-relaxed ${isSelected ? "text-[#F7F9F5]/75" : "text-[#52645A]"
-                      }`}
-                  >
+                  <p className="mt-1 text-sm leading-relaxed text-[#4A5244]">
                     {member.role}
                   </p>
 
-                  <div
-                    className={`mt-4 pt-4 border-t ${isSelected ? "border-[#F7F9F5]/15" : "border-[#0F1D17]/12"
-                      }`}
-                  >
+                  <div className="mt-4 pt-4 border-t border-[#151912]/8">
                     {!isFlipped ? (
                       <div key="front" className="animate-split-flap">
-                        <span className="block font-mono text-[9px] uppercase tracking-[0.16em] opacity-60">
+                        <span className="block font-mono text-xs text-[#707968]">
                           Field Tolerance
                         </span>
-                        <span className="mt-1 block font-mono text-sm font-semibold">
+                        <span className="mt-1 block font-mono text-sm font-bold text-[#151912]">
                           {member.toleranceStat}
                         </span>
-                        <p
-                          className={`mt-2 text-xs leading-relaxed ${isSelected ? "text-[#F7F9F5]/80" : "text-[#36463D]"
-                            }`}
-                        >
+                        <p className="mt-2 text-sm leading-relaxed text-[#4A5244]">
                           {member.signatureSkill}
                         </p>
                       </div>
                     ) : (
                       <div key="back" className="animate-split-flap">
-                        <span className="block font-mono text-[9px] uppercase tracking-[0.16em] text-[#9ED4A8]">
-                          Call-Sheet Deliverable
+                        <span className="block font-mono text-xs font-semibold text-[#5D6E00]">
+                          Deliverable
                         </span>
-                        <p className="mt-1.5 text-xs leading-relaxed">
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#151912]">
                           {member.deliverable}
                         </p>
-                        <div className="mt-3 space-y-1.5 font-mono text-[10px]">
+                        <div className="mt-3 space-y-1.5 font-mono text-xs">
                           {member.skillMetrics.map((m) => (
                             <div
                               key={m.label}
-                              className="flex justify-between opacity-85"
+                              className="flex justify-between text-[#4A5244]"
                             >
                               <span className="truncate pr-2">{m.label}</span>
-                              <span>{m.score}%</span>
+                              <span className="font-bold text-[#151912]">
+                                {m.score}%
+                              </span>
                             </div>
                           ))}
                         </div>
@@ -328,17 +320,14 @@ export function TeamCallSheet() {
                   </div>
                 </div>
 
-                <div
-                  className={`px-5 py-3 border-t ${isSelected ? "border-[#F7F9F5]/15" : "border-[#0F1D17]/12"
-                    }`}
-                >
+                <div className="px-5 pb-5 pt-2">
                   <StageButton
                     variant="bracket"
-                    tone={isSelected ? "dark" : "light"}
+                    tone={isSelected ? "emerald" : "light"}
                     onClick={() => toggleCard(member.id)}
                     className="w-full justify-center"
                   >
-                    {isFlipped ? "View Role Summary" : "Inspect Call-Sheet"}
+                    {isFlipped ? "Role Summary" : "Inspect Sheet"}
                   </StageButton>
                 </div>
               </div>

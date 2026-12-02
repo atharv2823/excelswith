@@ -19,31 +19,32 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
   const nextService = SERVICES[(currentIdx + 1) % SERVICES.length];
 
   return (
-    <div className="bg-[#EEF2EC] text-[#0F1D17]">
-      {/* Breadcrumb & Service Switcher Bar */}
-      <div className="border-b border-[#0F1D17]/15 bg-[#F7F9F5]">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em]">
+    <div className="bg-[#F9FAF6] text-[#151912]">
+      {/* Breadcrumb & Service Switcher Pill Bar */}
+      <div className="border-b border-[#151912]/8 bg-white">
+        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8 font-mono text-xs sm:text-sm">
           <Link
             href="/#services"
-            className="inline-flex items-center gap-2 text-[#0F1D17] hover:text-[#1E6B45] transition-colors"
+            className="inline-flex items-center gap-2 font-semibold text-[#151912] hover:text-[#4E5C00] transition-colors"
           >
             <span aria-hidden="true">←</span>
-            <span>All excelswith Services</span>
+            <span>All ExcelSwith Services</span>
           </Link>
 
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
             {SERVICES.map((item) => {
               const active = item.slug === service.slug;
               return (
                 <Link
                   key={item.slug}
                   href={`/services/${item.slug}`}
-                  className={`clip-chamfer-sm px-2.5 py-1 border transition-colors ${active
-                      ? "bg-[#0F1D17] text-[#F7F9F5] border-[#0F1D17]"
-                      : "bg-[#EEF2EC] text-[#0F1D17]/75 border-[#0F1D17]/15 hover:border-[#1E6B45]"
-                    }`}
+                  className={`rounded-full px-3.5 py-1.5 border text-xs font-semibold transition-all ${
+                    active
+                      ? "bg-[#AFCA07] text-[#151912] border-[#AFCA07] shadow-sm"
+                      : "bg-[#F9FAF6] text-[#4A5244] border-[#151912]/10 hover:border-[#AFCA07] hover:text-[#151912]"
+                  }`}
                 >
-                  {item.index}. {item.code}
+                  {item.index} · {item.code}
                 </Link>
               );
             })}
@@ -52,143 +53,148 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
       </div>
 
       {/* Service Architectural Hero */}
-      <section className="border-b border-[#0F1D17]/15 drafting-grid">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-12">
-          {/* Left Copy Column */}
-          <div className="lg:col-span-7 px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20 border-b lg:border-b-0 lg:border-r border-[#0F1D17]/15 flex flex-col justify-between">
-            <div>
-              <div className="inline-flex flex-wrap items-center gap-3 border border-[#0F1D17]/20 bg-[#F7F9F5] px-3.5 py-1.5 animate-curtain">
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1E6B45]">
-                  {service.index} {"//"} {service.code}
-                </span>
-                <span className="h-3 w-[1px] bg-[#0F1D17]/20" />
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0F1D17]">
-                  {service.channel}
-                </span>
-              </div>
-
-              <h1 className="mt-6 font-display text-4xl sm:text-5xl xl:text-6xl font-medium leading-[1.02] tracking-tight text-[#0F1D17] animate-curtain">
-                {service.title}
-              </h1>
-
-              <p className="mt-3 font-mono text-xs sm:text-sm uppercase tracking-[0.12em] text-[#1E6B45]">
-                {service.tagline}
-              </p>
-
-              <p className="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-[#36463D]">
-                {service.summary}
-              </p>
-
-              <div className="mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5">
-                <StageButton
-                  variant="ticket"
-                  tone="emerald"
-                  cueTag={service.code}
-                  href="/#commission-brief"
-                >
-                  Book {service.shortTitle}
-                </StageButton>
-                <StageButton
-                  variant="bracket"
-                  tone="light"
-                  href="/#team-callsheet"
-                >
-                  Lead: {service.leadName}
-                </StageButton>
-              </div>
-            </div>
-
-            {/* 4-Metric Spec Strip */}
-            <div className="mt-10 pt-8 border-t border-[#0F1D17]/12 grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {service.metrics.map((metric) => (
-                <div key={metric.label} className="border-l-2 border-[#1E6B45] pl-3">
-                  <span className="block font-mono text-[9px] uppercase tracking-[0.16em] text-[#52645A]">
-                    {metric.label}
+      <section className="border-b border-[#151912]/8 studio-dots studio-aura">
+        <div className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            {/* Left Copy Column */}
+            <div className="lg:col-span-7 flex flex-col justify-between">
+              <div>
+                <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-[#AFCA07]/45 bg-[#AFCA07]/15 px-4 py-1.5 animate-curtain">
+                  <span className="font-mono text-xs font-bold text-[#3F4B00]">
+                    {service.index} · {service.code}
                   </span>
-                  <span className="mt-1 block font-display text-2xl sm:text-3xl font-semibold text-[#0F1D17]">
-                    {metric.value}
+                  <span className="h-3.5 w-[1px] bg-[#151912]/15" />
+                  <span className="font-mono text-xs font-medium text-[#151912]">
+                    {service.channel}
                   </span>
                 </div>
-              ))}
-            </div>
-          </div>
 
-          {/* Right Documentary Visual + Field Standards */}
-          <div className="lg:col-span-5 bg-[#0F1D17] text-[#F7F9F5] flex flex-col justify-between">
-            <div className="relative min-h-[260px] sm:min-h-[340px] flex-1 overflow-hidden border-b border-[#F7F9F5]/15">
-              <Image
-                src={service.heroImage}
-                alt={service.heroAlt}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0F1D17] via-[#0F1D17]/35 to-[#0F1D17]/50" />
-              <div className="relative z-10 p-5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em]">
-                <span className="bg-[#0F1D17]/85 border border-[#F7F9F5]/20 px-2.5 py-1 text-[#9ED4A8]">
-                  DEPARTMENT LEAD
-                </span>
-                <span className="bg-[#1E6B45] px-2.5 py-1 text-[#F7F9F5]">
-                  {service.turnaround}
-                </span>
-              </div>
-              <div className="absolute bottom-0 inset-x-0 z-10 p-5 sm:p-6">
-                <p className="font-display text-2xl font-medium">
-                  {service.leadName}
-                </p>
-                <p className="font-mono text-xs text-[#9ED4A8]">
-                  {service.leadRole}
-                </p>
-              </div>
-            </div>
+                <h1 className="mt-6 font-display text-4xl sm:text-5xl xl:text-[62px] font-bold leading-[1.03] tracking-[-0.03em] text-[#151912] animate-curtain">
+                  {service.title}
+                </h1>
 
-            <div className="p-6 bg-[#162920]">
-              <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#9ED4A8] mb-3">
-                Verified Hardware &amp; Field Standards
-              </span>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 font-mono text-xs">
-                {service.equipmentOrStandards.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-center gap-2.5 border border-[#F7F9F5]/12 bg-[#0F1D17] px-3 py-2.5"
+                <p className="mt-3 font-mono text-sm sm:text-base font-semibold text-[#5D6E00]">
+                  {service.tagline}
+                </p>
+
+                <p className="mt-5 max-w-2xl text-lg sm:text-xl leading-relaxed text-[#4A5244]">
+                  {service.summary}
+                </p>
+
+                <div className="mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5">
+                  <StageButton
+                    variant="ticket"
+                    tone="emerald"
+                    cueTag={service.code}
+                    href="/#commission-brief"
                   >
-                    <span className="h-1.5 w-1.5 shrink-0 bg-[#5CB87E]" />
-                    <span>{item}</span>
-                  </li>
+                    Book {service.shortTitle}
+                  </StageButton>
+                  <StageButton
+                    variant="bracket"
+                    tone="light"
+                    href="/#team-callsheet"
+                  >
+                    Lead: {service.leadName}
+                  </StageButton>
+                </div>
+              </div>
+
+              {/* 4-Metric Spec Cards */}
+              <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                {service.metrics.map((metric) => (
+                  <div
+                    key={metric.label}
+                    className="rounded-2xl border border-[#151912]/8 bg-white p-4 shadow-[0_4px_16px_rgba(21,25,18,0.03)]"
+                  >
+                    <span className="block font-mono text-xs text-[#707968]">
+                      {metric.label}
+                    </span>
+                    <span className="mt-1.5 block font-display text-2xl sm:text-3xl font-bold text-[#151912]">
+                      {metric.value}
+                    </span>
+                  </div>
                 ))}
-              </ul>
+              </div>
+            </div>
+
+            {/* Right Visual + Standards Card */}
+            <div className="lg:col-span-5 rounded-3xl border border-[#151912]/10 bg-white p-3.5 shadow-[0_20px_50px_rgba(21,25,18,0.08)]">
+              <div className="relative min-h-[280px] sm:min-h-[340px] overflow-hidden rounded-2xl bg-[#151912]">
+                <Image
+                  src={service.heroImage}
+                  alt={service.heroAlt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#151912]/90 via-[#151912]/30 to-[#151912]/40" />
+                <div className="relative z-10 p-5 flex items-center justify-between font-mono text-xs">
+                  <span className="rounded-full bg-[#151912]/75 backdrop-blur-md border border-white/15 px-3 py-1 text-white">
+                    Department Lead
+                  </span>
+                  <span className="rounded-full bg-[#AFCA07] px-3 py-1 font-bold text-[#151912]">
+                    {service.turnaround}
+                  </span>
+                </div>
+                <div className="absolute bottom-0 inset-x-0 z-10 p-5 text-white">
+                  <p className="font-display text-2xl sm:text-3xl font-bold">
+                    {service.leadName}
+                  </p>
+                  <p className="mt-0.5 font-mono text-xs sm:text-sm text-[#D7EC4F]">
+                    {service.leadRole}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-3 rounded-2xl bg-[#F1F3EB] p-5">
+                <span className="block font-mono text-xs font-bold text-[#3F4B00] mb-3">
+                  Verified Hardware &amp; Field Standards
+                </span>
+                <ul className="space-y-2 text-xs sm:text-sm text-[#151912]">
+                  {service.equipmentOrStandards.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-center gap-2.5 rounded-xl bg-white px-3.5 py-2.5 border border-[#151912]/6"
+                    >
+                      <span className="h-2 w-2 shrink-0 rounded-full bg-[#AFCA07]" />
+                      <span className="font-medium">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Deliverables Grid */}
-      <section className="border-b border-[#0F1D17]/15 bg-[#F7F9F5] py-14 sm:py-20">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="pb-8 border-b border-[#0F1D17]/12">
-            <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#1E6B45]">
+      <section className="border-b border-[#151912]/8 bg-white py-20 sm:py-24">
+        <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+          <div className="pb-10 border-b border-[#151912]/8">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#AFCA07]/45 bg-[#AFCA07]/15 px-3.5 py-1 font-mono text-xs font-semibold text-[#3F4B00]">
               Scope &amp; Deliverables
             </span>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-medium text-[#0F1D17]">
+            <h2 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#151912]">
               What our {service.shortTitle.toLowerCase()} unit delivers on site.
             </h2>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
             {service.deliverables.map((del) => (
               <div
                 key={del.code}
-                className="border border-[#0F1D17]/15 bg-[#EEF2EC] p-6 sm:p-7 flex flex-col justify-between hover:border-[#1E6B45] transition-colors"
+                className="rounded-3xl border border-[#151912]/10 bg-[#FAFBF7] p-7 sm:p-8 flex flex-col justify-between hover:border-[#AFCA07] hover:bg-white hover:shadow-md transition-all"
               >
                 <div>
-                  <span className="inline-block bg-[#0F1D17] text-[#9ED4A8] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em]">
+                  <span className="inline-block rounded-full bg-[#AFCA07] px-3 py-1 font-mono text-xs font-bold text-[#151912]">
                     {del.code}
                   </span>
-                  <h3 className="mt-4 font-display text-2xl font-medium text-[#0F1D17]">
+                  <h3 className="mt-4 font-display text-2xl font-bold text-[#151912]">
                     {del.title}
                   </h3>
-                  <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#36463D]">
+                  <p className="mt-2.5 text-base leading-relaxed text-[#4A5244]">
                     {del.detail}
                   </p>
                 </div>
@@ -199,23 +205,23 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
       </section>
 
       {/* Interactive Execution Protocol */}
-      <section className="border-b border-[#0F1D17]/15 bg-[#0F1D17] text-[#F7F9F5] py-14 sm:py-20 drafting-grid-dark">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="pb-8 border-b border-[#F7F9F5]/15 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <section className="border-b border-[#151912]/8 bg-[#F9FAF6] py-20 sm:py-24 studio-grid">
+        <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+          <div className="pb-10 border-b border-[#151912]/8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#9ED4A8]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#AFCA07]/45 bg-[#AFCA07]/15 px-3.5 py-1 font-mono text-xs font-semibold text-[#3F4B00]">
                 Execution Protocol
               </span>
-              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-medium">
+              <h2 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#151912]">
                 Step-by-step deployment timeline.
               </h2>
             </div>
-            <span className="font-mono text-xs text-[#5CB87E]">
+            <span className="rounded-full bg-white border border-[#151912]/10 px-4 py-1.5 font-mono text-xs sm:text-sm font-bold text-[#3F4B00]">
               {service.precisionStat}
             </span>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {service.workflow.map((phase, idx) => {
               const active = idx === activePhaseIdx;
               return (
@@ -223,16 +229,19 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
                   key={phase.step}
                   type="button"
                   onClick={() => setActivePhaseIdx(idx)}
-                  className={`cursor-pointer text-left border p-5 sm:p-6 transition-colors ${active
-                      ? "border-[#5CB87E] bg-[#162920]"
-                      : "border-[#F7F9F5]/15 bg-[#0F1D17] hover:border-[#F7F9F5]/40"
-                    }`}
+                  className={`cursor-pointer text-left rounded-2xl border p-6 transition-all ${
+                    active
+                      ? "border-[#AFCA07] bg-white shadow-[0_14px_36px_rgba(175,202,7,0.14)]"
+                      : "border-[#151912]/10 bg-white/75 hover:border-[#AFCA07] hover:bg-white"
+                  }`}
                 >
-                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em]">
-                    <span className="text-[#9ED4A8]">PHASE {phase.step}</span>
-                    <span className="text-[#5CB87E]">{phase.window}</span>
+                  <div className="flex items-center justify-between font-mono text-xs font-bold">
+                    <span className="rounded-full bg-[#F1F3EB] px-2.5 py-1 text-[#3F4B00]">
+                      Phase {phase.step}
+                    </span>
+                    <span className="text-[#5D6E00]">{phase.window}</span>
                   </div>
-                  <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#F7F9F5]/90">
+                  <p className="mt-4 text-base leading-relaxed text-[#151912]">
                     {phase.action}
                   </p>
                 </button>
@@ -243,42 +252,42 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
       </section>
 
       {/* Previous / Next Service Navigation */}
-      <section className="bg-[#EEF2EC] py-10 sm:py-14">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <section className="bg-white py-12 sm:py-16">
+        <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <Link
               href={`/services/${prevService.slug}`}
-              className="group border border-[#0F1D17]/15 bg-[#F7F9F5] p-6 hover:border-[#1E6B45] transition-colors flex items-center justify-between gap-4"
+              className="group rounded-3xl border border-[#151912]/10 bg-[#FAFBF7] p-7 hover:border-[#AFCA07] hover:bg-white transition-all flex items-center justify-between gap-4"
             >
               <div>
-                <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#52645A]">
+                <span className="block font-mono text-xs text-[#707968]">
                   ← Previous Service ({prevService.code})
                 </span>
-                <span className="mt-1 block font-display text-xl sm:text-2xl text-[#0F1D17] group-hover:text-[#1E6B45]">
+                <span className="mt-1.5 block font-display text-2xl font-bold text-[#151912] group-hover:text-[#3F4B00]">
                   {prevService.title}
                 </span>
               </div>
-              <span className="font-mono text-lg text-[#1E6B45] transition-transform group-hover:-translate-x-1">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white border border-[#151912]/10 font-mono text-lg text-[#151912] transition-transform group-hover:-translate-x-1">
                 ←
               </span>
             </Link>
 
             <Link
               href={`/services/${nextService.slug}`}
-              className="group border border-[#0F1D17]/15 bg-[#F7F9F5] p-6 hover:border-[#1E6B45] transition-colors flex items-center justify-between gap-4 md:text-right"
+              className="group rounded-3xl border border-[#151912]/10 bg-[#FAFBF7] p-7 hover:border-[#AFCA07] hover:bg-white transition-all flex items-center justify-between gap-4 md:text-right"
             >
-              <span className="hidden md:inline font-mono text-lg text-[#1E6B45] transition-transform group-hover:translate-x-1">
+              <span className="hidden md:inline-flex h-10 w-10 items-center justify-center rounded-full bg-white border border-[#151912]/10 font-mono text-lg text-[#151912] transition-transform group-hover:translate-x-1">
                 →
               </span>
               <div className="md:ml-auto">
-                <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#52645A]">
+                <span className="block font-mono text-xs text-[#707968]">
                   Next Service ({nextService.code}) →
                 </span>
-                <span className="mt-1 block font-display text-xl sm:text-2xl text-[#0F1D17] group-hover:text-[#1E6B45]">
+                <span className="mt-1.5 block font-display text-2xl font-bold text-[#151912] group-hover:text-[#3F4B00]">
                   {nextService.title}
                 </span>
               </div>
-              <span className="md:hidden font-mono text-lg text-[#1E6B45]">
+              <span className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full bg-white border border-[#151912]/10 font-mono text-lg text-[#151912]">
                 →
               </span>
             </Link>

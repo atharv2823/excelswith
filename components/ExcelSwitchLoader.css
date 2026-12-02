@@ -1,0 +1,598 @@
+/* ==========================================================================
+   ExcelSwitchLoader — 4-Stage Circular Orbital Water-Merge + Wordmark Reveal
+   Matched to the excelswith Obsidian Stage (#070908) & Electric Lime (#AFCA07) theme
+   ========================================================================== */
+.es-loader-overlay {
+  --es-size: 148px;
+  --es-speed: 1;
+  --es-cycle: calc(3.8s * var(--es-speed));
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 46%, #121713 0%, #070908 100%);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.65s ease,
+    background 0.4s ease;
+  user-select: none;
+}
+
+.es-loader-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(244, 246, 240, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 246, 240, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  pointer-events: none;
+}
+
+.es-loader-overlay.es-loader--light {
+  background: radial-gradient(circle at 50% 46%, #ffffff 0%, #f3f6ec 100%);
+}
+
+.es-loader-overlay.es-loader--light::before {
+  background-image: radial-gradient(rgba(21, 25, 18, 0.065) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.es-loader-overlay.es-loader--inline {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+}
+
+.es-loader-overlay.es-loader--exit {
+  opacity: 0;
+  transform: scale(1.06);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.es-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.es-emblem-arena {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--es-size) * 2.5);
+  height: calc(var(--es-size) * 2.15);
+}
+
+/* Ambient lime glow aura */
+.es-aura {
+  position: absolute;
+  width: calc(var(--es-size) * 1.48);
+  height: calc(var(--es-size) * 1.48);
+  background: #afca07;
+  filter: blur(calc(var(--es-size) * 0.4));
+  opacity: 0.24;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: esOrbitalAura var(--es-cycle) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Subtle circular orbital guide wake */
+.es-orbital-wake {
+  position: absolute;
+  width: calc(var(--es-size) * 1.54);
+  height: calc(var(--es-size) * 1.54);
+  border-radius: 50%;
+  border: 1.5px dashed rgba(175, 202, 7, 0.42);
+  opacity: 0;
+  pointer-events: none;
+  animation: esOrbitalWakeSpin var(--es-cycle) linear infinite;
+}
+
+/* Expanding circular water ripples triggered upon E + S fusion */
+.es-round-ripple {
+  position: absolute;
+  width: calc(var(--es-size) * 1.32);
+  height: calc(var(--es-size) * 1.32);
+  border-radius: 50%;
+  border: 2.5px solid rgba(175, 202, 7, 0.8);
+  opacity: 0;
+  pointer-events: none;
+  animation: esRoundWave var(--es-cycle) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.es-round-ripple--secondary {
+  border-width: 1.5px;
+  border-color: rgba(175, 202, 7, 0.48);
+  animation: esRoundWaveSecondary var(--es-cycle) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Liquid Metaball SVG Canvas */
+.es-liquid-svg {
+  position: absolute;
+  width: calc(var(--es-size) * 2.8);
+  height: calc(var(--es-size) * 2.2);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.es-orbital-vortex {
+  transform-origin: 280px 220px;
+  animation: esVortexSpin var(--es-cycle) cubic-bezier(0.42, 0, 0.22, 1) infinite;
+  will-change: transform;
+}
+
+.es-letter-e-group {
+  transform-origin: 280px 220px;
+  animation: esCrispLetterE var(--es-cycle) cubic-bezier(0.28, 0.74, 0.24, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.es-letter-s-group {
+  transform-origin: 280px 220px;
+  animation: esCrispLetterS var(--es-cycle) cubic-bezier(0.28, 0.74, 0.24, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.es-upright-hold {
+  transform-origin: 280px 220px;
+  animation: esCounterSpin var(--es-cycle) cubic-bezier(0.42, 0, 0.22, 1) infinite;
+  will-change: transform;
+}
+
+.es-satellite-drop-1 {
+  transform-origin: 280px 220px;
+  animation: esSatelliteOrbit1 var(--es-cycle) cubic-bezier(0.32, 0.72, 0.24, 1) infinite;
+}
+
+.es-satellite-drop-2 {
+  transform-origin: 280px 220px;
+  animation: esSatelliteOrbit2 var(--es-cycle) cubic-bezier(0.32, 0.72, 0.24, 1) infinite;
+}
+
+.es-center-droplet {
+  transform-origin: 280px 220px;
+  animation: esDropletSwell var(--es-cycle) cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Circular Reveal Container for the Official Excel Switch Logo */
+.es-round-logo-shell {
+  position: relative;
+  width: calc(var(--es-size) * 1.28);
+  height: calc(var(--es-size) * 1.28);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(175, 202, 7, 0.24) 0%,
+    rgba(175, 202, 7, 0.06) 72%,
+    rgba(175, 202, 7, 0.18) 100%
+  );
+  box-shadow:
+    0 20px 48px -10px rgba(175, 202, 7, 0.36),
+    inset 0 0 0 2px rgba(175, 202, 7, 0.45);
+  clip-path: circle(0% at 50% 50%);
+  opacity: 0;
+  animation: esRoundLogoReveal var(--es-cycle) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: clip-path, transform, opacity;
+}
+
+.es-emblem-wrap {
+  width: calc(var(--es-size) * 0.72);
+  height: calc(var(--es-size) * 0.72 * 1.2033);
+  filter: drop-shadow(0 10px 22px rgba(7, 9, 8, 0.45));
+  animation: esLogoPopSettlement var(--es-cycle) cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+
+.es-emblem-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.es-shimmer-rect {
+  animation: esSheenSweep var(--es-cycle) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Post-Logo "Excel Switch" Wordmark Rising Cleanly Beneath the Logo */
+.es-wordmark-wrap {
+  margin-top: calc(var(--es-size) * -0.14);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: calc(var(--es-size) * 0.085);
+  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-size: calc(var(--es-size) * 0.31);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  overflow: hidden;
+  padding: 6px 14px;
+  pointer-events: none;
+}
+
+.es-word-excel {
+  color: #f4f6f0;
+  display: inline-block;
+  opacity: 0;
+  animation: esWordExcelReveal var(--es-cycle) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.es-loader--light .es-word-excel {
+  color: #070908;
+}
+
+.es-word-switch {
+  color: #afca07;
+  display: inline-block;
+  opacity: 0;
+  animation: esWordSwitchReveal var(--es-cycle) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   Keyframes — 4-Stage Choreography (3.6s seamless loop)
+   ========================================================================== */
+@keyframes esVortexSpin {
+  0%,
+  14% {
+    transform: rotate(0deg);
+  }
+  42%,
+  100% {
+    transform: rotate(240deg);
+  }
+}
+
+@keyframes esCounterSpin {
+  0%,
+  14% {
+    transform: rotate(0deg);
+  }
+  42%,
+  100% {
+    transform: rotate(-240deg);
+  }
+}
+
+@keyframes esCrispLetterE {
+  0% {
+    opacity: 0;
+    transform: translateX(-210px) scale(0.88);
+  }
+  9%,
+  15% {
+    opacity: 1;
+    transform: translateX(-118px) scale(1);
+  }
+  30% {
+    opacity: 1;
+    transform: translateX(-54px) scale(0.95);
+  }
+  40% {
+    opacity: 1;
+    transform: translateX(0px) scale(0.62);
+  }
+  46%,
+  88% {
+    opacity: 0;
+    transform: translateX(0px) scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-210px) scale(0.88);
+  }
+}
+
+@keyframes esCrispLetterS {
+  0% {
+    opacity: 0;
+    transform: translateX(210px) scale(0.88);
+  }
+  9%,
+  15% {
+    opacity: 1;
+    transform: translateX(118px) scale(1);
+  }
+  30% {
+    opacity: 1;
+    transform: translateX(54px) scale(0.95);
+  }
+  40% {
+    opacity: 1;
+    transform: translateX(0px) scale(0.62);
+  }
+  46%,
+  88% {
+    opacity: 0;
+    transform: translateX(0px) scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(210px) scale(0.88);
+  }
+}
+
+@keyframes esSatelliteOrbit1 {
+  0%,
+  14% {
+    opacity: 0;
+    transform: rotate(-30deg) translateX(-105px) scale(0.2);
+  }
+  24% {
+    opacity: 1;
+    transform: rotate(35deg) translateX(-72px) scale(1);
+  }
+  38% {
+    opacity: 1;
+    transform: rotate(150deg) translateX(-18px) scale(0.85);
+  }
+  45%,
+  100% {
+    opacity: 0;
+    transform: rotate(180deg) translateX(0px) scale(0.2);
+  }
+}
+
+@keyframes esSatelliteOrbit2 {
+  0%,
+  14% {
+    opacity: 0;
+    transform: rotate(-30deg) translateX(105px) scale(0.2);
+  }
+  24% {
+    opacity: 1;
+    transform: rotate(35deg) translateX(72px) scale(1);
+  }
+  38% {
+    opacity: 1;
+    transform: rotate(150deg) translateX(18px) scale(0.85);
+  }
+  45%,
+  100% {
+    opacity: 0;
+    transform: rotate(180deg) translateX(0px) scale(0.2);
+  }
+}
+
+@keyframes esDropletSwell {
+  0%,
+  28% {
+    opacity: 0;
+    transform: scale(0.15);
+  }
+  38% {
+    opacity: 1;
+    transform: scale(1.16, 0.9);
+  }
+  43% {
+    opacity: 1;
+    transform: scale(0.94, 1.12);
+  }
+  48% {
+    opacity: 1;
+    transform: scale(1.24);
+  }
+  55%,
+  88% {
+    opacity: 0;
+    transform: scale(1.32);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.15);
+  }
+}
+
+@keyframes esOrbitalWakeSpin {
+  0%,
+  10% {
+    opacity: 0;
+    transform: scale(0.75) rotate(0deg);
+  }
+  24% {
+    opacity: 0.7;
+    transform: scale(1) rotate(90deg);
+  }
+  42%,
+  100% {
+    opacity: 0;
+    transform: scale(0.45) rotate(220deg);
+  }
+}
+
+@keyframes esRoundWave {
+  0%,
+  37% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  45% {
+    opacity: 0.85;
+    transform: scale(0.9);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.56);
+  }
+}
+
+@keyframes esRoundWaveSecondary {
+  0%,
+  41% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+  78%,
+  100% {
+    opacity: 0;
+    transform: scale(1.78);
+  }
+}
+
+@keyframes esRoundLogoReveal {
+  0%,
+  40% {
+    opacity: 0;
+    clip-path: circle(0% at 50% 50%);
+    transform: scale(0.72);
+  }
+  52% {
+    opacity: 1;
+    clip-path: circle(52% at 50% 50%);
+    transform: scale(1.04);
+  }
+  58%,
+  100% {
+    opacity: 1;
+    clip-path: circle(50% at 50% 50%);
+    transform: scale(1);
+  }
+}
+
+@keyframes esLogoPopSettlement {
+  0%,
+  42% {
+    transform: scale(0.78);
+  }
+  54% {
+    transform: scale(1.06);
+  }
+  61%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes esOrbitalAura {
+  0%,
+  24% {
+    opacity: 0.16;
+    transform: scale(0.82);
+  }
+  46% {
+    opacity: 0.46;
+    transform: scale(1.18);
+  }
+  78%,
+  100% {
+    opacity: 0.28;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes esSheenSweep {
+  0%,
+  54% {
+    transform: translateX(-1150px) skewX(-24deg);
+  }
+  84%,
+  100% {
+    transform: translateX(1350px) skewX(-24deg);
+  }
+}
+
+@keyframes esWordExcelReveal {
+  0%,
+  53% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  63%,
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes esWordSwitchReveal {
+  0%,
+  57% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  67%,
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+.es-loader-overlay:not(.es-loader--inline) .es-aura,
+.es-loader-overlay:not(.es-loader--inline) .es-orbital-wake,
+.es-loader-overlay:not(.es-loader--inline) .es-round-ripple,
+.es-loader-overlay:not(.es-loader--inline) .es-orbital-vortex,
+.es-loader-overlay:not(.es-loader--inline) .es-letter-e-group,
+.es-loader-overlay:not(.es-loader--inline) .es-letter-s-group,
+.es-loader-overlay:not(.es-loader--inline) .es-upright-hold,
+.es-loader-overlay:not(.es-loader--inline) .es-satellite-drop-1,
+.es-loader-overlay:not(.es-loader--inline) .es-satellite-drop-2,
+.es-loader-overlay:not(.es-loader--inline) .es-center-droplet,
+.es-loader-overlay:not(.es-loader--inline) .es-round-logo-shell,
+.es-loader-overlay:not(.es-loader--inline) .es-emblem-wrap,
+.es-loader-overlay:not(.es-loader--inline) .es-shimmer-rect,
+.es-loader-overlay:not(.es-loader--inline) .es-word-excel,
+.es-loader-overlay:not(.es-loader--inline) .es-word-switch {
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+}
+
+.es-site-reveal {
+  animation: esSiteReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes esSiteReveal {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .es-aura,
+  .es-orbital-wake,
+  .es-round-ripple,
+  .es-orbital-vortex,
+  .es-letter-e-group,
+  .es-letter-s-group,
+  .es-upright-hold,
+  .es-satellite-drop-1,
+  .es-satellite-drop-2,
+  .es-center-droplet,
+  .es-round-logo-shell,
+  .es-emblem-wrap,
+  .es-shimmer-rect,
+  .es-word-excel,
+  .es-word-switch {
+    animation: none !important;
+  }
+  .es-round-logo-shell {
+    opacity: 1 !important;
+    clip-path: circle(50% at 50% 50%) !important;
+  }
+  .es-word-excel,
+  .es-word-switch {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -21,12 +21,12 @@ export async function generateMetadata({
 
   if (!service) {
     return {
-      title: "Service Not Found — excelswith",
+      title: "Service Not Found — ExcelSwith",
     };
   }
 
   return {
-    title: `${service.title} — excelswith Live Show Architecture`,
+    title: `${service.title} — ExcelSwith Live Show Architecture`,
     description: service.summary,
   };
 }
@@ -44,7 +44,7 @@ export default async function ServicePage({
   }
 
   return (
-    <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#EEF2EC] text-[#0F1D17]">
+    <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#F9FAF6] text-[#151912]">
       <Navbar />
       <main className="flex-1">
         <ServiceDetailView service={service} />

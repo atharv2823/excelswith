@@ -21,7 +21,7 @@ interface Dossier {
 const DOSSIERS: Dossier[] = [
   {
     id: "gala-2025",
-    code: "DOSSIER // 019",
+    code: "Dossier 019",
     city: "Zurich · Kunsthalle Vaults",
     year: "2025",
     title: "Solstice Philharmonic & Patron Gala",
@@ -32,7 +32,7 @@ const DOSSIERS: Dossier[] = [
     challenge:
       "Heritage limestone restrictions prohibited ceiling anchors, and a 60-piece chamber orchestra needed crisp acoustics inside a dining room.",
     outcome:
-      "excelswith engineered free-standing ballast oak towers hidden inside architectural columns and executed a 6-minute synchronized 480-cover service drop.",
+      "ExcelSwith engineered free-standing ballast oak towers hidden inside architectural columns and executed a 6-minute synchronized 480-cover service drop.",
     stats: [
       { label: "Rigging Anchors", value: "0 Drilling" },
       { label: "Course Drop", value: "6m 10s" },
@@ -41,7 +41,7 @@ const DOSSIERS: Dossier[] = [
   },
   {
     id: "summit-2026",
-    code: "DOSSIER // 024",
+    code: "Dossier 024",
     city: "Mumbai · Jio Concrete Pavilion",
     year: "2026",
     title: "Foundry Global Leadership Conclave",
@@ -61,7 +61,7 @@ const DOSSIERS: Dossier[] = [
   },
   {
     id: "rehearsal-2025",
-    code: "DOSSIER // 016",
+    code: "Dossier 016",
     city: "London · Southbank Hall",
     year: "2025",
     title: "Meridian Civic & Architecture Forum",
@@ -72,7 +72,7 @@ const DOSSIERS: Dossier[] = [
     challenge:
       "Converting an active daytime public gallery into a broadcast-ready 900-seat evening auditorium in under 90 minutes each afternoon.",
     outcome:
-      "Custom wheeled oak bleachers and pre-patched stage wagons let a 22-person excelswith crew flip the entire floor in 64 minutes flat.",
+      "Custom wheeled oak bleachers and pre-patched stage wagons let a 22-person ExcelSwith crew flip the entire floor in 64 minutes flat.",
     stats: [
       { label: "Room Flip", value: "64 Min" },
       { label: "Daily Turnovers", value: "3x" },
@@ -87,93 +87,91 @@ export function ProductionDossiers() {
   return (
     <section
       id="production-dossiers"
-      className="border-b border-[#0F1D17]/15 bg-[#F7F9F5] py-14 sm:py-20 lg:py-28"
+      className="border-b border-[#151912]/8 bg-[#FFFFFF] py-20 sm:py-28 lg:py-32"
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-12 border-b border-[#0F1D17]/12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 sm:pb-14 border-b border-[#151912]/8">
           <div>
-            <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#1E6B45]">
-              05 // Field Dossiers
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#AFCA07]/45 bg-[#AFCA07]/15 px-3.5 py-1 font-mono text-xs font-semibold text-[#3F4B00]">
+              05 · Field Dossiers
             </span>
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#0F1D17]">
-              Proven under house lights.
+            <h2 className="mt-4 font-display text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-[-0.03em] leading-[1.06] text-[#151912]">
+              Proven under <span className="text-[#5D6E00]">house lights.</span>
             </h2>
           </div>
-          <p className="max-w-md text-sm sm:text-base leading-relaxed text-[#36463D]">
-            Selected excelswith productions across Europe and Asia where
+          <p className="max-w-lg text-base sm:text-lg leading-relaxed text-[#4A5244]">
+            Selected ExcelSwith productions across Europe and Asia where
             technical constraints became the architecture of the room.
           </p>
         </div>
 
-        {/* Asymmetric Editorial Dossier Grid (responsive across mobile, tablet, small laptop, desktop) */}
-        <div className="mt-8 sm:mt-12 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-6">
+        {/* Smooth Rounded Editorial Case Study Grid */}
+        <div className="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-6">
           {DOSSIERS.map((dossier, idx) => {
             const isActive = dossier.id === expandedId;
             return (
               <article
                 key={dossier.id}
-                className={`group flex flex-col justify-between border transition-colors duration-300 ${idx === 0
+                className={`group flex flex-col justify-between overflow-hidden rounded-3xl border transition-all duration-300 ${
+                  idx === 0
                     ? "md:col-span-2 xl:col-span-6"
                     : "md:col-span-1 xl:col-span-3"
-                  } ${isActive
-                    ? "border-[#0F1D17] bg-[#EEF2EC]"
-                    : "border-[#0F1D17]/15 bg-[#F7F9F5] hover:border-[#0F1D17]/45"
-                  }`}
+                } ${
+                  isActive
+                    ? "border-[#AFCA07] bg-white shadow-[0_20px_50px_rgba(21,25,18,0.08)]"
+                    : "border-[#151912]/10 bg-[#FAFBF7] hover:border-[#AFCA07] hover:bg-white"
+                }`}
               >
                 <div>
-                  {/* Image with Registration Corners */}
-                  <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#0F1D17]/15 bg-[#0F1D17]">
-                    <Image
-                      src={dossier.image}
-                      alt={dossier.imageAlt}
-                      fill
-                      sizes={
-                        idx === 0
-                          ? "(max-width: 1279px) 100vw, 50vw"
-                          : "(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 25vw"
-                      }
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0F1D17]/75 via-transparent to-transparent" />
+                  {/* Rounded Image Container */}
+                  <div className="p-3 pb-0">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#151912]">
+                      <Image
+                        src={dossier.image}
+                        alt={dossier.imageAlt}
+                        fill
+                        sizes={
+                          idx === 0
+                            ? "(max-width: 1279px) 100vw, 50vw"
+                            : "(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 25vw"
+                        }
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#151912]/75 via-transparent to-transparent" />
 
-                    {/* Sharp Corner Reticles */}
-                    <span className="pointer-events-none absolute top-3 left-3 h-3 w-3 border-t border-l border-[#F7F9F5]/75" />
-                    <span className="pointer-events-none absolute top-3 right-3 h-3 w-3 border-t border-r border-[#F7F9F5]/75" />
-                    <span className="pointer-events-none absolute bottom-3 left-3 h-3 w-3 border-b border-l border-[#F7F9F5]/75" />
-                    <span className="pointer-events-none absolute bottom-3 right-3 h-3 w-3 border-b border-r border-[#F7F9F5]/75" />
-
-                    <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-[#F7F9F5]">
-                      <span className="bg-[#0F1D17]/85 px-2 py-1">
-                        {dossier.code}
-                      </span>
-                      <span className="bg-[#1E6B45] px-2 py-1">
-                        {dossier.year}
-                      </span>
+                      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-xs">
+                        <span className="rounded-full bg-[#151912]/80 backdrop-blur-md px-3 py-1 text-white">
+                          {dossier.code}
+                        </span>
+                        <span className="rounded-full bg-[#AFCA07] px-3 py-1 font-bold text-[#151912]">
+                          {dossier.year}
+                        </span>
+                      </div>
                     </div>
                   </div>
 
                   {/* Content */}
                   <div className="p-6">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#52645A]">
+                    <p className="font-mono text-xs text-[#707968]">
                       {dossier.city}
                     </p>
-                    <h3 className="mt-2 font-display text-2xl font-medium leading-snug text-[#0F1D17]">
+                    <h3 className="mt-2 font-display text-2xl font-bold leading-snug text-[#151912]">
                       {dossier.title}
                     </h3>
-                    <p className="mt-1 font-mono text-[11px] text-[#1E6B45]">
+                    <p className="mt-1 font-mono text-xs sm:text-sm font-medium text-[#5D6E00]">
                       {dossier.format}
                     </p>
 
-                    <div className="mt-5 space-y-3 text-sm leading-relaxed text-[#36463D]">
+                    <div className="mt-4 space-y-3 text-sm sm:text-base leading-relaxed text-[#4A5244]">
                       <p>
-                        <strong className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#0F1D17] mr-2">
+                        <strong className="text-[#151912] mr-1.5">
                           Constraint:
                         </strong>
                         {dossier.challenge}
                       </p>
                       <p>
-                        <strong className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#0F1D17] mr-2">
+                        <strong className="text-[#4E5C00] mr-1.5">
                           Execution:
                         </strong>
                         {dossier.outcome}
@@ -182,15 +180,18 @@ export function ProductionDossiers() {
                   </div>
                 </div>
 
-                {/* Telemetry Footer */}
-                <div className="px-6 pb-6 pt-4 border-t border-[#0F1D17]/12">
+                {/* Metrics & Action */}
+                <div className="px-6 pb-6 pt-4 border-t border-[#151912]/8">
                   <div className="grid grid-cols-3 gap-2 mb-5">
                     {dossier.stats.map((stat) => (
-                      <div key={stat.label}>
-                        <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-[#52645A]">
+                      <div
+                        key={stat.label}
+                        className="rounded-xl bg-[#F1F3EB] px-2.5 py-2"
+                      >
+                        <span className="block font-mono text-[11px] text-[#707968] truncate">
                           {stat.label}
                         </span>
-                        <span className="mt-0.5 block font-mono text-sm font-semibold text-[#0F1D17]">
+                        <span className="mt-0.5 block font-mono text-sm font-bold text-[#151912]">
                           {stat.value}
                         </span>
                       </div>
@@ -199,7 +200,7 @@ export function ProductionDossiers() {
 
                   <StageButton
                     variant="bracket"
-                    tone="light"
+                    tone={isActive ? "emerald" : "light"}
                     onClick={() => setExpandedId(dossier.id)}
                     className="w-full justify-center"
                   >

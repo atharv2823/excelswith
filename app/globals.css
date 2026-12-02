@@ -1,131 +1,89 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
 @import "tailwindcss";
 
 :root {
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", Arial, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --bg-chalk: #eef2ec;
-  --bg-bone: #f7f9f5;
-  --bg-forest: #0f1d17;
-  --bg-cedar: #162920;
-  --ink-primary: #0f1d17;
-  --ink-muted: #52645a;
-  --accent-emerald: #1e6b45;
-  --accent-leaf: #5cb87e;
-  --accent-moss: #8ea64b;
-  --rule-dark: rgba(15, 29, 23, 0.14);
-  --rule-light: rgba(247, 249, 245, 0.14);
+
+  --bg-canvas: #f9faf6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f3eb;
+  --bg-muted: #e6eadc;
+  --ink-primary: #151912;
+  --ink-secondary: #4a5244;
+  --ink-muted: #707968;
+  --accent-lime: #afca07;
+  --accent-lime-ink: #3f4b00;
+  --rule-subtle: rgba(21, 25, 18, 0.08);
+  --rule-strong: rgba(21, 25, 18, 0.16);
 }
 
 @theme inline {
-  --color-background: var(--bg-chalk);
+  --color-background: var(--bg-canvas);
   --color-foreground: var(--ink-primary);
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
   --font-mono: var(--font-mono);
 }
 
-/* Editorial drafting grid surfaces */
-.drafting-grid {
+html {
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+}
+
+/* Subtle architectural dot matrix for light studio surfaces */
+.studio-dots {
+  background-image: radial-gradient(rgba(21, 25, 18, 0.075) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.studio-grid {
   background-image:
-    linear-gradient(to right, rgba(15, 29, 23, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 29, 23, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgba(21, 25, 18, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 25, 18, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
-.drafting-grid-dark {
+.studio-aura {
+  background-image: radial-gradient(
+    ellipse 60% 45% at 78% 12%,
+    rgba(175, 202, 7, 0.13),
+    transparent 70%
+  );
+}
+
+.blueprint-grid {
   background-image:
-    linear-gradient(to right, rgba(247, 249, 245, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(247, 249, 245, 0.055) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgba(175, 202, 7, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(175, 202, 7, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
-/* Architectural chamfered button & card geometry (zero normal curved corners) */
-.clip-chamfer {
-  clip-path: polygon(
-    12px 0,
-    100% 0,
-    100% calc(100% - 12px),
-    calc(100% - 12px) 100%,
-    0 100%,
-    0 12px
-  );
-}
-
-.clip-chamfer-sm {
-  clip-path: polygon(
-    8px 0,
-    100% 0,
-    100% calc(100% - 8px),
-    calc(100% - 8px) 100%,
-    0 100%,
-    0 8px
-  );
-}
-
-.clip-ticket-left {
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% calc(50% - 6px),
-    calc(100% - 5px) 50%,
-    100% calc(50% + 6px),
-    100% 100%,
-    0 100%,
-    0 8px,
-    8px 0
-  );
-}
-
-.clip-ticket-right {
-  clip-path: polygon(
-    0 0,
-    calc(100% - 8px) 0,
-    100% 8px,
-    100% 100%,
-    0 100%,
-    0 calc(50% + 6px),
-    5px 50%,
-    0 calc(50% - 6px)
-  );
-}
-
-/* Innovative Event-Production Animations */
+/* Smooth Kinetic Animations */
 @keyframes stageCurtainWipe {
   0% {
-    clip-path: inset(0 0 100% 0);
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(16px);
   }
   100% {
-    clip-path: inset(0 0 0% 0);
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes riggingLineDraw {
-  0% {
-    transform: scaleX(0);
-  }
-  100% {
-    transform: scaleX(1);
   }
 }
 
 @keyframes splitFlapReveal {
   0% {
     opacity: 0;
-    transform: perspective(600px) rotateX(-55deg) translateY(-6px);
-  }
-  65% {
-    opacity: 1;
-    transform: perspective(600px) rotateX(8deg) translateY(0);
+    transform: translateY(-6px) scale(0.985);
   }
   100% {
     opacity: 1;
-    transform: perspective(600px) rotateX(0deg) translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -133,11 +91,11 @@
   0%,
   100% {
     transform: rotate(-4deg) scaleY(1);
-    opacity: 0.42;
+    opacity: 0.4;
   }
   50% {
     transform: rotate(4deg) scaleY(1.04);
-    opacity: 0.62;
+    opacity: 0.6;
   }
 }
 
@@ -145,11 +103,11 @@
   0%,
   100% {
     transform: rotate(5deg) scaleY(1.02);
-    opacity: 0.36;
+    opacity: 0.34;
   }
   50% {
     transform: rotate(-5deg) scaleY(0.98);
-    opacity: 0.56;
+    opacity: 0.54;
   }
 }
 
@@ -181,22 +139,16 @@
   }
   50% {
     opacity: 0.45;
-    transform: scale(0.75);
+    transform: scale(0.78);
   }
 }
 
 .animate-curtain {
-  animation: stageCurtainWipe 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.animate-rigging-draw {
-  transform-origin: left center;
-  animation: riggingLineDraw 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: stageCurtainWipe 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-split-flap {
-  transform-origin: top center;
-  animation: splitFlapReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: splitFlapReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-beam-sway {
@@ -210,7 +162,7 @@
 }
 
 .animate-marquee {
-  animation: marqueeRoll 34s linear infinite;
+  animation: marqueeRoll 36s linear infinite;
 }
 
 .animate-marquee:hover {
@@ -228,7 +180,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-curtain,
-  .animate-rigging-draw,
   .animate-split-flap,
   .animate-beam-sway,
   .animate-beam-sway-counter,

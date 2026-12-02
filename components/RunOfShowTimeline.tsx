@@ -13,16 +13,16 @@ interface TimelinePhase {
 
 const TIMELINE_PHASES: TimelinePhase[] = [
   {
-    time: "T-90 DAYS",
+    time: "T-90 Days",
     phase: "Phase 01 · Pre-Production",
     owner: "Spatial + Logistics",
     title: "Site Laser-Scan, CAD Plots & Municipal Clearances",
     summary:
-      "Before creative renders are signed off, excelswith engineers laser-scan the venue, verify dock weight tolerances, map power drops, and submit stamped fire & acoustic dossiers.",
+      "Before creative renders are signed off, ExcelSwith engineers laser-scan the venue, verify dock weight tolerances, map power drops, and submit stamped fire & acoustic dossiers.",
     redundancy: "Backup generator siting & weather-contingency roof plots locked.",
   },
   {
-    time: "T-48 HOURS",
+    time: "T-48 Hours",
     phase: "Phase 02 · Rigging & Scenic",
     owner: "Technical Director",
     title: "Truss Fly-In, Fiber Backbone & Architectural Build",
@@ -31,7 +31,7 @@ const TIMELINE_PHASES: TimelinePhase[] = [
     redundancy: "Dual A/B power legs & mirror-synced playback servers on deck.",
   },
   {
-    time: "T-04 HOURS",
+    time: "T-04 Hours",
     phase: "Phase 03 · Cue-to-Cue",
     owner: "Show Caller + Protocol",
     title: "Full Technical Rehearsal & Floor Captain Briefing",
@@ -49,7 +49,7 @@ const TIMELINE_PHASES: TimelinePhase[] = [
     redundancy: "Real-time floating floor runner ready for 15-second speaker swaps.",
   },
   {
-    time: "T+06 HOURS",
+    time: "T+06 Hours",
     phase: "Phase 05 · Quiet Strike",
     owner: "Strike Chief",
     title: "Zero-Waste Load-Out & Venue Handover",
@@ -84,108 +84,115 @@ export function RunOfShowTimeline() {
     <section
       id="run-of-show"
       ref={sectionRef}
-      className="border-b border-[#F7F9F5]/15 bg-[#0F1D17] text-[#F7F9F5] py-14 sm:py-20 lg:py-28 drafting-grid-dark"
+      className="border-b border-[#151912]/8 bg-[#F9FAF6] py-20 sm:py-28 lg:py-32 studio-grid"
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 pb-8 sm:pb-12 border-b border-[#F7F9F5]/15">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 sm:pb-14 border-b border-[#151912]/8">
           <div className="lg:col-span-7">
-            <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#9ED4A8]">
-              04 // Run-of-Show Choreography
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#AFCA07]/45 bg-[#AFCA07]/15 px-3.5 py-1 font-mono text-xs font-semibold text-[#3F4B00]">
+              04 · Run-of-Show Choreography
             </span>
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight">
+            <h2 className="mt-4 font-display text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-[-0.03em] leading-[1.06] text-[#151912]">
               Five phases.{" "}
-              <span className="italic font-normal text-[#5CB87E]">
-                Zero improvised chaos.
-              </span>
+              <span className="text-[#5D6E00]">Zero improvised chaos.</span>
             </h2>
           </div>
           <div className="lg:col-span-5 flex flex-col justify-end">
-            <p className="text-sm sm:text-base leading-relaxed text-[#F7F9F5]/80">
+            <p className="text-base sm:text-lg leading-relaxed text-[#4A5244]">
               Watch our playhead track the full lifecycle of a live show—from
               T-90 days laser scanning through T+06 hours silent strike. Click
-              any cue block to inspect the crew redundancy built into it.
+              any phase to inspect its built-in redundancy.
             </p>
           </div>
         </div>
 
-        {/* Scroll-Driven Playhead Rail */}
-        <div className="mt-8 sm:mt-10 mb-8 sm:mb-10">
-          <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#F7F9F5]/65 mb-2.5">
-            <span>SHOW TIMELINE PLAYHEAD</span>
-            <span className="text-[#9ED4A8]">
-              SCRUBBED {Math.round(scrollProgress * 100)}%
+        {/* Smooth Rounded Playhead Rail */}
+        <div className="mt-10 mb-10 rounded-2xl border border-[#151912]/8 bg-white p-5 shadow-[0_4px_18px_rgba(21,25,18,0.03)]">
+          <div className="flex items-center justify-between font-mono text-xs sm:text-sm text-[#4A5244] mb-3">
+            <span>Show Timeline Playhead</span>
+            <span className="rounded-full bg-[#AFCA07]/20 px-3 py-0.5 font-bold text-[#3F4B00]">
+              {Math.round(scrollProgress * 100)}% Scrubbed
             </span>
           </div>
-          <div className="relative h-3 w-full bg-[#162920] border border-[#F7F9F5]/15">
+          <div className="relative h-3 w-full rounded-full bg-[#E6EADC] overflow-hidden">
             <div
-              className="h-full bg-[#1E6B45] transition-all duration-150 ease-out"
+              className="h-full rounded-full bg-[#AFCA07] transition-all duration-150 ease-out"
               style={{ width: `${Math.max(8, scrollProgress * 100)}%` }}
-            />
-            <div
-              className="absolute -top-1.5 h-6 w-1 bg-[#F7F9F5] transition-all duration-150"
-              style={{
-                left: `calc(${Math.max(2, Math.min(98, scrollProgress * 100))}% - 2px)`,
-              }}
             />
           </div>
         </div>
 
-        {/* Interactive Phase Cards */}
+        {/* Interactive Rounded Phase Cards */}
         <div className="space-y-4">
           {TIMELINE_PHASES.map((item, idx) => {
             const isOpen = idx === activePhaseIdx;
             return (
               <div
                 key={item.time}
-                className={`border transition-colors duration-300 ${isOpen
-                    ? "border-[#5CB87E] bg-[#162920]"
-                    : "border-[#F7F9F5]/14 bg-[#0F1D17] hover:border-[#F7F9F5]/35"
-                  }`}
+                className={`rounded-2xl border transition-all duration-300 ${
+                  isOpen
+                    ? "border-[#AFCA07] bg-white shadow-[0_14px_40px_rgba(21,25,18,0.06)]"
+                    : "border-[#151912]/10 bg-white/75 hover:border-[#AFCA07] hover:bg-white"
+                }`}
               >
                 <button
                   type="button"
                   onClick={() => setActivePhaseIdx(idx)}
-                  className="w-full cursor-pointer p-4 sm:p-6 text-left grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-center"
+                  className="w-full cursor-pointer p-5 sm:p-6 text-left grid grid-cols-1 md:grid-cols-12 gap-4 items-center"
                 >
                   <div className="flex items-center justify-between md:col-span-2">
-                    <span className="inline-block bg-[#0F1D17] border border-[#9ED4A8]/45 px-3 py-1 font-mono text-xs font-semibold text-[#9ED4A8]">
+                    <span
+                      className={`inline-block rounded-full px-3.5 py-1.5 font-mono text-xs font-bold ${
+                        isOpen
+                          ? "bg-[#AFCA07] text-[#151912]"
+                          : "bg-[#F1F3EB] text-[#3F4B00]"
+                      }`}
+                    >
                       {item.time}
                     </span>
-                    <span className="md:hidden font-mono text-xs text-[#F7F9F5]/75">
-                      {isOpen ? "[ − ]" : "[ + ]"}
+                    <span className="md:hidden font-mono text-sm font-bold text-[#151912]">
+                      {isOpen ? "−" : "+"}
                     </span>
                   </div>
                   <div className="md:col-span-3">
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#F7F9F5]/60">
+                    <span className="block font-mono text-xs text-[#707968]">
                       {item.phase}
                     </span>
-                    <span className="mt-0.5 block font-mono text-xs text-[#5CB87E]">
+                    <span className="mt-1 block font-mono text-xs sm:text-sm font-semibold text-[#4E5C00]">
                       Lead: {item.owner}
                     </span>
                   </div>
                   <div className="md:col-span-6">
-                    <h3 className="font-display text-lg sm:text-xl lg:text-2xl font-medium text-[#F7F9F5]">
+                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[#151912]">
                       {item.title}
                     </h3>
                   </div>
-                  <div className="hidden md:flex md:col-span-1 justify-end font-mono text-xs text-[#F7F9F5]/65">
-                    {isOpen ? "[ − ]" : "[ + ]"}
+                  <div className="hidden md:flex md:col-span-1 justify-end">
+                    <span
+                      className={`inline-flex h-8 w-8 items-center justify-center rounded-full font-mono text-sm font-bold ${
+                        isOpen
+                          ? "bg-[#151912] text-white"
+                          : "bg-[#F1F3EB] text-[#151912]"
+                      }`}
+                    >
+                      {isOpen ? "−" : "+"}
+                    </span>
                   </div>
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-6 sm:px-6 pt-2 border-t border-[#F7F9F5]/12 grid grid-cols-1 md:grid-cols-12 gap-6 animate-split-flap">
+                  <div className="px-5 pb-6 sm:px-6 pt-4 border-t border-[#151912]/8 grid grid-cols-1 md:grid-cols-12 gap-6 animate-split-flap">
                     <div className="md:col-start-3 md:col-span-6">
-                      <p className="text-sm sm:text-base leading-relaxed text-[#F7F9F5]/85">
+                      <p className="text-base leading-relaxed text-[#4A5244]">
                         {item.summary}
                       </p>
                     </div>
-                    <div className="md:col-span-4 border-l border-[#5CB87E]/65 pl-4">
-                      <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#9ED4A8]">
+                    <div className="md:col-span-4 rounded-2xl bg-[#F1F3EB] p-4">
+                      <span className="block font-mono text-xs font-bold text-[#3F4B00]">
                         Built-In Redundancy
                       </span>
-                      <p className="mt-1 text-sm text-[#F7F9F5]/90">
+                      <p className="mt-1 text-sm sm:text-base leading-relaxed text-[#151912]">
                         {item.redundancy}
                       </p>
                     </div>
