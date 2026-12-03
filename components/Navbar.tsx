@@ -470,18 +470,12 @@ export function Navbar() {
                   className="group rounded-2xl border border-[#151912]/8 bg-[#F9FAF6] p-4 transition-all duration-200 hover:border-[#AFCA07] hover:bg-white hover:shadow-md"
                 >
                   <div className="flex items-center justify-between font-serif text-xs font-bold">
-                    <span className="rounded-full bg-[#AFCA07]/20 px-2.5 py-0.5 font-bold text-[#3F4B00]">
-                      {svc.index}
-                    </span>
                     <span className="text-[#707968] group-hover:text-[#151912] transition-transform group-hover:translate-x-0.5">
                       →
                     </span>
                   </div>
                   <p className="mt-3 font-serif text-base font-bold text-[#151912] transition-colors">
                     {svc.shortTitle}
-                  </p>
-                  <p className="mt-1 font-serif text-xs font-bold text-[#707968] truncate">
-                    {svc.precisionStat}
                   </p>
                 </Link>
               ))}
