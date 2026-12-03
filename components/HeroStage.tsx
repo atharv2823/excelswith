@@ -885,7 +885,7 @@ export default function EventWalkthroughHero({
             }`}
             style={{
               maxWidth: isDockedTop ? '820px' : '680px',
-              marginTop: isDockedTop ? '0px' : 'min(14vh, 110px)',
+              marginTop: isDockedTop ? '10px' : 'min(14vh, 110px)',
             }}
           >
             <div
