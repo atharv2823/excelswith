@@ -50,18 +50,18 @@ const BANNER_META = [
   {
     leftKicker: 'HALL A · EXPO',
     leftTitle: 'Grand Exhibition',
-    leftImgKey: 'gala' as const,
+    leftImgKey: 'grandExhibition' as const,
     rightKicker: 'VIP LOUNGE',
     rightTitle: 'Delegate Summit',
-    rightImgKey: 'crew' as const,
+    rightImgKey: 'delegateSummit' as const,
   },
   {
     leftKicker: 'MAIN ARENA',
     leftTitle: 'Keynote Sessions',
-    leftImgKey: 'hero' as const,
+    leftImgKey: 'keynoteSessions' as const,
     rightKicker: 'SHOWCASE',
     rightTitle: 'Live Production',
-    rightImgKey: 'gala' as const,
+    rightImgKey: 'liveProduction' as const,
   },
 ] as const;
 
@@ -99,15 +99,32 @@ export default function EventWalkthroughHero({
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
-      // Load local venue photography for hanging banners & stage LED triptych
-      const images: Record<'hero' | 'gala' | 'crew', HTMLImageElement> = {
+      // Load local venue & banner photography from public folder
+      const images: Record<
+        | 'hero'
+        | 'gala'
+        | 'crew'
+        | 'grandExhibition'
+        | 'delegateSummit'
+        | 'keynoteSessions'
+        | 'liveProduction',
+        HTMLImageElement
+      > = {
         hero: new window.Image(),
         gala: new window.Image(),
         crew: new window.Image(),
+        grandExhibition: new window.Image(),
+        delegateSummit: new window.Image(),
+        keynoteSessions: new window.Image(),
+        liveProduction: new window.Image(),
       };
       images.hero.src = '/images/hero-stage.jpg';
       images.gala.src = '/images/production-gala.jpg';
       images.crew.src = '/images/backstage-crew.jpg';
+      images.grandExhibition.src = '/grand_exibhition.webp';
+      images.delegateSummit.src = '/delegate_meeting.webp';
+      images.keynoteSessions.src = '/keynote_sessions.webp';
+      images.liveProduction.src = '/live_production.webp';
 
       let lastHudSync = 0;
 
