@@ -83,10 +83,10 @@ export function VenueBlueprint() {
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         {/* Section Title */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 sm:pb-14 border-b border-[#151912]/8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 sm:pb-14 border-b border-[#151912]/8">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-[#AFCA07]/45 bg-[#AFCA07]/15 px-3.5 py-1 font-mono text-xs font-semibold text-[#3F4B00]">
-              03 · Spatial Architecture &amp; CAD Plotting
+             Spatial Architecture &amp; CAD Plotting
             </span>
             <h2 className="mt-4 font-display text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-[-0.03em] leading-[1.06] text-[#151912]">
               Every room plotted{" "}
@@ -97,7 +97,7 @@ export function VenueBlueprint() {
           </div>
 
           {/* Preset Switcher Pills */}
-          <div className="flex flex-wrap gap-2 rounded-2xl sm:rounded-full bg-[#F1F3EB] p-1.5 border border-[#151912]/8">
+          <div className="flex  gap-1 rounded-2xl sm:rounded-full bg-[#F1F3EB] p-1.5 border border-[#151912]/8">
             {VENUE_PRESETS.map((item) => {
               const isSelected = item.id === preset.id;
               return (
@@ -107,7 +107,7 @@ export function VenueBlueprint() {
                   onClick={() => setActiveId(item.id)}
                   className={`cursor-pointer rounded-full px-4 py-2 font-mono text-xs sm:text-sm font-semibold capitalize transition-all duration-200 ${
                     isSelected
-                      ? "bg-[#AFCA07] text-[#151912] shadow-sm"
+                      ? "bg-[#AFCA07] text-[#151912] shadow-sm border-2 border-gray-500"
                       : "text-[#4A5244] hover:text-[#151912]"
                   }`}
                 >
@@ -195,7 +195,8 @@ export function VenueBlueprint() {
                       textAnchor="middle"
                       fill="#D7EC4F"
                       fontSize="11"
-                      fontFamily="monospace"
+                      fontFamily='Georgia, "Times New Roman", serif'
+                      fontWeight={700}
                     >
                       FOH / SHOW CALLER
                     </text>
@@ -259,7 +260,8 @@ export function VenueBlueprint() {
                       textAnchor="middle"
                       fill="#D7EC4F"
                       fontSize="11"
-                      fontFamily="monospace"
+                      fontFamily='Georgia, "Times New Roman", serif'
+                      fontWeight={700}
                     >
                       ISOLATED CULINARY &amp; SERVICE CORRIDOR
                     </text>
@@ -325,7 +327,8 @@ export function VenueBlueprint() {
                       fill="#F4F6F0"
                       fillOpacity="0.8"
                       fontSize="11"
-                      fontFamily="monospace"
+                      fontFamily='Georgia, "Times New Roman", serif'
+                      fontWeight={700}
                     >
                       DUAL PERIMETER EGRESS + DELAY TOWER GRID
                     </text>
@@ -374,7 +377,8 @@ export function VenueBlueprint() {
                       textAnchor="middle"
                       fill="#F4F6F0"
                       fontSize="12"
-                      fontFamily="monospace"
+                      fontFamily='Georgia, "Times New Roman", serif'
+                      fontWeight={700}
                     >
                       360° KINETIC DECK
                     </text>
@@ -387,7 +391,8 @@ export function VenueBlueprint() {
                   fill="#F4F6F0"
                   fillOpacity="0.65"
                   fontSize="11"
-                  fontFamily="monospace"
+                  fontFamily='Georgia, "Times New Roman", serif'
+                  fontWeight={700}
                 >
                   NORTH // MAIN RIG
                 </text>

@@ -510,13 +510,13 @@ export default function EventWalkthroughHero({
           if (centerW > 40) {
             const badgeFont = Math.max(6, Math.round(11 * s));
             ctx.fillStyle = '#AFCB07';
-            ctx.font = `800 ${badgeFont}px system-ui, sans-serif`;
+            ctx.font = `700 ${badgeFont}px Georgia, "Times New Roman", serif`;
             ctx.textAlign = 'center';
             ctx.fillText('GRAND DESTINATION PAVILION', centerX + centerW * 0.5, screenY + screenH * 0.38);
 
             const titleFont = Math.max(9, Math.round(32 * s));
             ctx.fillStyle = '#ffffff';
-            ctx.font = `900 ${titleFont}px system-ui, sans-serif`;
+            ctx.font = `700 ${titleFont}px Georgia, "Times New Roman", serif`;
             ctx.fillText(stageTitle, centerX + centerW * 0.5, screenY + screenH * 0.58);
           }
 
@@ -688,12 +688,12 @@ export default function EventWalkthroughHero({
 
                   if (bw > 34) {
                     ctx.fillStyle = '#5d6e00';
-                    ctx.font = `800 ${Math.max(5, Math.round(7.5 * bp.scale))}px system-ui, sans-serif`;
+                    ctx.font = `700 ${Math.max(5, Math.round(7.5 * bp.scale))}px Georgia, "Times New Roman", serif`;
                     ctx.textAlign = 'left';
                     ctx.fillText(kicker, x0 + bw * 0.08, photoY + photoH + bh * 0.14);
 
                     ctx.fillStyle = '#151912';
-                    ctx.font = `800 ${Math.max(6, Math.round(10 * bp.scale))}px system-ui, sans-serif`;
+                    ctx.font = `700 ${Math.max(6, Math.round(10 * bp.scale))}px Georgia, "Times New Roman", serif`;
                     ctx.fillText(title, x0 + bw * 0.08, photoY + photoH + bh * 0.27);
                   }
                 });
@@ -846,7 +846,8 @@ export default function EventWalkthroughHero({
         position: 'relative',
         width: '100%',
         background: '#eef2e7',
-        fontFamily: 'system-ui, -apple-system, sans-serif',
+        fontFamily: 'Georgia, "Times New Roman", serif',
+        fontWeight: 700,
       }}
       aria-label={`${brandName} GSAP Event Walkthrough`}
     >

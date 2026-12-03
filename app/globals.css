@@ -1,10 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
 @import "tailwindcss";
 
 :root {
-  --font-display: "Space Grotesk", "Plus Jakarta Sans", Arial, sans-serif;
-  --font-sans: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-sans: Georgia, "Times New Roman", serif;
+  --font-mono: Georgia, "Times New Roman", serif;
 
   --bg-canvas: #f9faf6;
   --bg-surface: #ffffff;
@@ -25,15 +24,23 @@
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
   --font-mono: var(--font-mono);
+  --font-weight-normal: 700;
+  --font-weight-medium: 700;
+  --font-weight-semibold: 700;
+  --font-weight-bold: 700;
 }
 
 html {
   font-size: 16px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
 }
 
 body {
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
 }
 
 /* Subtle architectural dot matrix for light studio surfaces */

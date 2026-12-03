@@ -213,7 +213,7 @@
   align-items: baseline;
   justify-content: center;
   gap: calc(var(--es-size) * 0.085);
-  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
   font-size: calc(var(--es-size) * 0.31);
   font-weight: 700;
   letter-spacing: -0.03em;

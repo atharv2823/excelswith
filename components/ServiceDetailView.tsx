@@ -59,17 +59,7 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
             {/* Left Copy Column */}
             <div className="lg:col-span-7 flex flex-col justify-between">
               <div>
-                <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-[#AFCA07]/45 bg-[#AFCA07]/15 px-4 py-1.5 animate-curtain">
-                  <span className="font-mono text-xs font-bold text-[#3F4B00]">
-                    {service.index} · {service.code}
-                  </span>
-                  <span className="h-3.5 w-[1px] bg-[#151912]/15" />
-                  <span className="font-mono text-xs font-medium text-[#151912]">
-                    {service.channel}
-                  </span>
-                </div>
-
-                <h1 className="mt-6 font-display text-4xl sm:text-5xl xl:text-[62px] font-bold leading-[1.03] tracking-[-0.03em] text-[#151912] animate-curtain">
+                <h1 className="mt-2 font-display text-4xl sm:text-5xl xl:text-[62px] font-bold leading-[1.03] tracking-[-0.03em] text-[#151912] animate-curtain">
                   {service.title}
                 </h1>
 

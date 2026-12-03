@@ -1036,9 +1036,9 @@
 
 .es-hero-headline {
   margin: 0 0 10px;
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
   font-size: clamp(28px, 4.2vw, 52px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.07;
   letter-spacing: -0.03em;
   color: #151912;
