@@ -79,7 +79,7 @@ export function StageButton({
       <span
         className={`inline-flex w-full sm:w-auto items-center justify-between gap-2.5 rounded-full p-1.5 pr-2 shadow-[0_10px_28px_rgba(21,25,18,0.08)] border transition-all duration-300 group-hover:shadow-[0_14px_34px_rgba(175,202,7,0.22)] ${palette.base} ${palette.border}`}
       >
-        <span className="inline-flex items-center gap-2.5 pl-4 sm:pl-5 py-2 text-xs sm:text-sm font-sans font-semibold tracking-tight whitespace-nowrap">
+        <span className="inline-flex items-center gap-2.5 pl-4 sm:pl-5 py-2 text-xs sm:text-sm font-serif font-bold tracking-tight whitespace-nowrap">
           <span
             className={`h-2 w-2 shrink-0 rounded-full transition-transform duration-300 group-hover:scale-125 ${
               isLimeFill ? "bg-[#151912]" : "bg-[#AFCA07]"
@@ -88,7 +88,7 @@ export function StageButton({
           <span>{children}</span>
         </span>
         <span
-          className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 font-mono text-xs font-semibold tracking-wide transition-transform duration-300 group-hover:translate-x-0.5 ${palette.pillTag}`}
+          className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 font-serif text-xs font-bold tracking-wide transition-transform duration-300 group-hover:translate-x-0.5 ${palette.pillTag}`}
         >
           <span>{cueTag}</span>
           <span aria-hidden="true">→</span>
@@ -96,7 +96,7 @@ export function StageButton({
       </span>
     ) : variant === "bracket" ? (
       <span
-        className={`relative inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full px-6 py-3.5 border text-sm font-sans font-semibold transition-all duration-300 shadow-[0_2px_10px_rgba(21,25,18,0.04)] ${
+        className={`relative inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full px-6 py-3.5 border text-sm font-serif font-bold transition-all duration-300 shadow-[0_2px_10px_rgba(21,25,18,0.04)] ${
           tone === "dark"
             ? "border-[#151912]/15 bg-[#FFFFFF] text-[#151912] hover:border-[#AFCA07] hover:bg-[#F1F3EB]"
             : "border-[#151912]/15 bg-[#FFFFFF] text-[#151912] hover:border-[#AFCA07] hover:bg-[#AFCA07]/15"
@@ -112,7 +112,7 @@ export function StageButton({
       </span>
     ) : (
       <span
-        className={`relative inline-flex w-full sm:w-auto items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 py-3 text-sm font-sans font-semibold shadow-[0_6px_20px_rgba(21,25,18,0.08)] transition-shadow duration-300 group-hover:shadow-[0_10px_26px_rgba(175,202,7,0.22)] ${palette.base}`}
+        className={`relative inline-flex w-full sm:w-auto items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 py-3 text-sm font-serif font-bold shadow-[0_6px_20px_rgba(21,25,18,0.08)] transition-shadow duration-300 group-hover:shadow-[0_10px_26px_rgba(175,202,7,0.22)] ${palette.base}`}
       >
         <span
           aria-hidden="true"

@@ -1,10 +1,6 @@
 @import "tailwindcss";
 
 :root {
-  --font-display: Georgia, "Times New Roman", serif;
-  --font-sans: Georgia, "Times New Roman", serif;
-  --font-mono: Georgia, "Times New Roman", serif;
-
   --bg-canvas: #f9faf6;
   --bg-surface: #ffffff;
   --bg-subtle: #f1f3eb;
@@ -18,29 +14,42 @@
   --rule-strong: rgba(21, 25, 18, 0.16);
 }
 
-@theme inline {
-  --color-background: var(--bg-canvas);
-  --color-foreground: var(--ink-primary);
-  --font-sans: var(--font-sans);
-  --font-display: var(--font-display);
-  --font-mono: var(--font-mono);
+@theme {
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-sans: Georgia, "Times New Roman", serif;
+  --font-mono: Georgia, "Times New Roman", serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-weight-thin: 700;
+  --font-weight-extralight: 700;
+  --font-weight-light: 700;
   --font-weight-normal: 700;
   --font-weight-medium: 700;
   --font-weight-semibold: 700;
   --font-weight-bold: 700;
+  --font-weight-extrabold: 700;
+  --font-weight-black: 700;
+}
+
+@theme inline {
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--ink-primary);
+}
+
+@layer base {
+  html,
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+  }
 }
 
 html {
   font-size: 16px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 700;
 }
 
 body {
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 700;
 }
 
 /* Subtle architectural dot matrix for light studio surfaces */

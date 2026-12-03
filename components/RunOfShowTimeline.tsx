@@ -90,10 +90,10 @@ export function RunOfShowTimeline() {
         {/* Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 sm:pb-14 border-b border-[#151912]/8">
           <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#AFCA07]/45 bg-[#AFCA07]/15 px-3.5 py-1 font-mono text-xs font-semibold text-[#3F4B00]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#AFCA07]/45 bg-[#AFCA07]/15 px-3.5 py-1 font-serif text-xs font-bold text-[#3F4B00]">
               04 · Run-of-Show Choreography
             </span>
-            <h2 className="mt-4 font-display text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-[-0.03em] leading-[1.06] text-[#151912]">
+            <h2 className="mt-4 font-serif text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-[-0.03em] leading-[1.06] text-[#151912]">
               Five phases.{" "}
               <span className="text-[#5D6E00]">Zero improvised chaos.</span>
             </h2>
@@ -109,7 +109,7 @@ export function RunOfShowTimeline() {
 
         {/* Smooth Rounded Playhead Rail */}
         <div className="mt-10 mb-10 rounded-2xl border border-[#151912]/8 bg-white p-5 shadow-[0_4px_18px_rgba(21,25,18,0.03)]">
-          <div className="flex items-center justify-between font-mono text-xs sm:text-sm text-[#4A5244] mb-3">
+          <div className="flex items-center justify-between font-serif text-xs sm:text-sm font-bold text-[#4A5244] mb-3">
             <span>Show Timeline Playhead</span>
             <span className="rounded-full bg-[#AFCA07]/20 px-3 py-0.5 font-bold text-[#3F4B00]">
               {Math.round(scrollProgress * 100)}% Scrubbed
@@ -143,7 +143,7 @@ export function RunOfShowTimeline() {
                 >
                   <div className="flex items-center justify-between md:col-span-2">
                     <span
-                      className={`inline-block rounded-full px-3.5 py-1.5 font-mono text-xs font-bold ${
+                      className={`inline-block rounded-full px-3.5 py-1.5 font-serif text-xs font-bold ${
                         isOpen
                           ? "bg-[#AFCA07] text-[#151912]"
                           : "bg-[#F1F3EB] text-[#3F4B00]"
@@ -151,26 +151,26 @@ export function RunOfShowTimeline() {
                     >
                       {item.time}
                     </span>
-                    <span className="md:hidden font-mono text-sm font-bold text-[#151912]">
+                    <span className="md:hidden font-serif text-sm font-bold text-[#151912]">
                       {isOpen ? "−" : "+"}
                     </span>
                   </div>
                   <div className="md:col-span-3">
-                    <span className="block font-mono text-xs text-[#707968]">
+                    <span className="block font-serif text-xs font-bold text-[#707968]">
                       {item.phase}
                     </span>
-                    <span className="mt-1 block font-mono text-xs sm:text-sm font-semibold text-[#4E5C00]">
+                    <span className="mt-1 block font-serif text-xs sm:text-sm font-bold text-[#4E5C00]">
                       Lead: {item.owner}
                     </span>
                   </div>
                   <div className="md:col-span-6">
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[#151912]">
+                    <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#151912]">
                       {item.title}
                     </h3>
                   </div>
                   <div className="hidden md:flex md:col-span-1 justify-end">
                     <span
-                      className={`inline-flex h-8 w-8 items-center justify-center rounded-full font-mono text-sm font-bold ${
+                      className={`inline-flex h-8 w-8 items-center justify-center rounded-full font-serif text-sm font-bold ${
                         isOpen
                           ? "bg-[#151912] text-white"
                           : "bg-[#F1F3EB] text-[#151912]"
@@ -189,7 +189,7 @@ export function RunOfShowTimeline() {
                       </p>
                     </div>
                     <div className="md:col-span-4 rounded-2xl bg-[#F1F3EB] p-4">
-                      <span className="block font-mono text-xs font-bold text-[#3F4B00]">
+                      <span className="block font-serif text-xs font-bold text-[#3F4B00]">
                         Built-In Redundancy
                       </span>
                       <p className="mt-1 text-sm sm:text-base leading-relaxed text-[#151912]">

@@ -19,10 +19,10 @@ export function ServicesSection() {
         {/* Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 sm:pb-14 border-b border-[#151912]/8">
           <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#AFCA07]/45 bg-[#AFCA07]/15 px-3.5 py-1 font-mono text-xs font-semibold text-[#3F4B00]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#AFCA07]/45 bg-[#AFCA07]/15 px-3.5 py-1 font-serif text-xs font-bold text-[#3F4B00]">
                Core Production Services
             </span>
-            <h2 className="mt-4 font-display text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-[-0.03em] leading-[1.06] text-[#151912]">
+            <h2 className="mt-4 font-serif text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-[-0.03em] leading-[1.06] text-[#151912]">
               Five disciplines under{" "}
               <span className="text-[#5D6E00]">one unified show deck.</span>
             </h2>
@@ -36,36 +36,6 @@ export function ServicesSection() {
           </div>
         </div>
 
-        {/* Live Telemetry Preview Pill Bar */}
-        {/* <div className="mt-8 rounded-2xl border border-[#151912]/8 bg-[#F9FAF6] px-5 py-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_4px_18px_rgba(21,25,18,0.03)]">
-          <div className="flex flex-wrap items-center gap-3 font-mono text-xs sm:text-sm">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#AFCA07] px-3 py-1 font-bold text-[#151912]">
-              <span className="h-2 w-2 rounded-full bg-[#151912] animate-beacon" />
-              {activePreview.code}
-            </span>
-            <span className="font-semibold text-[#4A5244]">
-              {activePreview.channel}
-            </span>
-            <span className="hidden lg:inline text-[#151912]/20">·</span>
-            <span className="hidden lg:inline text-[#707968]">
-              Lead:{" "}
-              <strong className="text-[#151912]">
-                {activePreview.leadName}
-              </strong>
-            </span>
-          </div>
-          <div className="flex flex-wrap items-center gap-4 font-mono text-xs sm:text-sm">
-            <span className="text-[#707968]">
-              Window:{" "}
-              <strong className="text-[#151912]">
-                {activePreview.turnaround}
-              </strong>
-            </span>
-            <span className="rounded-full bg-white border border-[#151912]/10 px-3 py-1 font-bold text-[#3F4B00]">
-              {activePreview.precisionStat}
-            </span>
-          </div>
-        </div> */}
 
         {/* 5 Smooth Rounded Service Cards */}
         <div className="mt-7 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-5">
@@ -93,11 +63,11 @@ export function ServicesSection() {
               >
                 <div className="p-7 sm:p-8 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="mt-5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#151912] group-hover:text-[#3F4B00] transition-colors">
+                    <h3 className="mt-5 font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#151912] group-hover:text-[#3F4B00] transition-colors">
                       {service.title}
                     </h3>
 
-                    <p className="mt-2 font-mono text-xs sm:text-sm font-medium text-[#5D6E00]">
+                    <p className="mt-2 font-serif text-xs sm:text-sm font-bold text-[#5D6E00]">
                       {service.tagline}
                     </p>
 
@@ -108,7 +78,7 @@ export function ServicesSection() {
 
                   {/* Key Deliverables Pills */}
                   <div className="mt-2 pt-4 border-t border-[#151912]/8">
-                    <span className="block font-mono text-xs text-[#707968] mb-3">
+                    <span className="block font-serif text-xs font-bold text-[#707968] mb-3">
                       Core Capabilities Included
                     </span>
                     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-[#151912]">
@@ -118,7 +88,7 @@ export function ServicesSection() {
                           className="flex items-center gap-2 rounded-xl bg-[#F1F3EB] px-3 py-2 truncate"
                         >
                           <span className="h-2 w-2 shrink-0 rounded-full bg-[#AFCA07]" />
-                          <span className="truncate font-medium">
+                          <span className="truncate font-bold">
                             {del.title}
                           </span>
                         </li>
@@ -134,10 +104,10 @@ export function ServicesSection() {
         {/* Bottom Direct Action Card */}
         <div className="mt-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 rounded-3xl border border-[#151912]/10 bg-[#F1F3EB] p-6 sm:p-8">
           <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#5D6E00]">
+            <p className="font-serif text-xs font-bold uppercase tracking-wider text-[#5D6E00]">
               Integrated Turnkey Mandate
             </p>
-            <p className="mt-1.5 font-display text-2xl sm:text-3xl font-bold text-[#151912]">
+            <p className="mt-1.5 font-serif text-2xl sm:text-3xl font-bold text-[#151912]">
               Need all five disciplines synced on one production schedule?
             </p>
           </div>

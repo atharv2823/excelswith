@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="scroll-smooth antialiased">
-      <body className="min-h-screen bg-[#F9FAF6] text-[#151912] font-sans selection:bg-[#AFCA07] selection:text-[#151912]">
+    <html lang="en" className="scroll-smooth antialiased font-serif font-bold">
+      <body className="min-h-screen bg-[#F9FAF6] text-[#151912] font-serif font-bold selection:bg-[#AFCA07] selection:text-[#151912]">
         <ExcelSwitchLoader light>{children}</ExcelSwitchLoader>
       </body>
     </html>

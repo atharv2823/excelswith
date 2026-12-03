@@ -93,10 +93,10 @@ export function ProductionDossiers() {
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 sm:pb-14 border-b border-[#151912]/8">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#AFCA07]/45 bg-[#AFCA07]/15 px-3.5 py-1 font-mono text-xs font-semibold text-[#3F4B00]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#AFCA07]/45 bg-[#AFCA07]/15 px-3.5 py-1 font-serif text-xs font-bold text-[#3F4B00]">
               05 · Field Dossiers
             </span>
-            <h2 className="mt-4 font-display text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-[-0.03em] leading-[1.06] text-[#151912]">
+            <h2 className="mt-4 font-serif text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-[-0.03em] leading-[1.06] text-[#151912]">
               Proven under <span className="text-[#5D6E00]">house lights.</span>
             </h2>
           </div>
@@ -140,7 +140,7 @@ export function ProductionDossiers() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#151912]/75 via-transparent to-transparent" />
 
-                      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-xs">
+                      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between font-serif text-xs font-bold">
                         <span className="rounded-full bg-[#151912]/80 backdrop-blur-md px-3 py-1 text-white">
                           {dossier.code}
                         </span>
@@ -153,13 +153,13 @@ export function ProductionDossiers() {
 
                   {/* Content */}
                   <div className="p-6">
-                    <p className="font-mono text-xs text-[#707968]">
+                    <p className="font-serif text-xs font-bold text-[#707968]">
                       {dossier.city}
                     </p>
-                    <h3 className="mt-2 font-display text-2xl font-bold leading-snug text-[#151912]">
+                    <h3 className="mt-2 font-serif text-2xl font-bold leading-snug text-[#151912]">
                       {dossier.title}
                     </h3>
-                    <p className="mt-1 font-mono text-xs sm:text-sm font-medium text-[#5D6E00]">
+                    <p className="mt-1 font-serif text-xs sm:text-sm font-bold text-[#5D6E00]">
                       {dossier.format}
                     </p>
 
@@ -188,10 +188,10 @@ export function ProductionDossiers() {
                         key={stat.label}
                         className="rounded-xl bg-[#F1F3EB] px-2.5 py-2"
                       >
-                        <span className="block font-mono text-[11px] text-[#707968] truncate">
+                        <span className="block font-serif text-[11px] font-bold text-[#707968] truncate">
                           {stat.label}
                         </span>
-                        <span className="mt-0.5 block font-mono text-sm font-bold text-[#151912]">
+                        <span className="mt-0.5 block font-serif text-sm font-bold text-[#151912]">
                           {stat.value}
                         </span>
                       </div>

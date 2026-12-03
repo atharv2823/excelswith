@@ -320,10 +320,10 @@ export function Navbar() {
                 className="h-10 w-10 shrink-0 object-cover ring-2 ring-[#AFCA07]/40 transition-transform duration-300 group-hover:scale-105"
               />
               <div className="leading-none truncate">
-                <span className="block font-display text-lg sm:text-xl font-bold tracking-tight text-[#151912] transition-colors truncate">
+                <span className="block font-serif text-lg sm:text-xl font-bold tracking-tight text-[#151912] transition-colors truncate">
                   ExcelSwith
                 </span>
-                <span className="mt-1 hidden sm:flex items-center gap-1.5 font-mono text-[11px] text-[#707968]">
+                <span className="mt-1 hidden sm:flex items-center gap-1.5 font-serif text-[11px] font-bold text-[#707968]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#AFCA07]" />
                   Live Show Architecture
                 </span>
@@ -358,7 +358,7 @@ export function Navbar() {
                       onClick={() => {
                         if (isServices) setServicesTrayOpen(false);
                       }}
-                      className={`group relative flex items-center gap-2 rounded-full px-3.5 xl:px-4 py-2 text-xs xl:text-sm font-sans font-semibold transition-all duration-200 whitespace-nowrap ${
+                      className={`group relative flex items-center gap-2 rounded-full px-3.5 xl:px-4 py-2 text-xs xl:text-sm font-serif font-bold transition-all duration-200 whitespace-nowrap ${
                         isActive
                           ? "bg-[#AFCA07] text-[#151912] shadow-[0_2px_10px_rgba(175,202,7,0.35)]"
                           : isHovered
@@ -428,7 +428,7 @@ export function Navbar() {
                 aria-expanded={mobileOpen}
                 aria-label="Toggle navigation menu"
                 onClick={() => setMobileOpen((prev) => !prev)}
-                className={`lg:hidden cursor-pointer rounded-full border px-4 py-2.5 text-xs font-sans font-semibold transition-colors ${
+                className={`lg:hidden cursor-pointer rounded-full border px-4 py-2.5 text-xs font-serif font-bold transition-colors ${
                   mobileOpen
                     ? "bg-[#151912] border-[#151912] text-white"
                     : "bg-[#F1F3EB] border-[#151912]/12 text-[#151912] hover:border-[#AFCA07]"
@@ -455,8 +455,8 @@ export function Navbar() {
             onMouseLeave={scheduleCloseServicesTray}
             className="pointer-events-auto hidden lg:block mx-auto mt-2.5 max-w-[1400px] rounded-3xl border border-[#151912]/10 bg-white/95 backdrop-blur-2xl p-6 shadow-[0_24px_60px_rgba(21,25,18,0.12)] animate-split-flap"
           >
-            <div className="mb-4 flex items-center justify-between text-xs font-mono text-[#707968]">
-              <span className="font-semibold text-[#3F4B00]">
+            <div className="mb-4 flex items-center justify-between text-xs font-serif font-bold text-[#707968]">
+              <span className="font-bold text-[#3F4B00]">
                  Select a Service Page
               </span>
               <span>All 5 Channels Active · ±0.3s Precision</span>
@@ -469,7 +469,7 @@ export function Navbar() {
                   onClick={() => setServicesTrayOpen(false)}
                   className="group rounded-2xl border border-[#151912]/8 bg-[#F9FAF6] p-4 transition-all duration-200 hover:border-[#AFCA07] hover:bg-white hover:shadow-md"
                 >
-                  <div className="flex items-center justify-between font-mono text-xs">
+                  <div className="flex items-center justify-between font-serif text-xs font-bold">
                     <span className="rounded-full bg-[#AFCA07]/20 px-2.5 py-0.5 font-bold text-[#3F4B00]">
                       {svc.index}
                     </span>
@@ -477,10 +477,10 @@ export function Navbar() {
                       →
                     </span>
                   </div>
-                  <p className="mt-3 font-display text-base font-bold text-[#151912] transition-colors">
+                  <p className="mt-3 font-serif text-base font-bold text-[#151912] transition-colors">
                     {svc.shortTitle}
                   </p>
-                  <p className="mt-1 font-mono text-xs text-[#707968] truncate">
+                  <p className="mt-1 font-serif text-xs font-bold text-[#707968] truncate">
                     {svc.precisionStat}
                   </p>
                 </Link>
@@ -505,7 +505,7 @@ export function Navbar() {
                       key={item.code}
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className={`flex items-center justify-between rounded-2xl border px-4 py-3.5 text-sm font-semibold transition-colors ${
+                      className={`flex items-center justify-between rounded-2xl border px-4 py-3.5 text-sm font-bold transition-colors ${
                         isActive
                           ? "bg-[#AFCA07] border-[#AFCA07] text-[#151912]"
                           : "bg-[#F9FAF6] border-[#151912]/8 text-[#151912] hover:border-[#AFCA07]"
@@ -513,7 +513,7 @@ export function Navbar() {
                     >
                       <span>
                         <span
-                          className={`mr-2 font-mono text-xs font-bold ${
+                          className={`mr-2 font-serif text-xs font-bold ${
                             isActive ? "text-[#151912]" : "text-[#5D6E00]"
                           }`}
                         >
@@ -521,7 +521,7 @@ export function Navbar() {
                         </span>
                         {item.label}
                       </span>
-                      <span className="font-mono text-xs opacity-70">
+                      <span className="font-serif text-xs font-bold opacity-70">
                         {item.tag}
                       </span>
                     </Link>
@@ -530,7 +530,7 @@ export function Navbar() {
               </nav>
 
               <div className="pt-3 border-t border-[#151912]/8">
-                <p className="font-mono text-xs text-[#707968] mb-3">
+                <p className="font-serif text-xs font-bold text-[#707968] mb-3">
                   Service Pages
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -539,7 +539,7 @@ export function Navbar() {
                       key={svc.slug}
                       href={`/services/${svc.slug}`}
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-center justify-between rounded-xl border border-[#151912]/8 bg-[#F9FAF6] px-4 py-2.5 text-sm font-medium text-[#4A5244] hover:border-[#AFCA07] hover:text-[#151912]"
+                      className="flex items-center justify-between rounded-xl border border-[#151912]/8 bg-[#F9FAF6] px-4 py-2.5 text-sm font-bold text-[#4A5244] hover:border-[#AFCA07] hover:text-[#151912]"
                     >
                       <span className="truncate">{svc.shortTitle}</span>
                       <span className="text-[#5D6E00] font-bold">→</span>
@@ -566,7 +566,7 @@ export function Navbar() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3 border-b border-[#151912]/8 px-5 py-4">
-              <span className="rounded-full bg-[#AFCA07] px-3 py-1 font-mono text-xs font-bold text-[#151912]">
+              <span className="rounded-full bg-[#AFCA07] px-3 py-1 font-serif text-xs font-bold text-[#151912]">
                 Jump
               </span>
               <input
@@ -579,12 +579,12 @@ export function Navbar() {
                 }}
                 onKeyDown={handlePaletteKeyDown}
                 placeholder="Search sections, floorplans, or service disciplines..."
-                className="w-full bg-transparent font-sans text-base sm:text-lg text-[#151912] placeholder:text-[#707968] focus:outline-none"
+                className="w-full bg-transparent font-serif text-base sm:text-lg font-bold text-[#151912] placeholder:text-[#707968] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setPaletteOpen(false)}
-                className="cursor-pointer rounded-full border border-[#151912]/12 px-3 py-1 font-mono text-xs text-[#707968] hover:border-[#151912]/30 hover:text-[#151912]"
+                className="cursor-pointer rounded-full border border-[#151912]/12 px-3 py-1 font-serif text-xs font-bold text-[#707968] hover:border-[#151912]/30 hover:text-[#151912]"
               >
                 ESC
               </button>
@@ -611,14 +611,14 @@ export function Navbar() {
                       }`}
                     >
                       <div className="min-w-0">
-                        <span className="block font-mono text-xs font-semibold text-[#5D6E00]">
+                        <span className="block font-serif text-xs font-bold text-[#5D6E00]">
                           {item.code}
                         </span>
-                        <span className="mt-0.5 block font-display text-lg font-bold truncate">
+                        <span className="mt-0.5 block font-serif text-lg font-bold truncate">
                           {item.title}
                         </span>
                       </div>
-                      <span className="shrink-0 rounded-full bg-white/80 px-3 py-1 font-mono text-xs text-[#4A5244] border border-[#151912]/8">
+                      <span className="shrink-0 rounded-full bg-white/80 px-3 py-1 font-serif text-xs font-bold text-[#4A5244] border border-[#151912]/8">
                         {item.meta} →
                       </span>
                     </Link>
@@ -627,9 +627,9 @@ export function Navbar() {
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-[#151912]/8 bg-[#F9FAF6] px-5 py-3 font-mono text-xs text-[#707968]">
+            <div className="flex items-center justify-between border-t border-[#151912]/8 bg-[#F9FAF6] px-5 py-3 font-serif text-xs font-bold text-[#707968]">
               <span>↑↓ Navigate · Enter to jump</span>
-              <span className="font-semibold text-[#3F4B00]">
+              <span className="font-bold text-[#3F4B00]">
                 ExcelSwith Navigation
               </span>
             </div>

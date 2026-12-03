@@ -127,10 +127,10 @@ export function TeamCallSheet() {
         {/* Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 sm:pb-14 border-b border-[#151912]/8">
           <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#AFCA07]/45 bg-[#AFCA07]/15 px-3.5 py-1 font-mono text-xs font-semibold text-[#3F4B00]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#AFCA07]/45 bg-[#AFCA07]/15 px-3.5 py-1 font-serif text-xs font-bold text-[#3F4B00]">
               02 · Working Skill &amp; Field Team
             </span>
-            <h2 className="mt-4 font-display text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-[-0.03em] leading-[1.06] text-[#151912]">
+            <h2 className="mt-4 font-serif text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-[-0.03em] leading-[1.06] text-[#151912]">
               Great events aren&apos;t luck.{" "}
               <span className="text-[#5D6E00]">
                 They are a disciplined crew on live comms.
@@ -158,13 +158,13 @@ export function TeamCallSheet() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#151912]/90 via-[#151912]/25 to-transparent" />
             <div className="absolute bottom-0 inset-x-0 p-6 sm:p-7 text-white">
-              <span className="inline-block rounded-full bg-[#AFCA07] px-3.5 py-1 font-mono text-xs font-bold text-[#151912]">
+              <span className="inline-block rounded-full bg-[#AFCA07] px-3.5 py-1 font-serif text-xs font-bold text-[#151912]">
                 {activeLead.channel}
               </span>
-              <p className="mt-3 font-display text-2xl sm:text-3xl font-bold">
+              <p className="mt-3 font-serif text-2xl sm:text-3xl font-bold">
                 {activeLead.name}
               </p>
-              <p className="mt-1 font-mono text-xs sm:text-sm text-white/80">
+              <p className="mt-1 font-serif text-xs sm:text-sm font-bold text-white/80">
                 {activeLead.role} · {activeLead.yearsOnDeck} Years on Deck
               </p>
             </div>
@@ -181,7 +181,7 @@ export function TeamCallSheet() {
                       key={member.id}
                       type="button"
                       onClick={() => setSelectedId(member.id)}
-                      className={`cursor-pointer rounded-full px-4 py-2 font-mono text-xs sm:text-sm font-semibold transition-all border ${
+                      className={`cursor-pointer rounded-full px-4 py-2 font-serif text-xs sm:text-sm font-bold transition-all border ${
                         active
                           ? "bg-[#AFCA07] text-[#151912] border-[#AFCA07] shadow-sm"
                           : "bg-[#F9FAF6] text-[#4A5244] border-[#151912]/10 hover:border-[#AFCA07] hover:text-[#151912]"
@@ -196,10 +196,10 @@ export function TeamCallSheet() {
               {/* Active Department Skill Matrix */}
               <div key={activeLead.id} className="mt-6 animate-split-flap">
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#151912]">
+                  <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#151912]">
                     {activeLead.department} Working Skill
                   </h3>
-                  <span className="rounded-full bg-[#AFCA07]/20 px-3 py-1 font-mono text-xs sm:text-sm font-bold text-[#3F4B00]">
+                  <span className="rounded-full bg-[#AFCA07]/20 px-3 py-1 font-serif text-xs sm:text-sm font-bold text-[#3F4B00]">
                     {activeLead.toleranceStat}
                   </span>
                 </div>
@@ -210,18 +210,18 @@ export function TeamCallSheet() {
 
                 <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl bg-[#F1F3EB] p-5">
                   <div>
-                    <span className="block font-mono text-xs text-[#707968]">
+                    <span className="block font-serif text-xs font-bold text-[#707968]">
                       Signature Field Skill
                     </span>
-                    <span className="mt-1 block text-sm sm:text-base font-semibold text-[#151912]">
+                    <span className="mt-1 block text-sm sm:text-base font-bold text-[#151912]">
                       {activeLead.signatureSkill}
                     </span>
                   </div>
                   <div className="sm:border-l sm:border-[#151912]/10 sm:pl-5">
-                    <span className="block font-mono text-xs text-[#707968]">
+                    <span className="block font-serif text-xs font-bold text-[#707968]">
                       Tangible Deliverable
                     </span>
-                    <span className="mt-1 block text-sm sm:text-base font-semibold text-[#151912]">
+                    <span className="mt-1 block text-sm sm:text-base font-bold text-[#151912]">
                       {activeLead.deliverable}
                     </span>
                   </div>
@@ -231,9 +231,9 @@ export function TeamCallSheet() {
                 <div className="mt-6 space-y-4">
                   {activeLead.skillMetrics.map((metric) => (
                     <div key={metric.label}>
-                      <div className="flex justify-between text-xs sm:text-sm font-medium text-[#151912]">
+                      <div className="flex justify-between text-xs sm:text-sm font-bold text-[#151912]">
                         <span>{metric.label}</span>
-                        <span className="font-mono font-bold text-[#4E5C00]">
+                        <span className="font-serif font-bold text-[#4E5C00]">
                           {metric.score}%
                         </span>
                       </div>
@@ -267,14 +267,14 @@ export function TeamCallSheet() {
                 }`}
               >
                 <div className="p-5">
-                  <div className="flex items-center justify-between font-mono text-xs">
+                  <div className="flex items-center justify-between font-serif text-xs font-bold">
                     <span className="rounded-full bg-[#AFCA07]/18 px-2.5 py-0.5 font-bold text-[#3F4B00]">
                       {member.channel}
                     </span>
                     <span className="text-[#707968]">{member.yearsOnDeck}Y</span>
                   </div>
 
-                  <h4 className="mt-3.5 font-display text-xl font-bold leading-snug text-[#151912]">
+                  <h4 className="mt-3.5 font-serif text-xl font-bold leading-snug text-[#151912]">
                     {member.name}
                   </h4>
                   <p className="mt-1 text-sm leading-relaxed text-[#4A5244]">
@@ -284,10 +284,10 @@ export function TeamCallSheet() {
                   <div className="mt-4 pt-4 border-t border-[#151912]/8">
                     {!isFlipped ? (
                       <div key="front" className="animate-split-flap">
-                        <span className="block font-mono text-xs text-[#707968]">
+                        <span className="block font-serif text-xs font-bold text-[#707968]">
                           Field Tolerance
                         </span>
-                        <span className="mt-1 block font-mono text-sm font-bold text-[#151912]">
+                        <span className="mt-1 block font-serif text-sm font-bold text-[#151912]">
                           {member.toleranceStat}
                         </span>
                         <p className="mt-2 text-sm leading-relaxed text-[#4A5244]">
@@ -296,13 +296,13 @@ export function TeamCallSheet() {
                       </div>
                     ) : (
                       <div key="back" className="animate-split-flap">
-                        <span className="block font-mono text-xs font-semibold text-[#5D6E00]">
+                        <span className="block font-serif text-xs font-bold text-[#5D6E00]">
                           Deliverable
                         </span>
                         <p className="mt-1.5 text-sm leading-relaxed text-[#151912]">
                           {member.deliverable}
                         </p>
-                        <div className="mt-3 space-y-1.5 font-mono text-xs">
+                        <div className="mt-3 space-y-1.5 font-serif text-xs font-bold">
                           {member.skillMetrics.map((m) => (
                             <div
                               key={m.label}
