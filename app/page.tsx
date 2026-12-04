@@ -1,7 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { HeroStage } from "@/components/HeroStage";
 import { ServicesSection } from "@/components/ServicesSection";
-import { TeamCallSheet } from "@/components/TeamCallSheet";
+import { AboutCompany } from "@/components/AboutCompany";
 import { VenueBlueprint } from "@/components/VenueBlueprint";
 import { RunOfShowTimeline } from "@/components/RunOfShowTimeline";
 import { ProductionDossiers } from "@/components/ProductionDossiers";
@@ -15,7 +15,7 @@ export default function Home() {
       <main className="flex-1">
         <HeroStage />
         <ServicesSection />
-        <TeamCallSheet />
+        <AboutCompany />
         <VenueBlueprint />
         <RunOfShowTimeline />
         <ProductionDossiers />

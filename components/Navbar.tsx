@@ -25,10 +25,10 @@ const NAV_LINKS: NavItem[] = [
   },
   {
     code: "02",
-    sectionId: "team-callsheet",
-    label: "Crew Roster",
-    href: "/#team-callsheet",
-    tag: "5 Channels",
+    sectionId: "about-company",
+    label: "About Us",
+    href: "/#about-company",
+    tag: "Est. 2016",
   },
   {
     code: "03",
@@ -114,7 +114,7 @@ export function Navbar() {
     const sectionIds = [
       "hero-console",
       "services",
-      "team-callsheet",
+      "about-company",
       "venue-blueprint",
       "run-of-show",
       "production-dossiers",

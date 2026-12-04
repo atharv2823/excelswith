@@ -83,9 +83,9 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
                   <StageButton
                     variant="bracket"
                     tone="light"
-                    href="/#team-callsheet"
+                    href="/#about-company"
                   >
-                    Lead: {service.leadName}
+                    About ExcelSwith
                   </StageButton>
                 </div>
               </div>
