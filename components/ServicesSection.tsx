@@ -7,8 +7,6 @@ import { StageButton } from "./StageButton";
 
 export function ServicesSection() {
   const [hoveredSlug, setHoveredSlug] = useState<string>(SERVICES[0].slug);
-  const activePreview =
-    SERVICES.find((s) => s.slug === hoveredSlug) ?? SERVICES[0];
 
   return (
     <section
@@ -20,7 +18,7 @@ export function ServicesSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 sm:pb-14 border-b border-[#151912]/8">
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#AFCA07]/45 bg-[#AFCA07]/15 px-3.5 py-1 font-serif text-xs font-bold text-[#3F4B00]">
-               Core Production Services
+              Core Production Services
             </span>
             <h2 className="mt-4 font-serif text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-[-0.03em] leading-[1.06] text-[#151912]">
               Five disciplines under{" "}
@@ -35,7 +33,6 @@ export function ServicesSection() {
             </p>
           </div>
         </div>
-
 
         {/* 5 Smooth Rounded Service Cards */}
         <div className="mt-7 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-5">
