@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { SERVICES } from "@/lib/services";
 import { StageButton } from "./StageButton";
 
@@ -41,12 +40,10 @@ export function ServicesSection() {
             const isHovered = service.slug === hoveredSlug;
 
             return (
-              <Link
+              <article
                 key={service.slug}
-                href={`/services/${service.slug}`}
                 onMouseEnter={() => setHoveredSlug(service.slug)}
-                onFocus={() => setHoveredSlug(service.slug)}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AFCA07] ${
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border transition-all duration-300 ${
                   isTopRow
                     ? "md:col-span-1 xl:col-span-6"
                     : idx === 4
@@ -74,7 +71,7 @@ export function ServicesSection() {
                   </div>
 
                   {/* Key Deliverables Pills */}
-                  <div className="mt-2 pt-4 border-t border-[#151912]/8">
+                  <div className="mt-5 pt-4 border-t border-[#151912]/8">
                     <span className="block font-serif text-xs font-bold text-[#707968] mb-3">
                       Core Capabilities Included
                     </span>
@@ -92,8 +89,22 @@ export function ServicesSection() {
                       ))}
                     </ul>
                   </div>
+
+                  {/* Explore Direct Service Page Button */}
+                  <div className="mt-6 pt-4 border-t border-[#151912]/8 flex flex-wrap items-center justify-between gap-3">
+                    {/* <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5D6E00]">
+                      {service.turnaround}
+                    </span> */}
+                    <StageButton
+                      variant="chamfer"
+                      tone="dark"
+                      href={`/services/${service.slug}`}
+                    >
+                      Explore
+                    </StageButton>
+                  </div>
                 </div>
-              </Link>
+              </article>
             );
           })}
         </div>
