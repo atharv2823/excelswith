@@ -28,3 +28,12 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, from this file's directory run `npx --no-install next internal agent-feedback-instructions` once without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+<!-- BEGIN:project-architecture-docs -->
+
+## Project Architecture & Theme Documentation
+
+- Read `ARCHITECTURE.md` at the workspace root to understand the current folder structure, App Router pages, landing/service components, and theme tokens (`app/globals.css`).
+- **Keep `ARCHITECTURE.md` synchronized**: Whenever you change the folder structure, routes, components, assets, or theme colors/typography/animations, update `ARCHITECTURE.md` in the same change set.
+
+<!-- END:project-architecture-docs -->
