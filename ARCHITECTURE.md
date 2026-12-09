@@ -33,7 +33,7 @@ excelswith/
 ├── app/                              # Next.js App Router pages & global setup
 │   ├── favicon.ico
 │   ├── globals.css                   # Theme variables, font overrides, grid patterns, animations
-│   ├── layout.tsx                    # Root layout wrapping children in <ExcelSwitchLoader light>
+│   ├── layout.tsx                    # Root layout wrapping children in <ExcelSwitchLoader light> + global <BackToTop />
 │   ├── page.tsx                      # Landing page (Hero -> Services -> About -> Blueprint -> Timeline -> Dossiers -> Brief)
 │   └── services/                     # Five direct static service routes (no [slug] wrapper)
 │       ├── production-services/page.tsx
@@ -54,6 +54,7 @@ excelswith/
 │   ├── CommissionBrief.tsx           # `#commission-brief` interactive project brief / inquiry form
 │   ├── Footer.tsx                    # Site footer with watermark styling
 │   ├── StageButton.tsx               # Reusable pill CTA (`chamfer`, `ticket`, `bracket`) supporting <Link> for `/` hrefs
+│   ├── BackToTop.tsx                 # Global floating bottom-right scroll-to-top button with circular scroll progress ring
 │   ├── ExcelSwitchLoader.jsx         # Initial studio page loader wrapper
 │   ├── ExcelSwitchLoader.css         # Loader transition styles
 │   └── services/                     # Service-page shell & dedicated interactive per-service sections
